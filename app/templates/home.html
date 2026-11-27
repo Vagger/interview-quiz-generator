@@ -2,11 +2,18 @@
 <p class="eyebrow">A LITTLE PRACTICE, EVERY DAY</p><h1>Keep your Java<br>knowledge sharp.</h1><p class="lead">Choose your quiz length and topics. Discover what to learn next.</p>
 <div class="hero card practice-hero"><div><span class="tag">DAILY PRACTICE</span><h2>Your next small step</h2><p>A fresh mix from {{ question_count }} questions across {{ topics|length }} Java topics, with immediate feedback and companion reading. Less-seen questions come first.</p></div>
 <form action="/practice" method="post" class="practice-options" id="practice-options">
-<div class="practice-controls"><div><label for="question-count">Questions</label><select id="question-count" name="count">{% for count in [10, 20, 30] %}<option value="{{ count }}">{{ count }} questions</option>{% endfor %}</select></div>
-<fieldset class="practice-mode"><legend>Choose your practice</legend><label><input type="radio" name="mode" value="random" checked> Random · all topics</label><label><input type="radio" name="mode" value="selected"> Selected topics</label></fieldset></div>
-<details class="topic-picker"><summary>Choose topics <span id="selected-topic-count"></span></summary><p class="muted">Select any combination of chapters. Used when “Selected topics” is chosen.</p><div class="topic-choices">{% for part in parts %}<fieldset><legend>{{ part }}</legend>{% for id, topic in topics.items() if topic.part == part %}<label><input type="checkbox" name="topics" value="{{ id }}" data-available="{{ topic_counts[id] }}"> <span>{{ topic.title }} <small>({{ topic_counts[id] }} questions)</small></span></label>{% endfor %}</fieldset>{% endfor %}</div></details>
-<p class="muted" id="practice-availability" aria-live="polite">If your topics contain fewer questions than requested, the quiz includes all available questions without repeats.</p>
-<button>Start practice →</button>
+<div class="practice-controls">
+<fieldset class="practice-count"><legend>Quiz length</legend><div class="segmented count-segments">{% for count in [10, 20, 30] %}<label><input type="radio" name="count" value="{{ count }}" {% if count == 10 %}checked{% endif %}><span><strong>{{ count }}</strong> questions</span></label>{% endfor %}</div></fieldset>
+<fieldset class="practice-mode"><legend>Topics</legend><div class="segmented"><label><input type="radio" name="mode" value="random" checked><span>All topics</span></label><label><input type="radio" name="mode" value="selected"><span>Choose topics</span></label></div></fieldset>
+</div>
+<section class="topic-picker" aria-label="Choose practice topics">
+<div class="topic-picker-heading"><div><h3>Build your own mix</h3><p class="muted">Choose the chapters you want to work on.</p></div><span class="selection-badge" id="selected-topic-count" aria-live="polite"></span></div>
+<div class="topic-tools"><label class="topic-search"><span class="sr-only">Search topics</span><input type="search" id="topic-search" placeholder="Search topics…" autocomplete="off"></label><button type="button" class="secondary compact" id="select-visible">Select all</button><button type="button" class="secondary compact" id="clear-topics">Clear</button></div>
+<div id="selected-topics" class="selected-topics" aria-label="Selected topics"></div>
+<div class="topic-choices">{% for part in parts %}<fieldset class="topic-group"><legend>{{ part }}</legend>{% for id, topic in topics.items() if topic.part == part %}<label class="topic-choice"><input type="checkbox" name="topics" value="{{ id }}" data-title="{{ topic.title }}" data-available="{{ topic_counts[id] }}"><span>{{ topic.title }}</span><small>{{ topic_counts[id] }}</small></label>{% endfor %}</fieldset>{% endfor %}</div>
+<p id="no-topic-results" class="muted" hidden>No matching topics. Try another search.</p>
+</section>
+<div class="practice-start"><p class="muted" id="practice-availability" aria-live="polite">Choose 10, 20, or 30 questions. Smaller topic pools include every available question once.</p><button id="start-practice">Start practice →</button></div>
 </form></div>
 <script src="{{ url_for('static', path='practice.js') }}" defer></script>
 {% include "topic_chart.html" %}

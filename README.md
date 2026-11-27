@@ -1,6 +1,6 @@
 # Daily Java
 
-A local, single-user Java 21 practice app built with FastAPI, Jinja templates, and SQLite. Take a balanced ten-question quiz, review explanations, study linked lessons, retry mistakes, and revisit saved results.
+A local, single-user Java 21 practice app built with FastAPI, Jinja templates, and SQLite. Take a balanced ten-question quiz, see immediate answer feedback, study linked lessons alongside the quiz, retry mistakes, and revisit saved results.
 
 ## Run
 
@@ -27,7 +27,10 @@ Dependencies are installed again when their requirements files change. To choose
 
 ## Included
 
-- 192 questions across 32 Java chapters, including code-reading exercises and practical scenarios.
+- Immediate feedback and explanations after each selection. Your first choice counts in the current page; submit to save the session.
+- Companion reading panel for quiz and answer-review links, with a stacked layout on small screens.
+
+- 224 questions across 32 Java chapters, including code-reading exercises and practical scenarios.
 - A searchable handbook in six parts, with chapter sections, worked examples, pitfalls, official references, and previous/next navigation.
 - Fresh quizzes that prioritize unseen and less-practiced questions, balance topic coverage, and shuffle answer choices. Exact retakes preserve their original questions and choice order. Chapter practice and mistake-only retries are also available.
 - SQLite session history and topic accuracy, including sample counts. Retakes count toward aggregate scores.

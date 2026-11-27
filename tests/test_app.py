@@ -57,7 +57,7 @@ def test_complete_learning_loop(client):
 def test_validation_and_topic_practice(client):
     path = start(client, topic='concurrency')
     questions = json.loads(stored(path)['questions'])
-    assert len(questions) == 6
+    assert len(questions) == 7
     assert all(q['topic'] == 'concurrency' for q in questions)
     assert client.post(path, data={}).status_code == 400
     assert stored(path)['answers'] is None
@@ -168,5 +168,23 @@ def test_topic_chart_signals_and_lesson_links(client):
     questions = json.loads(stored(path)['questions'])
     client.post(path, data={q['id']: str(q['answer']) for q in questions})
     page = client.get('/progress')
-    assert 'Strengths · 6/6 correct · 100%' in page.text
+    assert 'Strengths · 7/7 correct · 100%' in page.text
     assert '1/32' in page.text
+
+
+def test_immediate_feedback_and_companion_reading(client):
+    path = start(client)
+    question = json.loads(stored(path)['questions'])[0]
+    page = client.get(path).text
+    assert 'data-reading' in page
+    assert 'id="reading-panel"' in page
+    for choice in range(len(question['options'])):
+        result = client.post(path + '/check', data={'question': question['id'], 'answer': choice})
+        assert result.status_code == 200
+        assert result.json()['correct'] == (choice == question['answer'])
+        assert result.json()['correct_answer'] == question['options'][question['answer']]
+        assert result.json()['explanation'] == question['explanation']
+    assert stored(path)['answers'] is None
+    assert client.post(path + '/check', data={'question': 'missing', 'answer': 0}).status_code == 400
+    assert client.post(path + '/check', data={'question': question['id'], 'answer': -1}).status_code == 400
+    assert client.post(path + '/check', data={'question': question['id'], 'answer': 'bad'}).status_code == 400

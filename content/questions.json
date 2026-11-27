@@ -3294,5 +3294,549 @@
     "explanation": "SecureRandom is designed for security-sensitive randomness; storage, transport, and authorization remain separate concerns.",
     "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
     "difficulty": "Advanced"
+  },
+  {
+    "id": "java-extra-types-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "types",
+    "prompt": "What is the result of integer division -7 / 2 in Java?",
+    "options": [
+      "-3",
+      "-4",
+      "-3.5"
+    ],
+    "answer": 0,
+    "explanation": "Integer division truncates toward zero, so -7 / 2 is -3.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-strings-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "strings",
+    "prompt": "What does \"ab\".repeat(0) return?",
+    "options": [
+      "An empty string",
+      "The original string",
+      "null"
+    ],
+    "answer": 0,
+    "explanation": "Repeating a string zero times produces the empty string.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-runtime-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "runtime",
+    "prompt": "When is an instance field given its default value?",
+    "options": [
+      "Before instance field initializers and constructor bodies run",
+      "Only after the constructor finishes",
+      "Only when it is first read"
+    ],
+    "answer": 0,
+    "explanation": "Instance fields receive default values as part of object creation before explicit initialization.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-object-design-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "object-design",
+    "prompt": "Can a subclass override a private superclass method?",
+    "options": [
+      "No; a same-signature subclass method is a separate declaration",
+      "Yes, with @Override",
+      "Only if both classes share a package"
+    ],
+    "answer": 0,
+    "explanation": "Private methods are not inherited and cannot be overridden.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-exceptions-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "exceptions",
+    "prompt": "A finally block throws while an exception is already propagating. What escapes?",
+    "options": [
+      "The exception thrown by finally",
+      "The original exception with automatic suppression",
+      "Both as separate exceptions"
+    ],
+    "answer": 0,
+    "explanation": "An abruptly completing finally block replaces the prior completion reason. Unlike try-with-resources, it does not automatically preserve the original as suppressed.",
+    "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-records-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "records",
+    "prompt": "Can a Java record declare an additional instance field outside its components?",
+    "options": [
+      "No",
+      "Yes, if it is final",
+      "Yes, if it is private"
+    ],
+    "answer": 0,
+    "explanation": "Record instance state is defined by its components. Additional static fields are allowed.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-pattern-matching-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "pattern-matching",
+    "prompt": "What happens when a Java 21 switch expression receives null without a case null label?",
+    "options": [
+      "It throws NullPointerException",
+      "It always selects default",
+      "It skips the switch"
+    ],
+    "answer": 0,
+    "explanation": "A default label alone does not handle a null selector. Java 21 allows an explicit case null.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-collections-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "collections",
+    "prompt": "Which operation on an empty ArrayDeque returns null?",
+    "options": [
+      "pollFirst()",
+      "removeFirst()",
+      "getFirst()"
+    ],
+    "answer": 0,
+    "explanation": "pollFirst returns null on an empty deque; removeFirst and getFirst throw NoSuchElementException.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-equality-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "equality",
+    "prompt": "What happens when you put a second equal key into a HashMap?",
+    "options": [
+      "Its value replaces the existing mapping value",
+      "A second mapping is always added",
+      "An exception is always thrown"
+    ],
+    "answer": 0,
+    "explanation": "A map has at most one mapping for keys that are equal. put replaces the associated value.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-generics-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "generics",
+    "prompt": "Can you create new T[10] inside a generic class with unbounded type parameter T?",
+    "options": [
+      "No; generic array creation is disallowed",
+      "Yes, because T is Object at runtime",
+      "Only if the array is final"
+    ],
+    "answer": 0,
+    "explanation": "A type variable is not reifiable, so Java prohibits directly creating an array with T as its component type.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-lambdas-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "lambdas",
+    "prompt": "What does this refer to inside a lambda in an instance method?",
+    "options": [
+      "The enclosing instance",
+      "A new lambda instance",
+      "The functional interface class"
+    ],
+    "answer": 0,
+    "explanation": "Lambdas do not introduce a new meaning for this; it retains its enclosing lexical meaning.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-streams-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "streams",
+    "prompt": "What is the result of allMatch on an empty stream?",
+    "options": [
+      "true",
+      "false",
+      "It throws NoSuchElementException"
+    ],
+    "answer": 0,
+    "explanation": "Universal matching is vacuously true for an empty stream; the predicate is not evaluated.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-collectors-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "collectors",
+    "prompt": "What does groupingBy(classifier, counting()) produce?",
+    "options": [
+      "A map from group keys to Long counts",
+      "A map from group keys to Integer counts",
+      "A list of groups without keys"
+    ],
+    "answer": 0,
+    "explanation": "The downstream counting collector counts the elements of each group and returns Long values.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-optional-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "optional",
+    "prompt": "What does Optional.ofNullable(null).stream().count() return?",
+    "options": [
+      "0L",
+      "1L",
+      "It throws NullPointerException"
+    ],
+    "answer": 0,
+    "explanation": "An empty Optional produces an empty stream.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-datetime-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "datetime",
+    "prompt": "Which type represents a calendar date without a time or zone?",
+    "options": [
+      "LocalDate",
+      "Instant",
+      "ZonedDateTime"
+    ],
+    "answer": 0,
+    "explanation": "LocalDate stores a date such as 2026-11-27 without a time of day or time zone.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-io-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "io",
+    "prompt": "Does Path.normalize() check that the resulting file exists?",
+    "options": [
+      "No; it processes path elements without accessing the file system",
+      "Yes, and throws if it does not exist",
+      "Yes, and creates missing directories"
+    ],
+    "answer": 0,
+    "explanation": "normalize is a lexical operation. Resolving real paths and symbolic links requires file-system access, such as toRealPath.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-http-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "http",
+    "prompt": "Does HttpClient.send automatically treat an HTTP 404 response as an IOException?",
+    "options": [
+      "No; inspect the response status code",
+      "Yes, for every non-2xx response",
+      "Only if the body is empty"
+    ],
+    "answer": 0,
+    "explanation": "An HTTP error status is still an HTTP response. Transport failures and status handling are distinct.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-jdbc-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "jdbc",
+    "prompt": "What does a JDBC savepoint allow within a transaction?",
+    "options": [
+      "Rolling back work performed after that savepoint",
+      "Committing only one statement independently",
+      "Making uncommitted data permanent"
+    ],
+    "answer": 0,
+    "explanation": "With auto-commit disabled, savepoints mark positions for partial rollback within the current transaction.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-serialization-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "serialization",
+    "prompt": "Does implementing Serializable automatically serialize static fields?",
+    "options": [
+      "No; static fields belong to the class",
+      "Yes, all static fields",
+      "Only static final fields"
+    ],
+    "answer": 0,
+    "explanation": "Default serialization captures eligible instance state, not class-level static state.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-concurrency-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "concurrency",
+    "prompt": "Is volatile int count with count++ sufficient for a shared atomic counter?",
+    "options": [
+      "No; increment is a read-modify-write operation",
+      "Yes; volatile makes all expressions atomic",
+      "Only when the initial value is zero"
+    ],
+    "answer": 0,
+    "explanation": "Volatile gives visibility and ordering but does not make a compound increment atomic. Use an atomic counter or synchronization.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-locks-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "locks",
+    "prompt": "Why should a Condition.await() call normally be inside a condition-checking loop?",
+    "options": [
+      "Wakeups do not guarantee the desired predicate is true",
+      "await never releases the lock",
+      "The loop prevents all interruptions"
+    ],
+    "answer": 0,
+    "explanation": "A waiter must recheck shared state after reacquiring the lock, including after spurious wakeups or state changes by other threads.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-executors-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "executors",
+    "prompt": "What does Future.get with a timeout do when its timeout expires?",
+    "options": [
+      "Throws TimeoutException without automatically cancelling the task",
+      "Always interrupts the worker",
+      "Returns null and shuts down the executor"
+    ],
+    "answer": 0,
+    "explanation": "A timed get bounds the caller’s wait. Cancellation is a separate operation.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-futures-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "futures",
+    "prompt": "What does exceptionally supply after a CompletableFuture fails?",
+    "options": [
+      "A recovery value for the resulting stage",
+      "A new executor thread in every case",
+      "A checked exception declaration"
+    ],
+    "answer": 0,
+    "explanation": "exceptionally runs for exceptional completion and can recover by returning a replacement value.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-virtual-threads-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "virtual-threads",
+    "prompt": "Should ThreadLocal be used to cache a costly resource for every virtual thread?",
+    "options": [
+      "Usually avoid this because very many threads can create very many resources",
+      "Yes; virtual threads always share one ThreadLocal value",
+      "Yes; ThreadLocal entries use no memory on virtual threads"
+    ],
+    "answer": 0,
+    "explanation": "Each virtual thread can have its own thread-local state. Resource-per-thread caching can become expensive at large thread counts.",
+    "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-jvm-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "jvm",
+    "prompt": "Does a class literal such as Example.class by itself trigger Example’s static initialization?",
+    "options": [
+      "No",
+      "Yes, always",
+      "Only when Example is final"
+    ],
+    "answer": 0,
+    "explanation": "Obtaining a class literal does not by itself constitute an active use that triggers class initialization.",
+    "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-memory-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "memory",
+    "prompt": "Can a program leak memory even though Java has garbage collection?",
+    "options": [
+      "Yes, by retaining references to objects it no longer needs",
+      "No; GC detects application intent",
+      "Only when every object is immutable"
+    ],
+    "answer": 0,
+    "explanation": "Garbage collection reclaims unreachable objects. Objects kept reachable by an ever-growing cache or collection cannot be reclaimed merely because they are no longer useful.",
+    "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-performance-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "performance",
+    "prompt": "Why consume a benchmark result instead of computing and discarding it?",
+    "options": [
+      "To help prevent dead-code elimination from removing the measured work",
+      "To force a full garbage collection",
+      "To disable all JIT compilation"
+    ],
+    "answer": 0,
+    "explanation": "An optimizer can remove computations with no observable effect. Benchmark harnesses provide ways to consume results.",
+    "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-testing-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "testing",
+    "prompt": "Why inject a Clock into code that checks expiry times?",
+    "options": [
+      "Tests can choose a fixed instant without waiting",
+      "It makes all production operations atomic",
+      "It eliminates time zones from every calculation"
+    ],
+    "answer": 0,
+    "explanation": "A supplied clock makes the time dependency explicit and allows deterministic boundary tests.",
+    "source": "https://docs.junit.org/current/user-guide/",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-reflection-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "reflection",
+    "prompt": "What does Class.getDeclaredMethods() include?",
+    "options": [
+      "Methods declared by that class, including private methods",
+      "All inherited methods only",
+      "Only public constructors"
+    ],
+    "answer": 0,
+    "explanation": "getDeclaredMethods inspects declarations on the class itself; inherited methods are excluded and access rules still apply to invocation.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-modules-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "modules",
+    "prompt": "What does requires transitive communicate to module consumers?",
+    "options": [
+      "Consumers reading this module also read the required module",
+      "The required module exports all private fields",
+      "All dependencies are dynamically downloaded"
+    ],
+    "answer": 0,
+    "explanation": "A transitive requires directive propagates readability to modules that read the declaring module.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-builds-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "builds",
+    "prompt": "Why can a dependency lockfile help reproducible builds?",
+    "options": [
+      "It records resolved dependency versions",
+      "It guarantees the application contains no vulnerabilities",
+      "It removes the need for a compiler"
+    ],
+    "answer": 0,
+    "explanation": "Locking resolved versions limits changes caused by dependency resolution. Reproducibility also depends on tools, inputs, and the environment.",
+    "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "java-extra-security-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "security",
+    "prompt": "Why is concatenating user input into a shell command dangerous?",
+    "options": [
+      "Shell metacharacters can turn input into executable command syntax",
+      "Java automatically encrypts shell arguments",
+      "Only strings containing spaces are dangerous"
+    ],
+    "answer": 0,
+    "explanation": "Avoid invoking a shell with untrusted command text. Prefer APIs or a fixed executable with separately supplied, validated arguments.",
+    "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
+    "difficulty": "Intermediate"
   }
 ]

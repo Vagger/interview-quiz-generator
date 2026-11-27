@@ -136,6 +136,24 @@ def quiz(request: Request, sid: str):
     return render(request, 'quiz.html', session=session, questions=json.loads(session['questions']))
 
 
+@app.post('/practice/{sid}/check')
+async def check_answer(request: Request, sid: str):
+    session = get_session(sid)
+    form = await request.form()
+    question = next((q for q in json.loads(session['questions'])
+                     if q['id'] == form.get('question')), None)
+    try:
+        choice = int(form.get('answer', ''))
+        if question is None or not 0 <= choice < len(question['options']):
+            raise ValueError()
+    except (ValueError, TypeError):
+        raise HTTPException(400, 'Choose a valid question and answer')
+    return {'correct': choice == question['answer'],
+            'answer': question['answer'],
+            'correct_answer': question['options'][question['answer']],
+            'explanation': question['explanation']}
+
+
 @app.post('/practice/{sid}')
 async def submit(request: Request, sid: str):
     session = get_session(sid)

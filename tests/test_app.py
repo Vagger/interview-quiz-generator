@@ -188,3 +188,46 @@ def test_immediate_feedback_and_companion_reading(client):
     assert client.post(path + '/check', data={'question': 'missing', 'answer': 0}).status_code == 400
     assert client.post(path + '/check', data={'question': question['id'], 'answer': -1}).status_code == 400
     assert client.post(path + '/check', data={'question': question['id'], 'answer': 'bad'}).status_code == 400
+
+
+@pytest.mark.parametrize('count', [10, 20, 30])
+def test_configurable_random_quiz(client, count):
+    path = start(client, count=str(count), mode='random', topics=['types'])
+    questions = json.loads(stored(path)['questions'])
+    assert len(questions) == count
+    assert len({q['id'] for q in questions}) == count
+    assert len({q['topic'] for q in questions}) == count
+    response = client.post(path, data={q['id']: q['answer'] for q in questions})
+    assert f'{count} / {count} correct' in response.text
+    retake = start(client, retry=stored(path)['id'])
+    assert stored(retake)['questions'] == stored(path)['questions']
+
+
+@pytest.mark.parametrize('count', [10, 20, 30])
+def test_selected_topics_quiz(client, count):
+    selected = ['types', 'strings', 'generics', 'collections', 'streams']
+    path = start(client, count=str(count), mode='selected', topics=selected)
+    questions = json.loads(stored(path)['questions'])
+    assert len(questions) == count
+    assert {q['topic'] for q in questions} == set(selected)
+    assert len({q['id'] for q in questions}) == count
+    canonical = {q['id']: q for q in QUESTIONS}
+    for q in questions:
+        original = canonical[q['id']]
+        assert q['options'][q['answer']] == original['options'][original['answer']]
+
+
+def test_small_topic_pool_and_invalid_practice_options(client):
+    path = start(client, count='30', mode='selected', topics=['types', 'types', 'strings'])
+    questions = json.loads(stored(path)['questions'])
+    expected = {q['id'] for q in QUESTIONS if q['topic'] in {'types', 'strings'}}
+    assert {q['id'] for q in questions} == expected
+    assert len(questions) == len(expected)
+    for data in [dict(count='0'), dict(count='15'), dict(count='bad'),
+                 dict(mode='selected'), dict(mode='invalid'),
+                 dict(mode='selected', topics=['types', 'missing'])]:
+        assert client.post('/practice', data=data).status_code == 400
+    page = client.get('/').text
+    assert 'name="count"' in page
+    assert 'value="30"' in page
+    assert page.count('name="topics"') == len(TOPICS)

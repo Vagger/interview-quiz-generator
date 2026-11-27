@@ -71,7 +71,8 @@ def summary():
 @app.get('/')
 def home(request: Request):
     attempts, focus = summary()
-    return render(request, 'home.html', attempts=attempts, focus=focus, chart=topic_chart(LESSONS, focus))
+    return render(request, 'home.html', attempts=attempts, focus=focus, chart=topic_chart(LESSONS, focus),
+                  topic_counts=Counter(q['topic'] for q in QUESTIONS), parts=PARTS)
 
 
 @app.post('/practice')
@@ -90,9 +91,23 @@ async def start(request: Request):
             if not questions:
                 raise HTTPException(400, 'No mistakes to retry')
     else:
-        if topic and topic not in TOPICS:
+        try:
+            count = int(form.get('count', '10'))
+        except (ValueError, TypeError):
+            raise HTTPException(400, 'Choose 10, 20, or 30 questions')
+        if count not in (10, 20, 30):
+            raise HTTPException(400, 'Choose 10, 20, or 30 questions')
+        mode = form.get('mode', 'selected' if topic or form.getlist('topics') else 'random')
+        if mode not in ('random', 'selected'):
+            raise HTTPException(400, 'Unknown practice mode')
+        selected = set(form.getlist('topics'))
+        if topic:
+            selected.add(topic)
+        if selected - TOPICS.keys():
             raise HTTPException(400, 'Unknown topic')
-        pool = [q for q in QUESTIONS if not topic or q['topic'] == topic]
+        if mode == 'selected' and not selected:
+            raise HTTPException(400, 'Choose at least one topic')
+        pool = [q for q in QUESTIONS if mode == 'random' or q['topic'] in selected]
         # Favor unseen/less-practiced questions; randomize ties and keep topic variety.
         # Use stable IDs so old snapshots and shuffled options do not affect exposure.
         exposure = Counter()
@@ -109,12 +124,12 @@ async def start(request: Request):
         for group in groups.values():
             group.sort(key=lambda q: exposure[q['id']])
         questions = []
-        while len(questions) < min(10, len(pool)):
+        while len(questions) < min(count, len(pool)):
             available = [key for key, group in groups.items() if group]
             random.shuffle(available)
             available.sort(key=lambda key: (exposure[groups[key][0]['id']], topic_exposure[key]))
             for key in available:
-                if len(questions) >= min(10, len(pool)):
+                if len(questions) >= min(count, len(pool)):
                     break
                 questions.append(deepcopy(groups[key].pop(0)))
         # New sessions shuffle answer positions; exact retakes keep their snapshots.

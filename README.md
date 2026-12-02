@@ -30,9 +30,11 @@ Dependencies are installed again when their requirements files change. To choose
 - Immediate feedback and explanations after each selection. Your first choice counts in the current page; submit to save the session.
 - Companion reading panel for quiz and answer-review links, with a stacked layout on small screens.
 
-- 224 questions across 32 Java chapters, including code-reading exercises and practical scenarios.
-- A searchable handbook in six parts, with chapter sections, worked examples, pitfalls, official references, and previous/next navigation.
+- 320 questions across 32 Java chapters, including code-reading exercises and practical scenarios.
+- A searchable handbook in six parts, with 102 explained examples inside the instructional sections, explicit key rules, pitfalls, official references, and previous/next navigation. Every question links to the section that teaches its concept.
 - Choose 10, 20, or 30 questions across all topics or select multiple chapters. Smaller topic pools include all available questions without duplicates; the form previews the available count.
+- Each chapter’s knowledge check draws 7 unique questions from its 10-question pool, prioritizing less-seen questions and randomizing ties and answer order.
+- Focus Areas mode draws from topics with at least 5 saved answers and less than 60% correct, matching the knowledge map. With no eligible topics, the interface explains how to get started.
 - Fresh quizzes that prioritize unseen and less-practiced questions, balance topic coverage, and shuffle answer choices. Exact retakes preserve their original questions and choice order. Chapter practice and mistake-only retries are also available.
 - SQLite session history and topic accuracy, including sample counts. Retakes count toward aggregate scores.
 - Question snapshots preserve historical explanations and answers when content changes.
@@ -41,7 +43,7 @@ The handbook covers language foundations, data and functional Java, the standard
 
 ## Content and persistence
 
-Edit `content/questions.json` and `content/lessons.json` to extend the bank. Questions have stable IDs, revisions, a track, Java version, topic, zero-based answer index, and explanations. Keep IDs unique and increment revisions when changing a question. Lessons contain official source links. Restart the app after editing content. Each lesson has a part, level, ordered sections, example, pitfall, and official source; every lesson must have linked questions. Questions can include an optional `code` snippet. Content validation runs at startup and in tests.
+Edit `content/questions.json` and `content/lessons.json` to extend the bank. Questions have stable IDs, revisions, a track, Java version, topic, zero-based answer index, and explanations. Keep IDs unique and increment revisions when changing a question. Lessons contain official source links. Restart the app after editing content. Each lesson has a part, level, ordered sections, example, pitfall, and official source; every lesson must have more than 7 linked questions so chapter checks can vary. Each instructional section includes an `examples` array of title/code/explanation objects and may include `key_points`. Each question’s `lesson_section` must match a section ID in its own chapter. Teach the tested rule with an example before adding a question, and keep its explanation aligned with that section. Questions can include an optional `code` snippet. Content validation runs at startup and in tests.
 
 Progress lives in `data/practice.sqlite3` (ignored by Git). Set `QUIZ_DB` to override the location. Back up that file to preserve history; stop the app and delete it to reset. Unsubmitted sessions keep their question selection but not unsubmitted answers.
 
@@ -66,4 +68,4 @@ Tests use temporary SQLite files and do not modify your practice history.
 
 Freshness uses completed attempts from the shared local history. Questions with fewer prior exposures are preferred, with random tie-breaking and topic variety. Starting an unfinished session does not mark its questions as practiced. Retakes count as exposure. Correct answers are remapped when choices shuffle and stored in the session snapshot.
 
-The integration tests cover every chapter’s practice flow, search and filtering, correct-answer preservation after shuffling, saved-session retakes, and progression through the question bank without early repeats.
+The integration tests cover seven-question sampling for every chapter, question-to-section alignment and examples, Focus Areas thresholds and filtering, search, correct-answer preservation after shuffling, saved-session retakes, and progression through the question bank without early repeats.

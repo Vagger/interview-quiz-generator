@@ -1,7 +1,7 @@
 [
   {
     "id": "java-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "equality",
@@ -14,11 +14,12 @@
     "answer": 0,
     "explanation": "Equal objects must have equal hash codes. The reverse is not required; collisions are allowed.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "equality",
@@ -31,11 +32,12 @@
     "answer": 0,
     "explanation": "The entry can remain in a bucket selected by its old hash. Keep equality-related key state stable.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "equality",
@@ -48,11 +50,12 @@
     "answer": 1,
     "explanation": "LinkedHashMap preserves insertion order by default. HashMap provides no iteration-order guarantee.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "generics",
@@ -65,11 +68,12 @@
     "answer": 1,
     "explanation": "If this assignment were allowed, a Double could be inserted into a list intended to hold Integer values.",
     "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "generics",
@@ -82,11 +86,12 @@
     "answer": 1,
     "explanation": "A super bound accepts Integer or its supertypes as the element type, so writing an Integer is safe.",
     "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-6",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "generics",
@@ -99,11 +104,12 @@
     "answer": 1,
     "explanation": "The unknown element type is a subtype of Number. Reading as Number is safe; assuming Integer or Double is not.",
     "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-7",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "streams",
@@ -116,11 +122,12 @@
     "answer": 1,
     "explanation": "Intermediate operations are lazy. A terminal operation drives traversal; some operations may be optimized away.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-8",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "streams",
@@ -133,11 +140,12 @@
     "answer": 1,
     "explanation": "Stream.toList() returns an unmodifiable list. Use a mutable collection explicitly when you need to append.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-9",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "streams",
@@ -150,11 +158,12 @@
     "answer": 1,
     "explanation": "A stream supports one traversal. Reusing it is invalid and may throw IllegalStateException.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-10",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "concurrency",
@@ -167,11 +176,12 @@
     "answer": 1,
     "explanation": "Volatile provides visibility, but increment comprises a read and a write. Use AtomicInteger.incrementAndGet or a lock.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-11",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "concurrency",
@@ -184,11 +194,12 @@
     "answer": 1,
     "explanation": "incrementAndGet performs an atomic update. A separate get and set can overwrite another thread’s update.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-12",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "concurrency",
@@ -201,11 +212,12 @@
     "answer": 1,
     "explanation": "ConcurrentHashMap.merge performs the per-key operation atomically. Separate method calls are not one atomic transaction.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-13",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "exceptions",
@@ -218,11 +230,12 @@
     "answer": 0,
     "explanation": "The body exception is propagated; the close exception is attached as suppressed so both failures can be inspected.",
     "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-14",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "exceptions",
@@ -235,11 +248,12 @@
     "answer": 1,
     "explanation": "Resources close in reverse initialization order, so a dependent resource can close before its dependency.",
     "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-15",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "exceptions",
@@ -252,11 +266,12 @@
     "answer": 0,
     "explanation": "Checked exceptions must be handled or declared. Wrapping is a design choice, not a requirement.",
     "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-16",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "runtime",
@@ -269,11 +284,12 @@
     "answer": 1,
     "explanation": "Java copies the reference value into the parameter. Reassigning that local copy does not reassign the caller’s variable.",
     "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-17",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "runtime",
@@ -286,11 +302,12 @@
     "answer": 1,
     "explanation": "Final restricts assignment to the variable. It does not make the referenced collection immutable.",
     "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-18",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "runtime",
@@ -303,11 +320,12 @@
     "answer": 1,
     "explanation": "Reachability determines collection eligibility, not business usefulness. Long-lived collections can cause memory retention.",
     "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-types-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "types",
@@ -320,11 +338,12 @@
     "answer": 0,
     "explanation": "Both operands are int, so integer division yields 2 before widening to double.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-types-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "types",
@@ -337,11 +356,12 @@
     "answer": 0,
     "explanation": "Widen an operand before multiplication. Casting or assigning afterward cannot undo int overflow.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-types-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "types",
@@ -354,11 +374,12 @@
     "answer": 0,
     "explanation": "Unboxing requires an actual wrapper object; null cannot provide its primitive value.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-types-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "types",
@@ -371,11 +392,12 @@
     "answer": 0,
     "explanation": "Local inference chooses int at compilation; later assignments must be compatible.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-types-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "types",
@@ -388,11 +410,12 @@
     "answer": 0,
     "explanation": "BigDecimal.equals includes scale, while compareTo compares numeric value.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-strings-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "strings",
@@ -405,11 +428,12 @@
     "answer": 0,
     "explanation": "equals compares characters; == compares whether the references identify the same object.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-strings-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "strings",
@@ -422,11 +446,12 @@
     "answer": 0,
     "explanation": "Strings are immutable. concat returns another value, which was not assigned.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-strings-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "strings",
@@ -439,11 +464,12 @@
     "answer": 0,
     "explanation": "Supplementary code points use two UTF-16 units, and grapheme clusters can span several code points.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-strings-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "strings",
@@ -456,11 +482,12 @@
     "answer": 0,
     "explanation": "Pattern.quote escapes regex interpretation. Compiling the raw input still interprets regex syntax.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-strings-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "strings",
@@ -473,11 +500,12 @@
     "answer": 0,
     "explanation": "find locates a subsequence. The matches operations require the whole region or input to match.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-object-design-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "object-design",
@@ -490,11 +518,12 @@
     "answer": 0,
     "explanation": "Overload resolution occurs at compile time. Instance overriding then dispatches on the runtime receiver.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-object-design-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "object-design",
@@ -507,11 +536,12 @@
     "answer": 0,
     "explanation": "Dynamic dispatch uses the actual receiver type for overridden instance methods.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-object-design-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "object-design",
@@ -524,11 +554,12 @@
     "answer": 0,
     "explanation": "Runtime dispatch can reach subclass code before subclass initialization has completed.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-object-design-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "object-design",
@@ -541,11 +572,12 @@
     "answer": 0,
     "explanation": "Clients relying on the parent contract must not be forced to handle new broader checked failures.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-object-design-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "object-design",
@@ -558,11 +590,12 @@
     "answer": 0,
     "explanation": "Static method selection depends on the compile-time qualifying type, not receiver dispatch.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-records-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "records",
@@ -575,11 +608,12 @@
     "answer": 0,
     "explanation": "Final component references do not freeze their objects. Copy mutable inputs and consider element mutability.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-records-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "records",
@@ -592,11 +626,12 @@
     "answer": 0,
     "explanation": "Records have a fixed superclass, but can implement interfaces.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-records-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "records",
@@ -609,11 +644,12 @@
     "answer": 0,
     "explanation": "An ordinal encodes declaration position, so source reordering can change stored meaning.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-records-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "records",
@@ -626,11 +662,12 @@
     "answer": 0,
     "explanation": "Sealing controls permitted direct subclasses or implementations, not memory management or exception behavior.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-records-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "records",
@@ -643,11 +680,12 @@
     "answer": 0,
     "explanation": "The compact constructor runs before implicit field assignment and can validate or replace parameter values.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-pattern-matching-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "pattern-matching",
@@ -660,11 +698,12 @@
     "answer": 0,
     "explanation": "yield supplies the switch expression result from within an arm block.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-pattern-matching-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "pattern-matching",
@@ -677,11 +716,12 @@
     "answer": 0,
     "explanation": "Arrow rules execute their matched arm without traditional switch fall-through.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-pattern-matching-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "pattern-matching",
@@ -694,11 +734,12 @@
     "answer": 0,
     "explanation": "Default is not a null handler. Add case null or reject null beforehand.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-pattern-matching-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "pattern-matching",
@@ -711,11 +752,12 @@
     "answer": 0,
     "explanation": "The broader unconditional pattern already matches every String value, leaving the narrower case unreachable.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-pattern-matching-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "pattern-matching",
@@ -728,11 +770,12 @@
     "answer": 0,
     "explanation": "A when guard adds a boolean condition after a pattern match.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-collections-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collections",
@@ -745,11 +788,12 @@
     "answer": 0,
     "explanation": "ArrayList is backed by an array and supports direct indexed access.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-collections-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collections",
@@ -762,11 +806,12 @@
     "answer": 0,
     "explanation": "The wrapper restricts modifications through the view; it does not detach storage.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-collections-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collections",
@@ -779,11 +824,12 @@
     "answer": 0,
     "explanation": "The array-backed list permits replacing elements but cannot change its size.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-collections-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collections",
@@ -796,11 +842,12 @@
     "answer": 0,
     "explanation": "TreeSet uses its comparator or natural ordering for membership equivalence.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-collections-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collections",
@@ -813,11 +860,12 @@
     "answer": 0,
     "explanation": "Enqueue at one end and dequeue at the opposite end to preserve arrival order.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-lambdas-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "lambdas",
@@ -830,11 +878,12 @@
     "answer": 0,
     "explanation": "Function returns a transformed value; Consumer returns no result and Predicate returns boolean.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-lambdas-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "lambdas",
@@ -847,11 +896,12 @@
     "answer": 0,
     "explanation": "Java requires captured locals to be final or effectively final.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-lambdas-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "lambdas",
@@ -864,11 +914,12 @@
     "answer": 0,
     "explanation": "Final prevents reference reassignment, not concurrent mutations of the referenced list.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-lambdas-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "lambdas",
@@ -881,11 +932,12 @@
     "answer": 0,
     "explanation": "andThen feeds the receiver result into the next function; compose reverses that ordering.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-lambdas-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "lambdas",
@@ -898,11 +950,12 @@
     "answer": 0,
     "explanation": "Lambda expressions retain the enclosing meaning of this rather than introducing an anonymous-class this.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-optional-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "optional",
@@ -915,11 +968,12 @@
     "answer": 0,
     "explanation": "Use ofNullable for nullable input. Optional cannot hold a present null.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-optional-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "optional",
@@ -932,11 +986,12 @@
     "answer": 0,
     "explanation": "orElse receives an already-evaluated argument; orElseGet invokes its supplier only when absent.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-optional-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "optional",
@@ -949,11 +1004,12 @@
     "answer": 0,
     "explanation": "flatMap composes an Optional-returning mapper without adding a wrapper layer.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-optional-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "optional",
@@ -966,11 +1022,12 @@
     "answer": 0,
     "explanation": "map treats a null mapping result as absence, unlike a present Optional value.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-optional-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "optional",
@@ -983,11 +1040,12 @@
     "answer": 0,
     "explanation": "Returning null breaks the explicit container contract and forces callers back to null checks.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-collectors-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collectors",
@@ -1000,11 +1058,12 @@
     "answer": 0,
     "explanation": "The two-argument toMap collector rejects duplicate mapped keys. Add a merge function to define a policy.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-collectors-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collectors",
@@ -1017,11 +1076,12 @@
     "answer": 0,
     "explanation": "An identity leaves any operand unchanged. Multiplying by one preserves the value.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-collectors-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collectors",
@@ -1034,11 +1094,12 @@
     "answer": 0,
     "explanation": "Different grouping changes subtraction results, so parallel partial reductions cannot freely regroup it.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-collectors-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collectors",
@@ -1051,11 +1112,12 @@
     "answer": 0,
     "explanation": "forEachOrdered respects the defined encounter order; forEach may execute actions in any order.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-collectors-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collectors",
@@ -1068,11 +1130,12 @@
     "answer": 0,
     "explanation": "toCollection states the result-container factory. Do not infer implementation guarantees from toList.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-datetime-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "datetime",
@@ -1085,11 +1148,12 @@
     "answer": 0,
     "explanation": "Instant represents a timeline position; local temporal types do not carry enough zone information.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-datetime-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "datetime",
@@ -1102,11 +1166,12 @@
     "answer": 0,
     "explanation": "LocalDateTime stores local fields without attaching an offset or zone.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-datetime-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "datetime",
@@ -1119,11 +1184,12 @@
     "answer": 0,
     "explanation": "A fixed Clock supplies controlled time and zone information without depending on the wall clock.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-datetime-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "datetime",
@@ -1136,11 +1202,12 @@
     "answer": 0,
     "explanation": "A local calendar day can span a different number of elapsed hours when the offset changes.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-datetime-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "datetime",
@@ -1153,11 +1220,12 @@
     "answer": 0,
     "explanation": "Period models calendar units; Duration models seconds and nanoseconds.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-io-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "io",
@@ -1170,11 +1238,12 @@
     "answer": 0,
     "explanation": "Files.lines owns an open file resource. Terminal consumption does not replace explicit closure.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-io-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "io",
@@ -1187,11 +1256,12 @@
     "answer": 0,
     "explanation": "normalize is syntactic. Resolving the actual filesystem path requires filesystem-aware operations.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-io-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "io",
@@ -1204,11 +1274,12 @@
     "answer": 0,
     "explanation": "The check and use are separate operations, allowing a race between them.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-io-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "io",
@@ -1221,11 +1292,12 @@
     "answer": 0,
     "explanation": "Incremental processing bounds memory. Whole-file methods scale with input size.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-io-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "io",
@@ -1238,11 +1310,12 @@
     "answer": 0,
     "explanation": "Atomic support depends on the provider and filesystem. A fallback policy must be explicit.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-http-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "http",
@@ -1255,11 +1328,12 @@
     "answer": 0,
     "explanation": "HTTP error statuses are response data, not automatically Java transport exceptions.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-http-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "http",
@@ -1272,11 +1346,12 @@
     "answer": 0,
     "explanation": "The immutable client is designed for multiple requests and manages reusable connection resources.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-http-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "http",
@@ -1289,11 +1364,12 @@
     "answer": 0,
     "explanation": "A timeout leaves the remote outcome uncertain. Use domain-aware idempotency and reconciliation.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-http-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "http",
@@ -1306,11 +1382,12 @@
     "answer": 0,
     "explanation": "The client builder sets connection establishment timeout; request timeout is a distinct configuration.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-http-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "http",
@@ -1323,11 +1400,12 @@
     "answer": 0,
     "explanation": "Choose a bounded or streaming strategy when body size is not controlled.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-jdbc-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jdbc",
@@ -1340,11 +1418,12 @@
     "answer": 0,
     "explanation": "JDBC connections default to auto-commit. Disable it explicitly to group statements into a transaction.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-jdbc-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jdbc",
@@ -1357,11 +1436,12 @@
     "answer": 0,
     "explanation": "SQL identifiers are syntax, not bound data values. Use validated identifiers when dynamic structure is required.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-jdbc-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jdbc",
@@ -1374,11 +1454,12 @@
     "answer": 0,
     "explanation": "A shared transaction groups the statements; independent auto-commits can leave partial effects.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-jdbc-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jdbc",
@@ -1391,11 +1472,12 @@
     "answer": 0,
     "explanation": "A JDBC transaction covers its database work, not arbitrary external side effects.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-jdbc-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jdbc",
@@ -1408,11 +1490,12 @@
     "answer": 0,
     "explanation": "The pool provides bounded connection reuse; it does not make the database infinitely scalable.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-serialization-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "serialization",
@@ -1425,11 +1508,12 @@
     "answer": 0,
     "explanation": "Native object serialization and JSON mapping are different mechanisms.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-serialization-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "serialization",
@@ -1442,11 +1526,12 @@
     "answer": 0,
     "explanation": "Native deserialization can execute object-reconstruction behavior. Avoid it for untrusted payloads.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-serialization-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "serialization",
@@ -1459,11 +1544,12 @@
     "answer": 0,
     "explanation": "transient concerns default native serialization; JSON libraries have their own mapping rules.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-serialization-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "serialization",
@@ -1476,11 +1562,12 @@
     "answer": 0,
     "explanation": "External consumers depend on field names and requiredness, unlike internal implementation details.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-serialization-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "serialization",
@@ -1493,11 +1580,12 @@
     "answer": 0,
     "explanation": "The identifier participates in compatibility checks; it is not a general migration mechanism.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-executors-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "executors",
@@ -1510,11 +1598,12 @@
     "answer": 0,
     "explanation": "The worker count is bounded, but pending tasks can accumulate in the unbounded queue.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-executors-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "executors",
@@ -1527,11 +1616,12 @@
     "answer": 0,
     "explanation": "A timed get limits waiting. Cancellation is a separate action and remains cooperative.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-executors-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "executors",
@@ -1544,11 +1634,12 @@
     "answer": 0,
     "explanation": "Orderly shutdown stops accepting work without automatically abandoning already accepted tasks.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-executors-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "executors",
@@ -1561,11 +1652,12 @@
     "answer": 0,
     "explanation": "Restoring the flag lets higher layers observe the interruption request.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-executors-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "executors",
@@ -1578,11 +1670,12 @@
     "answer": 0,
     "explanation": "The task must respond to interruption; cancellation does not forcibly terminate arbitrary Java code.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-futures-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "futures",
@@ -1595,11 +1688,12 @@
     "answer": 0,
     "explanation": "thenCompose chains an asynchronous result without producing a nested future.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-futures-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "futures",
@@ -1612,11 +1706,12 @@
     "answer": 0,
     "explanation": "Non-async stages may execute on a completion thread. Do not assume independent scheduling.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-futures-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "futures",
@@ -1629,11 +1724,12 @@
     "answer": 0,
     "explanation": "The default async facility generally uses the common pool, with documented fallback behavior for low parallelism.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-futures-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "futures",
@@ -1646,11 +1742,12 @@
     "answer": 0,
     "explanation": "exceptionally is a recovery transformation. whenComplete observes the outcome without normalizing a failure.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-futures-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "futures",
@@ -1663,11 +1760,12 @@
     "answer": 0,
     "explanation": "It controls future completion, not arbitrary underlying work. Cancellation requires separate cooperation.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-virtual-threads-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "virtual-threads",
@@ -1680,11 +1778,12 @@
     "answer": 0,
     "explanation": "Virtual threads improve scalable waiting and concurrency, not the execution speed of CPU work.",
     "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-virtual-threads-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "virtual-threads",
@@ -1697,11 +1796,12 @@
     "answer": 0,
     "explanation": "Virtual threads are intended to be cheap per-task threads. Bound downstream resources separately.",
     "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-virtual-threads-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "virtual-threads",
@@ -1714,11 +1814,12 @@
     "answer": 0,
     "explanation": "In Java 21 a blocked virtual thread can remain mounted while in a synchronized region. Later releases differ.",
     "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-virtual-threads-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "virtual-threads",
@@ -1731,11 +1832,12 @@
     "answer": 0,
     "explanation": "A JVM can exit when no non-daemon threads remain; manage task lifetimes explicitly.",
     "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-virtual-threads-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "virtual-threads",
@@ -1748,11 +1850,12 @@
     "answer": 0,
     "explanation": "Cheap threads do not create more database capacity. Limit the scarce operation directly.",
     "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-locks-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "locks",
@@ -1765,11 +1868,12 @@
     "answer": 0,
     "explanation": "Without finally, an exception can leave the lock held and block other threads indefinitely.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-locks-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "locks",
@@ -1782,11 +1886,12 @@
     "answer": 0,
     "explanation": "Spurious wakeups and intervening state changes require rechecking the shared predicate.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-locks-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "locks",
@@ -1799,11 +1904,12 @@
     "answer": 0,
     "explanation": "sleep pauses execution without releasing monitors held by the thread.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-locks-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "locks",
@@ -1816,11 +1922,12 @@
     "answer": 0,
     "explanation": "A consistent order removes cycles caused by opposite acquisition order.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-locks-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "locks",
@@ -1833,11 +1940,12 @@
     "answer": 0,
     "explanation": "Readers must participate in the synchronization or use another correct publication and visibility mechanism.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-jvm-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jvm",
@@ -1850,11 +1958,12 @@
     "answer": 0,
     "explanation": "The Java compiler produces class files for JVM loading and execution.",
     "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-jvm-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jvm",
@@ -1867,11 +1976,12 @@
     "answer": 0,
     "explanation": "Runtime compatibility depends on class-file version and platform APIs; target the intended release explicitly.",
     "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-jvm-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jvm",
@@ -1884,11 +1994,12 @@
     "answer": 0,
     "explanation": "Two defining loaders can create distinct runtime types with the same binary name.",
     "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-jvm-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jvm",
@@ -1901,11 +2012,12 @@
     "answer": 0,
     "explanation": "Compile-time constants can be inlined and their use does not necessarily trigger class initialization.",
     "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-jvm-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jvm",
@@ -1918,11 +2030,12 @@
     "answer": 0,
     "explanation": "A failed class initialization can lead later active uses to report NoClassDefFoundError.",
     "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-memory-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "memory",
@@ -1935,11 +2048,12 @@
     "answer": 0,
     "explanation": "Tracing garbage collectors can reclaim unreachable cycles.",
     "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-memory-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "memory",
@@ -1952,11 +2066,12 @@
     "answer": 0,
     "explanation": "A reachable cache can retain data indefinitely unless the application evicts it.",
     "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-memory-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "memory",
@@ -1969,11 +2084,12 @@
     "answer": 0,
     "explanation": "The process also consumes memory for stacks, class metadata, code, and native resources.",
     "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-memory-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "memory",
@@ -1986,11 +2102,12 @@
     "answer": 0,
     "explanation": "System.gc is a request with implementation and configuration caveats, not a deterministic reclamation API.",
     "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-memory-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "memory",
@@ -2003,11 +2120,12 @@
     "answer": 0,
     "explanation": "External resources need an explicit ownership and closure discipline independent of GC.",
     "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-performance-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "performance",
@@ -2020,11 +2138,12 @@
     "answer": 0,
     "explanation": "Percentiles describe an observed distribution and reveal tail behavior hidden by an average.",
     "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-performance-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "performance",
@@ -2037,11 +2156,12 @@
     "answer": 0,
     "explanation": "JFR records runtime events useful for diagnosing CPU, allocation, contention, and other behavior.",
     "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-performance-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "performance",
@@ -2054,11 +2174,12 @@
     "answer": 0,
     "explanation": "Dead-code elimination, folding, and compilation state can dominate naive measurements.",
     "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-performance-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "performance",
@@ -2071,11 +2192,12 @@
     "answer": 0,
     "explanation": "Thread dumps expose thread states, stacks, and lock relationships at observation time.",
     "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-performance-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "performance",
@@ -2088,11 +2210,12 @@
     "answer": 0,
     "explanation": "An apparent throughput gain can hide tail latency, increased errors, or unsustainable resource use.",
     "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-reflection-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "reflection",
@@ -2105,11 +2228,12 @@
     "answer": 0,
     "explanation": "RUNTIME retains the metadata for reflective access; SOURCE and CLASS have different lifetimes.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-reflection-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "reflection",
@@ -2122,11 +2246,12 @@
     "answer": 0,
     "explanation": "Annotations are metadata rather than self-executing code.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-reflection-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "reflection",
@@ -2139,11 +2264,12 @@
     "answer": 0,
     "explanation": "getMethods includes public methods from the class and inherited public methods.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-reflection-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "reflection",
@@ -2156,11 +2282,12 @@
     "answer": 0,
     "explanation": "InvocationTargetException wraps an exception thrown by the invoked target; inspect its cause.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-reflection-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "reflection",
@@ -2173,11 +2300,12 @@
     "answer": 0,
     "explanation": "Strong encapsulation can prevent deep reflective access unless the package is appropriately opened.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-modules-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "modules",
@@ -2190,11 +2318,12 @@
     "answer": 0,
     "explanation": "The module descriptor declares its name, dependencies, exports, opens, and service relationships.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-modules-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "modules",
@@ -2207,11 +2336,12 @@
     "answer": 0,
     "explanation": "opens addresses runtime reflection; exports exposes a public API and is a different contract.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-modules-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "modules",
@@ -2224,11 +2354,12 @@
     "answer": 0,
     "explanation": "Java member access rules remain in force after the package is exported.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-modules-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "modules",
@@ -2241,11 +2372,12 @@
     "answer": 0,
     "explanation": "ServiceLoader supports provider discovery separately from a concrete implementation dependency.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-modules-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "modules",
@@ -2258,11 +2390,12 @@
     "answer": 0,
     "explanation": "jlink assembles a runtime containing selected modules and their required dependencies.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-testing-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "testing",
@@ -2275,11 +2408,12 @@
     "answer": 0,
     "explanation": "A supplied clock lets tests control time without scheduling assumptions.",
     "source": "https://docs.junit.org/current/user-guide/",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-testing-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "testing",
@@ -2292,11 +2426,12 @@
     "answer": 0,
     "explanation": "A completion signal tests actual behavior and a timeout bounds a failed test.",
     "source": "https://docs.junit.org/current/user-guide/",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-testing-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "testing",
@@ -2309,11 +2444,12 @@
     "answer": 0,
     "explanation": "Coverage records executed code, not every input, branch interaction, invariant, or meaningful assertion.",
     "source": "https://docs.junit.org/current/user-guide/",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-testing-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "testing",
@@ -2326,11 +2462,12 @@
     "answer": 0,
     "explanation": "assertThrows fails when the expected type is not thrown and returns the exception for inspection.",
     "source": "https://docs.junit.org/current/user-guide/",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-testing-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "testing",
@@ -2343,11 +2480,12 @@
     "answer": 0,
     "explanation": "Use explicit validation and exceptions for required checks, regardless of runtime assertion flags.",
     "source": "https://docs.junit.org/current/user-guide/",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-security-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "security",
@@ -2360,11 +2498,12 @@
     "answer": 0,
     "explanation": "SecureRandom is intended for cryptographically strong random values; ordinary generators are not.",
     "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-security-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "security",
@@ -2377,11 +2516,12 @@
     "answer": 0,
     "explanation": "Authorization must check the caller’s permission independently of syntax validation.",
     "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-security-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "security",
@@ -2394,11 +2534,12 @@
     "answer": 0,
     "explanation": "Password storage needs a suitable salted and costed password-hashing scheme, not a fast general hash alone.",
     "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-security-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "security",
@@ -2411,11 +2552,12 @@
     "answer": 0,
     "explanation": "Logs are another data store and can expose credentials long after the request completes.",
     "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-security-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "security",
@@ -2428,11 +2570,12 @@
     "answer": 0,
     "explanation": "Expansion and parsing limits defend resource boundaries; compressed size alone does not bound work.",
     "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-builds-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "builds",
@@ -2445,11 +2588,12 @@
     "answer": 0,
     "explanation": "The wrapper standardizes tool invocation; dependencies and a suitable Java toolchain still matter.",
     "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-builds-2",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "builds",
@@ -2462,11 +2606,12 @@
     "answer": 0,
     "explanation": "Constructor parameters expose dependencies and let tests provide controlled implementations.",
     "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-builds-3",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "builds",
@@ -2479,11 +2624,12 @@
     "answer": 0,
     "explanation": "Transitive libraries can run in the application and require version, compatibility, and security management.",
     "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-builds-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "builds",
@@ -2496,11 +2642,12 @@
     "answer": 0,
     "explanation": "Existing compiled clients link against binary descriptors; recompiling source is a different compatibility question.",
     "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-builds-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "builds",
@@ -2513,11 +2660,12 @@
     "answer": 0,
     "explanation": "A clean build exposes dependencies on workstation-only state, though it does not prove all runtime behavior.",
     "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-equality-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "equality",
@@ -2530,11 +2678,12 @@
     "answer": 0,
     "explanation": "Hash collisions are allowed; only equal objects are required to share a hash code.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-equality-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "equality",
@@ -2547,11 +2696,12 @@
     "answer": 0,
     "explanation": "Object.equals uses reference identity unless a class overrides it.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-generics-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "generics",
@@ -2564,11 +2714,12 @@
     "answer": 0,
     "explanation": "Erasure prevents checking String element arguments this way. Use a reifiable type such as List<?>.",
     "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-generics-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "generics",
@@ -2581,11 +2732,12 @@
     "answer": 0,
     "explanation": "The actual list could be List<Object>, so its existing contents are not guaranteed to be Integers.",
     "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-streams-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "streams",
@@ -2598,11 +2750,12 @@
     "answer": 0,
     "explanation": "flatMap combines mapped streams into one stream of their elements.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-streams-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "streams",
@@ -2615,11 +2768,12 @@
     "answer": 0,
     "explanation": "Parallel actions can execute concurrently; shared mutable accumulation needs a correct collector or synchronization strategy.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-concurrency-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "concurrency",
@@ -2632,11 +2786,12 @@
     "answer": 0,
     "explanation": "The map coordinates its own operations. The value object needs its own synchronization or immutability contract.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-concurrency-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "concurrency",
@@ -2649,11 +2804,12 @@
     "answer": 0,
     "explanation": "Timing is not synchronization. Use documented happens-before relationships.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-exceptions-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "exceptions",
@@ -2666,11 +2822,12 @@
     "answer": 0,
     "explanation": "An abruptly completing finally replaces the pending completion, hiding the original failure.",
     "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-exceptions-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "exceptions",
@@ -2683,11 +2840,12 @@
     "answer": 0,
     "explanation": "A resource must implement AutoCloseable; its close method is called by the generated cleanup logic.",
     "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-runtime-4",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "runtime",
@@ -2700,11 +2858,12 @@
     "answer": 0,
     "explanation": "Both variables alias the same list unless code explicitly creates another collection.",
     "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-runtime-5",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "runtime",
@@ -2717,11 +2876,12 @@
     "answer": 0,
     "explanation": "Passing a reference by value still lets the method mutate the shared referenced object.",
     "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-types-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "types",
@@ -2735,11 +2895,12 @@
     "answer": 0,
     "explanation": "Ordinary int addition wraps on overflow. Math.addExact would detect overflow instead.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-strings-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "strings",
@@ -2753,11 +2914,12 @@
     "answer": 0,
     "explanation": "StringBuilder is mutable, so append changes its contents before length is evaluated.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-runtime-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "runtime",
@@ -2771,11 +2933,12 @@
     "answer": 0,
     "explanation": "The mutation affects the shared array. Reassigning the local parameter does not replace the caller’s reference.",
     "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
-    "difficulty": "Foundation"
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-object-design-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "object-design",
@@ -2789,11 +2952,12 @@
     "answer": 0,
     "explanation": "The argument’s compile-time type is Object, so overload resolution selects pick(Object).",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-exceptions-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "exceptions",
@@ -2807,11 +2971,12 @@
     "answer": 0,
     "explanation": "The abruptly completing finally replaces the pending exception. This is why throwing from finally can hide the original failure.",
     "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-records-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "records",
@@ -2825,11 +2990,12 @@
     "answer": 0,
     "explanation": "A compact constructor can validate arguments before implicit component assignment.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-pattern-matching-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "pattern-matching",
@@ -2843,11 +3009,12 @@
     "answer": 0,
     "explanation": "The guarded String case matches first because the string is blank.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-collections-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collections",
@@ -2861,11 +3028,12 @@
     "answer": 0,
     "explanation": "The wrapper is a view. Mutations through the modifiable original remain visible.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-equality-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "equality",
@@ -2879,11 +3047,12 @@
     "answer": 0,
     "explanation": "The record’s generated value equality and hash code make these keys equal.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-generics-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "generics",
@@ -2897,11 +3066,12 @@
     "answer": 0,
     "explanation": "The extends bound is a producer contract. The compiler cannot permit an Integer write for every possible Number subtype.",
     "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-lambdas-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "lambdas",
@@ -2915,11 +3085,12 @@
     "answer": 0,
     "explanation": "A captured local variable cannot be reassigned, even after lambda construction.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-streams-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "streams",
@@ -2933,11 +3104,12 @@
     "answer": 0,
     "explanation": "filter retains 2 and 4, then map squares each retained value.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-collectors-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collectors",
@@ -2951,11 +3123,12 @@
     "answer": 0,
     "explanation": "Two strings have length one; the downstream counting collector reports their count as a Long.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-optional-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "optional",
@@ -2969,11 +3142,12 @@
     "answer": 0,
     "explanation": "The Optional is present, so the orElseGet supplier is not invoked.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-datetime-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "datetime",
@@ -2987,11 +3161,12 @@
     "answer": 0,
     "explanation": "LocalDate is immutable. The new date returned by plusDays was not assigned.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-io-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "io",
@@ -3005,11 +3180,12 @@
     "answer": 0,
     "explanation": "Try-with-resources runs its cleanup when leaving the body, including via return or exception.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-http-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "http",
@@ -3023,11 +3199,12 @@
     "answer": 0,
     "explanation": "Connection timeout is not an end-to-end application deadline.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-jdbc-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jdbc",
@@ -3041,11 +3218,12 @@
     "answer": 0,
     "explanation": "A prepared statement binds a data value into the parameter position, rather than substituting SQL structure.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-serialization-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "serialization",
@@ -3059,11 +3237,12 @@
     "answer": 0,
     "explanation": "transient affects default Java object serialization; other mapping libraries define their own policies.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-concurrency-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "concurrency",
@@ -3077,11 +3256,12 @@
     "answer": 0,
     "explanation": "Both increments are atomic, and joining both threads waits for their completion.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-locks-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "locks",
@@ -3095,11 +3275,12 @@
     "answer": 0,
     "explanation": "The finally block preserves lock release on exceptional exit. The whole locking design still needs a valid invariant.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-executors-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "executors",
@@ -3113,11 +3294,12 @@
     "answer": 0,
     "explanation": "The Callable returns 42, and Future.get waits for and returns that result.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-futures-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "futures",
@@ -3131,11 +3313,12 @@
     "answer": 0,
     "explanation": "The transformations are sequentially dependent: (3 + 1) * 2.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-virtual-threads-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "virtual-threads",
@@ -3149,11 +3332,12 @@
     "answer": 0,
     "explanation": "Virtual threads and this executor are standard Java 21 features, not preview APIs.",
     "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-jvm-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jvm",
@@ -3167,11 +3351,12 @@
     "answer": 0,
     "explanation": "javap inspects class files, and -c includes disassembled bytecode.",
     "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-memory-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "memory",
@@ -3185,11 +3370,12 @@
     "answer": 0,
     "explanation": "The root-reachable list keeps references to the arrays; application eviction is needed to bound retention.",
     "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-performance-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "performance",
@@ -3203,11 +3389,12 @@
     "answer": 0,
     "explanation": "Unused computation can disappear, so the measurement may not time the intended work.",
     "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-testing-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "testing",
@@ -3221,11 +3408,12 @@
     "answer": 0,
     "explanation": "Injecting Clock exposes the time dependency and permits deterministic inputs.",
     "source": "https://docs.junit.org/current/user-guide/",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-reflection-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "reflection",
@@ -3239,11 +3427,12 @@
     "answer": 0,
     "explanation": "SOURCE annotations are not retained in compiled class files for runtime reflection.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-modules-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "modules",
@@ -3257,11 +3446,12 @@
     "answer": 0,
     "explanation": "exports applies to the named package’s public API; opens is the separate reflection mechanism.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-builds-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "builds",
@@ -3275,11 +3465,12 @@
     "answer": 0,
     "explanation": "The caller supplies the required collaborator explicitly through the constructor.",
     "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-security-code-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "security",
@@ -3293,11 +3484,12 @@
     "answer": 0,
     "explanation": "SecureRandom is designed for security-sensitive randomness; storage, transport, and authorization remain separate concerns.",
     "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
-    "difficulty": "Advanced"
+    "difficulty": "Advanced",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-types-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "types",
@@ -3310,11 +3502,12 @@
     "answer": 0,
     "explanation": "Integer division truncates toward zero, so -7 / 2 is -3.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-strings-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "strings",
@@ -3327,11 +3520,12 @@
     "answer": 0,
     "explanation": "Repeating a string zero times produces the empty string.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-runtime-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "runtime",
@@ -3344,11 +3538,12 @@
     "answer": 0,
     "explanation": "Instance fields receive default values as part of object creation before explicit initialization.",
     "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-extra-object-design-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "object-design",
@@ -3361,11 +3556,12 @@
     "answer": 0,
     "explanation": "Private methods are not inherited and cannot be overridden.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-exceptions-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "exceptions",
@@ -3378,11 +3574,12 @@
     "answer": 0,
     "explanation": "An abruptly completing finally block replaces the prior completion reason. Unlike try-with-resources, it does not automatically preserve the original as suppressed.",
     "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-extra-records-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "records",
@@ -3395,11 +3592,12 @@
     "answer": 0,
     "explanation": "Record instance state is defined by its components. Additional static fields are allowed.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-extra-pattern-matching-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "pattern-matching",
@@ -3412,11 +3610,12 @@
     "answer": 0,
     "explanation": "A default label alone does not handle a null selector. Java 21 allows an explicit case null.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-extra-collections-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collections",
@@ -3429,11 +3628,12 @@
     "answer": 0,
     "explanation": "pollFirst returns null on an empty deque; removeFirst and getFirst throw NoSuchElementException.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-extra-equality-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "equality",
@@ -3446,11 +3646,12 @@
     "answer": 0,
     "explanation": "A map has at most one mapping for keys that are equal. put replaces the associated value.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-generics-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "generics",
@@ -3463,11 +3664,12 @@
     "answer": 0,
     "explanation": "A type variable is not reifiable, so Java prohibits directly creating an array with T as its component type.",
     "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-extra-lambdas-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "lambdas",
@@ -3480,11 +3682,12 @@
     "answer": 0,
     "explanation": "Lambdas do not introduce a new meaning for this; it retains its enclosing lexical meaning.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-streams-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "streams",
@@ -3497,11 +3700,12 @@
     "answer": 0,
     "explanation": "Universal matching is vacuously true for an empty stream; the predicate is not evaluated.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-collectors-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "collectors",
@@ -3514,11 +3718,12 @@
     "answer": 0,
     "explanation": "The downstream counting collector counts the elements of each group and returns Long values.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-optional-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "optional",
@@ -3531,11 +3736,12 @@
     "answer": 0,
     "explanation": "An empty Optional produces an empty stream.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-extra-datetime-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "datetime",
@@ -3548,11 +3754,12 @@
     "answer": 0,
     "explanation": "LocalDate stores a date such as 2026-11-27 without a time of day or time zone.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-extra-io-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "io",
@@ -3565,11 +3772,12 @@
     "answer": 0,
     "explanation": "normalize is a lexical operation. Resolving real paths and symbolic links requires file-system access, such as toRealPath.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-extra-http-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "http",
@@ -3582,11 +3790,12 @@
     "answer": 0,
     "explanation": "An HTTP error status is still an HTTP response. Transport failures and status handling are distinct.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-jdbc-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jdbc",
@@ -3599,11 +3808,12 @@
     "answer": 0,
     "explanation": "With auto-commit disabled, savepoints mark positions for partial rollback within the current transaction.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-serialization-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "serialization",
@@ -3616,11 +3826,12 @@
     "answer": 0,
     "explanation": "Default serialization captures eligible instance state, not class-level static state.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-extra-concurrency-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "concurrency",
@@ -3633,11 +3844,12 @@
     "answer": 0,
     "explanation": "Volatile gives visibility and ordering but does not make a compound increment atomic. Use an atomic counter or synchronization.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-extra-locks-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "locks",
@@ -3650,11 +3862,12 @@
     "answer": 0,
     "explanation": "A waiter must recheck shared state after reacquiring the lock, including after spurious wakeups or state changes by other threads.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-executors-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "executors",
@@ -3667,11 +3880,12 @@
     "answer": 0,
     "explanation": "A timed get bounds the caller’s wait. Cancellation is a separate operation.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-futures-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "futures",
@@ -3684,11 +3898,12 @@
     "answer": 0,
     "explanation": "exceptionally runs for exceptional completion and can recover by returning a replacement value.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-extra-virtual-threads-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "virtual-threads",
@@ -3701,11 +3916,12 @@
     "answer": 0,
     "explanation": "Each virtual thread can have its own thread-local state. Resource-per-thread caching can become expensive at large thread counts.",
     "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-jvm-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "jvm",
@@ -3718,11 +3934,12 @@
     "answer": 0,
     "explanation": "Obtaining a class literal does not by itself constitute an active use that triggers class initialization.",
     "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-extra-memory-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "memory",
@@ -3735,11 +3952,12 @@
     "answer": 0,
     "explanation": "Garbage collection reclaims unreachable objects. Objects kept reachable by an ever-growing cache or collection cannot be reclaimed merely because they are no longer useful.",
     "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-extra-performance-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "performance",
@@ -3752,11 +3970,12 @@
     "answer": 0,
     "explanation": "An optimizer can remove computations with no observable effect. Benchmark harnesses provide ways to consume results.",
     "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-3"
   },
   {
     "id": "java-extra-testing-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "testing",
@@ -3769,11 +3988,12 @@
     "answer": 0,
     "explanation": "A supplied clock makes the time dependency explicit and allows deterministic boundary tests.",
     "source": "https://docs.junit.org/current/user-guide/",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-reflection-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "reflection",
@@ -3786,11 +4006,12 @@
     "answer": 0,
     "explanation": "getDeclaredMethods inspects declarations on the class itself; inherited methods are excluded and access rules still apply to invocation.",
     "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-modules-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "modules",
@@ -3803,11 +4024,12 @@
     "answer": 0,
     "explanation": "A transitive requires directive propagates readability to modules that read the declaring module.",
     "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-2"
   },
   {
     "id": "java-extra-builds-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "builds",
@@ -3820,11 +4042,12 @@
     "answer": 0,
     "explanation": "Locking resolved versions limits changes caused by dependency resolution. Reproducibility also depends on tools, inputs, and the environment.",
     "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
   },
   {
     "id": "java-extra-security-1",
-    "revision": 1,
+    "revision": 2,
     "track": "java",
     "java_version": "21",
     "topic": "security",
@@ -3837,6 +4060,1735 @@
     "answer": 0,
     "explanation": "Avoid invoking a shell with untrusted command text. Prefer APIs or a fixed executable with separately supplied, validated arguments.",
     "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
-    "difficulty": "Intermediate"
+    "difficulty": "Intermediate",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-types-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "types",
+    "prompt": "A local declared as var total = 3 is later assigned 3.5. What happens?",
+    "options": [
+      "Compilation fails because total is an int",
+      "The variable changes to double",
+      "The value silently becomes 3"
+    ],
+    "answer": 0,
+    "explanation": "A wrapper may be absent, but an int cannot represent null. Unboxing tries to obtain its primitive value. var fixes a type at compilation; it does not permit later changes of type.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-types-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "types",
+    "prompt": "What is stored by double fraction = 9 / 4?",
+    "options": [
+      "2.0",
+      "2.25",
+      "A compilation error"
+    ],
+    "answer": 0,
+    "explanation": "The assignment target does not change how the right side is evaluated. Promote an operand before arithmetic. Integer division truncates toward zero; exact arithmetic methods detect overflow instead of wrapping.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-types-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "types",
+    "prompt": "Which comparison tests numerical equality of BigDecimal values even when their scales differ?",
+    "options": [
+      "a.compareTo(b) == 0",
+      "a == b",
+      "a.equals(b) always ignores scale"
+    ],
+    "answer": 0,
+    "explanation": "String construction preserves the intended decimal. equals includes scale, compareTo tests numeric ordering, and a division such as one third needs a stated rounding policy.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-strings-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "strings",
+    "prompt": "After String s = \"cat\"; s.replace(\"c\", \"b\"); what is s?",
+    "options": [
+      "\"cat\"",
+      "\"bat\"",
+      "null"
+    ],
+    "answer": 0,
+    "explanation": "String operations return values; ignoring the result leaves the original unchanged. equals compares content, while Objects.equals handles a possibly null reference.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-strings-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "strings",
+    "prompt": "A string containing one supplementary Unicode code point has what length()?",
+    "options": [
+      "2 UTF-16 code units",
+      "Always 1",
+      "Always 0"
+    ],
+    "answer": 0,
+    "explanation": "A supplementary Unicode character occupies two UTF-16 code units. A code point count still need not equal a user-perceived character count. StringBuilder accumulates text, and repeat(0) creates no copies.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-strings-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "strings",
+    "prompt": "Which call searches for a regex match anywhere in a longer input?",
+    "options": [
+      "pattern.matcher(input).find()",
+      "input.matches(regex) always searches a substring",
+      "Pattern.quote(input) executes the search"
+    ],
+    "answer": 0,
+    "explanation": "find searches for a matching part; matches requires the whole input. Quoting prevents the plus sign from becoming a regex repetition operator. Reuse the Pattern, not a shared mutable Matcher.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-runtime-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "runtime",
+    "prompt": "A method sets its object parameter to null. Does that alone set the caller’s variable to null?",
+    "options": [
+      "No; only the parameter is reassigned",
+      "Yes; Java passes variables by reference",
+      "Only if the parameter is final"
+    ],
+    "answer": 0,
+    "explanation": "The parameter receives a copy of the reference. add reaches the shared object; assigning a different list changes only the parameter. No caller variable is reassigned.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-runtime-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "runtime",
+    "prompt": "Can a final List reference refer to a list whose contents change?",
+    "options": [
+      "Yes, if the list supports mutation",
+      "No; final freezes the object graph",
+      "Only after a cast"
+    ],
+    "answer": 0,
+    "explanation": "final forbids another assignment to source, not source.add. The read-only view follows the backing list; the copy records its elements at the time of copying. Neither deep-copies mutable elements.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-runtime-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "runtime",
+    "prompt": "What is the default value of an instance field declared boolean ready?",
+    "options": [
+      "false",
+      "true",
+      "No default exists for fields"
+    ],
+    "answer": 0,
+    "explanation": "Instance fields first receive defaults such as 0 or null. Locals require definite assignment. Returning from a method does not release objects still reachable from a static collection or close external resources.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-object-design-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "object-design",
+    "prompt": "Why is calling an overridable method from a constructor risky?",
+    "options": [
+      "It can use subclass state before subclass initialization",
+      "Java disables all overriding in constructors",
+      "The subclass constructor runs twice"
+    ],
+    "answer": 0,
+    "explanation": "The superclass constructor runs before subclass field initializers. Runtime dispatch still reaches Child.show, exposing incomplete state. Prefer private or final initialization helpers.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-object-design-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "object-design",
+    "prompt": "Which decides the implementation of an overridden instance method call?",
+    "options": [
+      "The runtime class of the receiver",
+      "Only the declared reference type",
+      "The return variable’s type"
+    ],
+    "answer": 0,
+    "explanation": "Overridden instance methods dispatch on the runtime receiver. Static calls resolve by class, and overload selection uses compile-time argument types. A private superclass method is not inherited, so a same-signature subclass method is separate.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-object-design-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "object-design",
+    "prompt": "What does composition let Alert vary in this example?",
+    "options": [
+      "The sending behavior supplied to its constructor",
+      "The number of superclasses it extends",
+      "The visibility of Sender’s methods at runtime"
+    ],
+    "answer": 0,
+    "explanation": "Alert depends on a small capability rather than inheriting from a mail client. A test can supply a recording sender. A subtype should preserve the operations its parent promises, not merely reuse implementation.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-exceptions-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "exceptions",
+    "prompt": "Which checked failure must a caller catch or declare?",
+    "options": [
+      "IOException from a method that declares it",
+      "Every IllegalArgumentException",
+      "Every Error subclass"
+    ],
+    "answer": 0,
+    "explanation": "A checked failure is visible in the method contract. Translate failures only at a meaningful boundary, preserving the original exception as a cause rather than replacing it with an empty message.",
+    "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-exceptions-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "exceptions",
+    "prompt": "Two resources are declared left then right in try-with-resources. Which closes first?",
+    "options": [
+      "right",
+      "left",
+      "Their closing order is unspecified"
+    ],
+    "answer": 0,
+    "explanation": "Resources close in reverse order. If the body throws and close also throws, the body exception remains primary and close failures are available through getSuppressed(). Cleanup does not silently replace the body failure.",
+    "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-exceptions-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "exceptions",
+    "prompt": "What does a return in finally do to an earlier pending return?",
+    "options": [
+      "Replaces it with the finally return value",
+      "Adds the two return values",
+      "It is always rejected by the compiler"
+    ],
+    "answer": 0,
+    "explanation": "A finally block that completes abruptly replaces the earlier return or failure. This differs from try-with-resources suppression. In interruption handlers, propagate InterruptedException or restore the flag rather than hiding cancellation.",
+    "source": "https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-records-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "records",
+    "prompt": "Does copying a list into a record also deep-copy its mutable elements?",
+    "options": [
+      "No; List.copyOf copies the element references",
+      "Yes; it recursively clones every element",
+      "Only if the record is public"
+    ],
+    "answer": 0,
+    "explanation": "The compact constructor replaces the input with an unmodifiable snapshot. Generated accessors return that snapshot. Records may have static fields but cannot add instance fields beyond their components; arrays still use reference equality in generated record equality.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-records-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "records",
+    "prompt": "Why should a persisted enum value avoid ordinal()?",
+    "options": [
+      "Reordering constants changes the number",
+      "ordinal() is random each call",
+      "Enums cannot be compared"
+    ],
+    "answer": 0,
+    "explanation": "Enum constants have stable identity within the loaded enum type, so == is suitable. Their declaration positions are not a durable database or wire format; explicit codes avoid accidental renumbering.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-records-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "records",
+    "prompt": "Can an unrelated class implement a sealed interface without being a permitted direct subtype?",
+    "options": [
+      "No",
+      "Yes, if it is public",
+      "Yes, if it shares a method name"
+    ],
+    "answer": 0,
+    "explanation": "A sealed parent controls its direct subtypes. A permitted ordinary class must be final, sealed, or non-sealed. An exhaustive switch can then cover Done and Failed without a catch-all for unrelated types.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.10",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-pattern-matching-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "pattern-matching",
+    "prompt": "Which keyword provides a switch-expression value from a block arm?",
+    "options": [
+      "yield",
+      "continue",
+      "break with no value"
+    ],
+    "answer": 0,
+    "explanation": "Every path in a switch expression produces a result or throws. yield exits the current block arm with a value, and arrow rules do not fall through into another rule.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-pattern-matching-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "pattern-matching",
+    "prompt": "In Java 21, what is the purpose of when in a pattern-switch case?",
+    "options": [
+      "Adds a condition after the pattern matches",
+      "Causes fall-through",
+      "Catches exceptions thrown by the case"
+    ],
+    "answer": 0,
+    "explanation": "The guard is tested after the type matches. Put a guarded String case before the unconditional String case; a broad unconditional pattern can dominate later narrower ones and cause a compile error.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-pattern-matching-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "pattern-matching",
+    "prompt": "Which rule explicitly handles a null reference selector in a Java 21 pattern switch?",
+    "options": [
+      "case null -> ...",
+      "default always handles null",
+      "case Object x always handles null"
+    ],
+    "answer": 0,
+    "explanation": "default handles unmatched non-null inputs; it is not a replacement for case null. A reader should decide explicitly whether absence is valid input or an error.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.11",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-collections-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "collections",
+    "prompt": "After addLast(\"A\") and addLast(\"B\"), what does removeFirst() return?",
+    "options": [
+      "A",
+      "B",
+      "null"
+    ],
+    "answer": 0,
+    "explanation": "Adding at the tail and removing at the head is FIFO. poll returns null on an empty deque, while remove throws. ArrayDeque rejects null elements, so a null poll result is unambiguous. ArrayList.get has constant-time indexed access; LinkedList.get traverses.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-collections-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "collections",
+    "prompt": "Why does this length-ordered TreeSet keep only one of \"cat\" and \"dog\"?",
+    "options": [
+      "Its comparator considers them equivalent",
+      "TreeSet accepts only one String",
+      "String.equals ignores letters"
+    ],
+    "answer": 0,
+    "explanation": "The comparator returns zero for both three-character strings, so the TreeSet treats them as one position even though their equals result is false. Choose an ordering consistent with your intended membership.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-collections-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "collections",
+    "prompt": "Which operation is supported by the list returned by Arrays.asList?",
+    "options": [
+      "Replacing an existing element with set",
+      "Adding an extra element",
+      "Removing an element to shrink it"
+    ],
+    "answer": 0,
+    "explanation": "Read-only access through one reference does not freeze the backing collection. List.copyOf snapshots references; Arrays.asList is backed by an array of fixed size and permits replacement, not structural growth.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-equality-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "equality",
+    "prompt": "Can two distinct record instances with the same immutable components be equal?",
+    "options": [
+      "Yes; record equality compares component values",
+      "No; all equals methods compare identity",
+      "Only when their references are identical"
+    ],
+    "answer": 0,
+    "explanation": "A value type may make distinct instances equal. Equal instances must have equal hashes; different instances may collide. Object.equals itself tests identity, and equals(null) should be false.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-equality-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "equality",
+    "prompt": "How many mappings remain after putting two equal keys into a HashMap?",
+    "options": [
+      "One mapping for that key",
+      "Always two mappings",
+      "Zero; the duplicate removes both"
+    ],
+    "answer": 0,
+    "explanation": "An equal key replaces the value of the existing mapping. If equality-related key state changes after insertion, lookup may search a different bucket. A stable key avoids that mismatch.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-equality-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "equality",
+    "prompt": "Which compares int[] element content?",
+    "options": [
+      "Arrays.equals(a, b)",
+      "a == b",
+      "a.equals(b)"
+    ],
+    "answer": 0,
+    "explanation": "LinkedHashMap in its default insertion-order mode provides predictable iteration; HashMap does not. Arrays require an element-wise comparison API when content, rather than identity, is the intended value.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-generics-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "generics",
+    "prompt": "Why is List<Integer> not a subtype of List<Number>?",
+    "options": [
+      "It would permit non-Integer Number values to be written into it",
+      "Integer is not a Number",
+      "All lists are immutable"
+    ],
+    "answer": 0,
+    "explanation": "The rejected list assignment prevents an unsafe write at compilation. Array covariance allows the reference assignment but relies on a runtime store check.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-generics-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "generics",
+    "prompt": "What type is always safe when reading from List<? super Integer>?",
+    "options": [
+      "Object",
+      "Integer without a cast",
+      "Number without a cast"
+    ],
+    "answer": 0,
+    "explanation": "extends promises a readable upper bound, not a writable exact type. super allows Integer writes but only guarantees Object on reads. A sink could really be a List<Object> containing other types.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-generics-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "generics",
+    "prompt": "Which instanceof test is legal for an Object reference?",
+    "options": [
+      "value instanceof List<?>",
+      "value instanceof List<String>",
+      "value instanceof List<Integer>"
+    ],
+    "answer": 0,
+    "explanation": "Type erasure means the runtime does not generally retain List element type arguments for instanceof. An unbounded type variable is not a reifiable array component. Raw types and unchecked casts bypass protections instead of solving this.",
+    "source": "https://docs.oracle.com/javase/tutorial/java/generics/wildcardGuidelines.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-lambdas-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "lambdas",
+    "prompt": "Which standard interface supplies a value without taking an argument?",
+    "options": [
+      "Supplier<T>",
+      "Consumer<T>",
+      "Predicate<T>"
+    ],
+    "answer": 0,
+    "explanation": "Predicate returns boolean, Function maps an argument to a result, Supplier needs no argument, and Consumer returns no result. A compatible method reference is another way to provide the same behavior.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-lambdas-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "lambdas",
+    "prompt": "Does capturing a mutable list in a lambda make that list immutable?",
+    "options": [
+      "No; capture restricts variable reassignment, not object mutation",
+      "Yes; all captured objects become frozen",
+      "Only when the lambda is a Runnable"
+    ],
+    "answer": 0,
+    "explanation": "The variable must remain effectively final, but its referenced list may change. Sharing that list across threads would still need synchronization or a different data structure.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-lambdas-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "lambdas",
+    "prompt": "What is the order of f.compose(g)?",
+    "options": [
+      "g first, then f",
+      "f first, then g",
+      "Both simultaneously"
+    ],
+    "answer": 0,
+    "explanation": "andThen runs plus first, giving 4, then doubles to 8. compose doubles first, giving 6, then adds one. Standard functional interfaces usually cannot propagate checked exceptions without adapting the contract.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.27",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-streams-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "streams",
+    "prompt": "Which operation transforms one input into a stream of outputs and flattens them?",
+    "options": [
+      "flatMap",
+      "filter",
+      "count"
+    ],
+    "answer": 0,
+    "explanation": "flatMap expands each phrase to a stream of words and flattens the words into one pipeline. filter keeps words and map transforms each retained word.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-streams-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "streams",
+    "prompt": "Why should a second traversal start with values.stream() again?",
+    "options": [
+      "A stream is intended for only one traversal",
+      "count deletes the source list",
+      "filter permanently changes the source"
+    ],
+    "answer": 0,
+    "explanation": "The terminal operation drives traversal, and a consumed stream must not be reused. allMatch of an empty stream is true because no element violates the condition; the predicate is never evaluated.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-streams-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "streams",
+    "prompt": "What happens when add is called on Stream.toList() in Java 21?",
+    "options": [
+      "UnsupportedOperationException",
+      "The source grows",
+      "It always succeeds"
+    ],
+    "answer": 0,
+    "explanation": "Let the stream machinery gather results. A shared mutable ArrayList is not a safe parallel accumulator. toList returns an unmodifiable list, but mutable elements inside it would still need their own protection.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-collectors-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "collectors",
+    "prompt": "Which is an identity for multiplication in reduce?",
+    "options": [
+      "1",
+      "0",
+      "-1"
+    ],
+    "answer": 0,
+    "explanation": "One is the multiplication identity. Associativity allows regrouping partial results without changing the answer; subtraction fails this requirement, so it is unsuitable for a general parallel reduction.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-collectors-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "collectors",
+    "prompt": "What happens when toMap sees duplicate keys without a merge function?",
+    "options": [
+      "IllegalStateException",
+      "It always keeps the first value",
+      "It always stores both values under the same key"
+    ],
+    "answer": 0,
+    "explanation": "groupingBy builds groups, and counting returns Long counts. toMap needs a merge function when keys repeat; without one it throws IllegalStateException. Here concatenation is the stated merge rule.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-collectors-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "collectors",
+    "prompt": "Which action preserves encounter order on an ordered parallel stream?",
+    "options": [
+      "forEachOrdered",
+      "forEach always does",
+      "unordered"
+    ],
+    "answer": 0,
+    "explanation": "toCollection explicitly asks for a mutable ArrayList. Collectors.toList gives no such type or mutability guarantee. forEachOrdered preserves encounter order for an ordered stream; ordinary parallel forEach need not.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Collectors.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-optional-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "optional",
+    "prompt": "What should a method returning Optional<User> return when no user exists?",
+    "options": [
+      "Optional.empty()",
+      "null",
+      "Optional.of(null)"
+    ],
+    "answer": 0,
+    "explanation": "of requires a non-null value; ofNullable converts null to an empty container. Optional.stream produces zero or one element. The container itself should be non-null.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-optional-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "optional",
+    "prompt": "A mapper returns Optional<Address>. Which operation avoids nested Optional containers?",
+    "options": [
+      "flatMap",
+      "map always flattens",
+      "get"
+    ],
+    "answer": 0,
+    "explanation": "map wraps a returned value, turning a null result into empty. flatMap expects an Optional and flattens that extra container level. It is appropriate for a lookup that may itself be absent.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-optional-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "optional",
+    "prompt": "Which fallback avoids running its supplier when the Optional is present?",
+    "options": [
+      "orElseGet",
+      "orElse",
+      "Both always run the fallback"
+    ],
+    "answer": 0,
+    "explanation": "orElse is an ordinary method call whose argument is evaluated before the call. orElseGet accepts a supplier that runs only for an empty Optional. Use the latter for expensive or side-effecting fallback work.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-datetime-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "datetime",
+    "prompt": "Can a LocalDateTime by itself identify a unique global instant?",
+    "options": [
+      "No; a zone or offset is still needed",
+      "Yes; it always means UTC",
+      "Only when seconds are zero"
+    ],
+    "answer": 0,
+    "explanation": "LocalDate is a date, LocalDateTime is a local wall-clock reading, ZonedDateTime attaches zone rules, and Instant identifies a point on the global timeline. A wall time alone cannot identify a unique global instant.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-datetime-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "datetime",
+    "prompt": "Which type represents a date-based amount such as two months?",
+    "options": [
+      "Period",
+      "Instant",
+      "Duration always models calendar months"
+    ],
+    "answer": 0,
+    "explanation": "Calendar arithmetic keeps local calendar intent across the daylight-saving jump. Duration measures elapsed seconds, so 24 elapsed hours land an hour later on the wall clock. Period.ofMonths(1) is a calendar month, not a fixed number of seconds.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-datetime-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "datetime",
+    "prompt": "What does Clock.fixed let a test control?",
+    "options": [
+      "The instant returned by time-dependent code using that clock",
+      "The operating system clock for all programs",
+      "Every time zone rule permanently"
+    ],
+    "answer": 0,
+    "explanation": "The clock makes the current instant an explicit dependency. Decide whether expiry includes the exact boundary and test just before, at, and just after it without sleeping.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-io-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "io",
+    "prompt": "Does normalize prove that a file exists?",
+    "options": [
+      "No; it is a lexical path operation",
+      "Yes, if the path is absolute",
+      "Yes; it creates missing files"
+    ],
+    "answer": 0,
+    "explanation": "normalize simplifies path components lexically. It neither resolves symbolic links nor establishes that a file exists. Operate on the file and handle failures instead of assuming a preceding exists check guarantees success.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-io-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "io",
+    "prompt": "Which approach counts lines of a large file without loading every line at once?",
+    "options": [
+      "Files.lines inside try-with-resources",
+      "Files.readAllLines for an arbitrarily large file",
+      "Files.lines without ever closing it"
+    ],
+    "answer": 0,
+    "explanation": "Streaming avoids loading the whole file into memory. The terminal count consumes data but does not replace ownership cleanup: try-with-resources closes the stream on success and failure.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-io-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "io",
+    "prompt": "What can ATOMIC_MOVE report when unsupported?",
+    "options": [
+      "AtomicMoveNotSupportedException",
+      "It always silently becomes atomic later",
+      "It deletes the source and returns success"
+    ],
+    "answer": 0,
+    "explanation": "Atomic moves are optional file-system capabilities. Do not silently claim a non-atomic fallback has the same guarantees. Replacement of an existing target is implementation-specific with ATOMIC_MOVE; choose and document the required platform behavior.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-http-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "http",
+    "prompt": "Where does HttpClient configure connection establishment timeout?",
+    "options": [
+      "On HttpClient.Builder",
+      "Only on BodyHandlers",
+      "In the response status code"
+    ],
+    "answer": 0,
+    "explanation": "The connection timeout belongs to the client and applies when establishing a connection. The request timeout belongs to a request. Reuse allows connections and configuration to be shared rather than rebuilding a client for each operation.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-http-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "http",
+    "prompt": "A returned response has status 503. What must application code do?",
+    "options": [
+      "Apply its status-handling policy explicitly",
+      "Assume send already threw",
+      "Treat every returned response as successful"
+    ],
+    "answer": 0,
+    "explanation": "send can return a response with 404 or 500 instead of throwing for that status. The application decides what status means success. ofString buffers the body, so untrusted or potentially huge bodies need an enforced size policy or another handler.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-http-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "http",
+    "prompt": "Why can retrying a timed-out payment cause a duplicate charge?",
+    "options": [
+      "The first request may already have committed",
+      "Timeout always rolls back the server",
+      "HTTP forbids all duplicate requests"
+    ],
+    "answer": 0,
+    "explanation": "A timeout does not prove that the server did nothing. Retrying a write safely requires an idempotent operation or a supported idempotency-key contract, plus bounded retries and backoff. A new key on every retry defeats deduplication.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-jdbc-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "jdbc",
+    "prompt": "Can a JDBC ? placeholder stand for a column name?",
+    "options": [
+      "No; placeholders bind data values",
+      "Yes, with setString",
+      "Only if the column is indexed"
+    ],
+    "answer": 0,
+    "explanation": "The placeholder binds userId as data. It cannot stand for a table name, column name, or SQL keyword; choose such identifiers from trusted allowlists. Close result sets and statements according to ownership.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-jdbc-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "jdbc",
+    "prompt": "What does rollback(savepoint) undo?",
+    "options": [
+      "Work after the savepoint in the current transaction",
+      "Every previously committed transaction",
+      "Only the savepoint declaration"
+    ],
+    "answer": 0,
+    "explanation": "New JDBC connections default to auto-commit. Turn it off to group work, then commit or roll back explicitly. A savepoint permits partial rollback after that point; it is not a separate commit. Real pooled connections need state reset according to the pool contract, and rollback failures should preserve the original cause.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-jdbc-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "jdbc",
+    "prompt": "Does rolling back a local JDBC transaction undo an email sent over HTTP?",
+    "options": [
+      "No; that remote effect needs its own coordination",
+      "Yes, automatically",
+      "Only if auto-commit was initially enabled"
+    ],
+    "answer": 0,
+    "explanation": "A pool limits simultaneous database connections rather than making the database infinitely scalable. Isolation controls observable concurrent database effects. Remote HTTP side effects are outside a local JDBC transaction; coordinate them with an explicit application protocol.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-serialization-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "serialization",
+    "prompt": "Does declaring a record automatically define a complete standard Java SE JSON mapping?",
+    "options": [
+      "No; choose a mapping library and policy",
+      "Yes; every record serializes identically in Java SE",
+      "Only if it is named DTO"
+    ],
+    "answer": 0,
+    "explanation": "Java SE has no general-purpose built-in JSON object mapper. Select a library and define names, null handling, unknown-field behavior, and limits explicitly. DTOs keep internal entities and secrets out of an accidental public wire contract.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-serialization-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "serialization",
+    "prompt": "Which wire change most clearly risks breaking an existing string-valued field contract?",
+    "options": [
+      "Changing the field to a structured object",
+      "Keeping its documented string shape",
+      "Retaining its existing name and type"
+    ],
+    "answer": 0,
+    "explanation": "An additive optional field can be compatible under a stated reader policy; changing a required field’s type can break consumers. serialVersionUID identifies native serialization compatibility, but an unchanged value is not proof every change preserves meaning or invariants.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-serialization-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "serialization",
+    "prompt": "Which field is excluded from default native serialization because it belongs to the class?",
+    "options": [
+      "A static field",
+      "Every String field",
+      "Every private instance field"
+    ],
+    "answer": 0,
+    "explanation": "Default native serialization omits static and transient fields. A JSON library has its own annotation and visibility rules; transient is not a universal privacy boundary. Do not accept arbitrary untrusted ObjectInputStream data as a safe default.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-concurrency-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "concurrency",
+    "prompt": "Two threads read the same counter value before each writes its increment. What problem is this?",
+    "options": [
+      "A lost update",
+      "Guaranteed double counting",
+      "An immutable snapshot"
+    ],
+    "answer": 0,
+    "explanation": "volatile provides visibility and ordering, not an indivisible read-modify-write. AtomicInteger.incrementAndGet performs the increment atomically. Individual atomic operations still do not make an arbitrary multi-variable invariant atomic.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-concurrency-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "concurrency",
+    "prompt": "Why is join more appropriate than sleep when waiting for a worker’s result?",
+    "options": [
+      "It waits for termination and establishes a happens-before edge",
+      "It makes all fields volatile forever",
+      "It guarantees the worker cannot fail"
+    ],
+    "answer": 0,
+    "explanation": "A successful join orders the terminated worker’s actions before the caller continues. Sleeping merely delays a thread; it does not prove completion or publish shared state. Use synchronization, volatile publication, start/join, or documented concurrent APIs.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-concurrency-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "concurrency",
+    "prompt": "Does ConcurrentHashMap make arbitrary ArrayList values safe for concurrent add calls?",
+    "options": [
+      "No; the values need their own concurrency policy",
+      "Yes; all reachable objects are synchronized",
+      "Only if the key is a String"
+    ],
+    "answer": 0,
+    "explanation": "merge combines updates atomically for that key. A get followed by put can lose concurrent updates. The map protects its own operations, not every mutable object referenced as a value.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-locks-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "locks",
+    "prompt": "Does Thread.sleep release a synchronized monitor held by the sleeping thread?",
+    "options": [
+      "No",
+      "Yes, for the sleep duration",
+      "Only if the monitor guards an int"
+    ],
+    "answer": 0,
+    "explanation": "Mutual exclusion protects an invariant only when participants follow the same locking policy. Unlocking a monitor orders actions before a later lock of that same monitor. Synchronizing writers alone does not protect arbitrary unsynchronized readers.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-locks-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "locks",
+    "prompt": "After Condition.await returns, what should code do before consuming guarded state?",
+    "options": [
+      "Recheck the predicate while holding the lock",
+      "Assume every wakeup guarantees the predicate",
+      "Read without reacquiring the lock"
+    ],
+    "answer": 0,
+    "explanation": "await releases the associated lock while waiting and reacquires it before returning. The while loop handles spurious wakeups and intervening state changes. finally releases the acquired lock even if waiting or processing throws.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-locks-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "locks",
+    "prompt": "How does a global lock acquisition order help?",
+    "options": [
+      "It prevents cyclic waits caused by inconsistent lock ordering",
+      "It eliminates every possible program bug",
+      "It removes the need to unlock"
+    ],
+    "answer": 0,
+    "explanation": "A global order prevents the cycle where A holds the first lock and waits for the second while B does the reverse. Avoid slow external calls under locks. A fair lock is not a universal promise of fair application outcomes or faster work.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-executors-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "executors",
+    "prompt": "Does limiting worker threads automatically limit queued tasks?",
+    "options": [
+      "No; the queue also needs a capacity policy",
+      "Yes; every executor has a queue equal to its workers",
+      "Only when tasks return values"
+    ],
+    "answer": 0,
+    "explanation": "newFixedThreadPool limits workers but uses an unbounded waiting queue. This configured executor bounds both, so overload becomes an explicit rejection rather than unlimited queued memory. Set capacity according to downstream limits and desired latency.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-executors-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "executors",
+    "prompt": "What happens to accepted tasks when ExecutorService.shutdown is called?",
+    "options": [
+      "They may continue to completion; new submissions are rejected",
+      "All are guaranteed to stop immediately",
+      "They are all resubmitted to another pool"
+    ],
+    "answer": 0,
+    "explanation": "A successful get returns the task result. TimeoutException only says that the caller’s waiting budget elapsed; it does not stop the task. shutdown rejects new submissions while allowing accepted tasks to finish.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-executors-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "executors",
+    "prompt": "What does cancel(true) guarantee about arbitrary task code?",
+    "options": [
+      "It does not guarantee immediate task termination",
+      "It forcibly rolls back all side effects",
+      "It immediately stops any CPU loop"
+    ],
+    "answer": 0,
+    "explanation": "Blocking interruption typically clears the interrupted status when it throws. Restoring the flag preserves cancellation for callers or enclosing code when propagation is unavailable. cancel(true) requests interruption; it is not a force-stop API.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-futures-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "futures",
+    "prompt": "Which operation combines the results of two independent completion stages?",
+    "options": [
+      "thenCombine",
+      "thenCompose always starts two independent tasks",
+      "exceptionally"
+    ],
+    "answer": 0,
+    "explanation": "thenApply returns the transformed value in a stage. thenCompose expects a stage-returning function and flattens it. thenCombine is for two independent stages whose results must both be available.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-futures-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "futures",
+    "prompt": "Must thenApply always execute on a new thread?",
+    "options": [
+      "No; a non-async continuation can run on a completing or calling thread",
+      "Yes; every stage creates a thread",
+      "Only if the result is an Integer"
+    ],
+    "answer": 0,
+    "explanation": "A future is not evidence of a separate thread. Non-async callbacks may run on a completing or calling thread. Default async methods generally use the common pool, with the documented low-parallelism fallback; use an explicit executor for workload isolation.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-futures-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "futures",
+    "prompt": "Which method is primarily an observation hook rather than a fallback-value recovery step?",
+    "options": [
+      "whenComplete",
+      "exceptionally",
+      "handle always only observes"
+    ],
+    "answer": 0,
+    "explanation": "exceptionally returns a recovery value; handle can transform either outcome. A normally returning whenComplete observes failure without recovering it. orTimeout changes completion state, so cancellation and remote time budgets still need explicit propagation.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-virtual-threads-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "virtual-threads",
+    "prompt": "Do virtual threads increase the number of CPU cores available for pure computation?",
+    "options": [
+      "No",
+      "Yes; each virtual thread supplies a new core",
+      "Only with ThreadLocal enabled"
+    ],
+    "answer": 0,
+    "explanation": "Virtual threads reduce the cost of managing many waiting tasks; they do not make arithmetic instructions faster. Measure throughput, latency, and downstream load rather than assuming every workload benefits.",
+    "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-virtual-threads-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "virtual-threads",
+    "prompt": "What should bound access to a scarce database when using virtual threads?",
+    "options": [
+      "A connection pool or explicit permit limit for database operations",
+      "Pooling virtual threads only to reuse them",
+      "The number of String objects in each task"
+    ],
+    "answer": 0,
+    "explanation": "Each task gets its own virtual thread. The semaphore bounds concurrent database calls to 20, independent of total task count. Expensive ThreadLocal caches can create one resource per virtual thread, so avoid using them as unbounded resource pools.",
+    "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-virtual-threads-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "virtual-threads",
+    "prompt": "Why wait for owned virtual-thread work before main exits?",
+    "options": [
+      "Virtual threads are daemon threads and alone do not keep the JVM alive",
+      "Virtual threads cannot print anything",
+      "join makes a virtual thread non-daemon"
+    ],
+    "answer": 0,
+    "explanation": "Joining a task or closing a per-task executor keeps the caller waiting for the work it owns. Virtual threads alone do not keep the process alive. This lesson targets Java 21 pinning behavior rather than assuming rules from later JDKs.",
+    "source": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-jvm-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "jvm",
+    "prompt": "Which tool inspects the bytecode emitted by javac?",
+    "options": [
+      "javap -c",
+      "jlink alone",
+      "java -version"
+    ],
+    "answer": 0,
+    "explanation": "The compiler produces bytecode and metadata, not a guarantee that every older JVM can run the result. --release selects the supported target release and platform API surface. A class compiled for Java 21 cannot generally run on Java 17.",
+    "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-jvm-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "jvm",
+    "prompt": "Can two independently defined classes with the same name but different defining loaders be distinct types?",
+    "options": [
+      "Yes",
+      "No; the name is the entire runtime identity",
+      "Only if their field names differ"
+    ],
+    "answer": 0,
+    "explanation": "The defining loader participates in runtime class identity. Share API types through a common parent loader when plugins must exchange values. Printing only class names can hide this boundary during diagnosis.",
+    "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-jvm-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "jvm",
+    "prompt": "Which access in this example triggers Settings initialization?",
+    "options": [
+      "Reading Settings.size",
+      "Obtaining Settings.class alone",
+      "Reading the compile-time constant LIMIT alone"
+    ],
+    "answer": 0,
+    "explanation": "A class literal and reading a compile-time constant do not by themselves initialize the class. Reading a non-constant static field does. A failed initializer may first cause ExceptionInInitializerError and later NoClassDefFoundError for that class.",
+    "source": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-memory-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "memory",
+    "prompt": "Are unreachable objects kept alive solely because they reference each other?",
+    "options": [
+      "No; an unreachable cycle can be collected",
+      "Yes; Java cannot collect cycles",
+      "Only until one object calls close"
+    ],
+    "answer": 0,
+    "explanation": "An unreachable cycle is collectible; garbage collection is not reference counting alone. Conversely, a static cache can retain objects that the application no longer needs because the references still exist.",
+    "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-memory-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "memory",
+    "prompt": "Which memory is outside the Java heap budget controlled by -Xmx?",
+    "options": [
+      "Thread stacks and native allocations",
+      "Every ordinary byte[] object",
+      "All record component values by definition"
+    ],
+    "answer": 0,
+    "explanation": "-Xmx limits heap capacity rather than the whole process. A heap-only fix may leave native or stack exhaustion unchanged. Identify the reported memory area before changing JVM limits.",
+    "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-memory-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "memory",
+    "prompt": "What should a program use for deterministic file-handle release?",
+    "options": [
+      "try-with-resources on an AutoCloseable",
+      "A call to System.gc after every read",
+      "Dropping one local reference only"
+    ],
+    "answer": 0,
+    "explanation": "GC timing is not deterministic and does not express resource ownership. Use AutoCloseable for files and connections. Collector choice trades latency, throughput, memory, and CPU, and System.gc does not promise immediate reclamation.",
+    "source": "https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-performance-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "performance",
+    "prompt": "Does higher throughput prove an improvement when p99 and errors both worsen?",
+    "options": [
+      "No; evaluate the service outcomes together",
+      "Yes; throughput is the only relevant metric",
+      "Only if the average is hidden"
+    ],
+    "answer": 0,
+    "explanation": "A percentile describes the distribution rather than the average. Compare representative load, successful work, error rate, and latency together; rejecting more work can make throughput numbers misleading.",
+    "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-performance-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "performance",
+    "prompt": "Which evidence most directly shows where threads are currently blocked?",
+    "options": [
+      "A thread dump",
+      "Only a dependency lockfile",
+      "A record’s toString output"
+    ],
+    "answer": 0,
+    "explanation": "Use thread dumps for blocked stacks, JFR for a time series of runtime events, and heap analysis for retention. Commands require a compatible JDK and appropriate process permissions; avoid exposing sensitive dump data.",
+    "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-performance-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "performance",
+    "prompt": "Why can a loop whose computed result is discarded be a poor benchmark?",
+    "options": [
+      "The optimizer may eliminate the measured work",
+      "The JVM never optimizes loops",
+      "It automatically measures network latency"
+    ],
+    "answer": 0,
+    "explanation": "JIT optimization can remove unused computations or fold constants. Returning results is one defense, not a whole benchmarking methodology. JMH also helps with warmup and process isolation; validate the finding in a representative application.",
+    "source": "https://docs.oracle.com/en/java/javase/21/jfapi/flight-recorder-api-programmers-guide.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-testing-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "testing",
+    "prompt": "Which test best checks SQL mapping against an actual database?",
+    "options": [
+      "An integration test using an isolated real database",
+      "Only a mock verification that executeQuery was called",
+      "A line-coverage report alone"
+    ],
+    "answer": 0,
+    "explanation": "Choose the boundary based on the behavior at risk. A fake can make a unit test controlled, while a real database test checks SQL and mapping. Assert observable results rather than only mirroring internal calls.",
+    "source": "https://docs.junit.org/current/user-guide/",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-testing-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "testing",
+    "prompt": "Why is a bounded Future.get preferable to an arbitrary sleep in an async test?",
+    "options": [
+      "It waits for actual completion with a deadline",
+      "It guarantees all application exceptions disappear",
+      "It makes the clock run faster"
+    ],
+    "answer": 0,
+    "explanation": "Injecting time makes boundary tests repeatable. A bounded wait on a real completion signal removes an arbitrary scheduling guess while still preventing a hung test. Isolate temporary files and database state between runs.",
+    "source": "https://docs.junit.org/current/user-guide/",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-testing-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "testing",
+    "prompt": "Does 100% line coverage prove the tested code is correct?",
+    "options": [
+      "No; coverage measures execution, not adequacy of assertions or cases",
+      "Yes; every possible input has been tested",
+      "Only if mocks are used"
+    ],
+    "answer": 0,
+    "explanation": "assertThrows checks the failure type and returns the failure for further checks. Also test success and boundary cases. Executing every line does not prove that assertions detect incorrect behavior.",
+    "source": "https://docs.junit.org/current/user-guide/",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-reflection-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "reflection",
+    "prompt": "Does an annotation execute its intended application behavior by itself?",
+    "options": [
+      "No; something must interpret the metadata",
+      "Yes; the JVM runs every annotation as code",
+      "Only if its retention is SOURCE"
+    ],
+    "answer": 0,
+    "explanation": "RUNTIME makes metadata discoverable by ordinary reflection. SOURCE is discarded and CLASS is not generally exposed to runtime reflection. A framework, processor, or explicit application code must interpret annotations.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-reflection-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "reflection",
+    "prompt": "You need public methods declared on a class and inherited from parents. Which lookup fits?",
+    "options": [
+      "getMethods()",
+      "getDeclaredMethods() always does",
+      "getDeclaredFields()"
+    ],
+    "answer": 0,
+    "explanation": "Lookup and permission to invoke are different. Method.invoke can wrap an exception from the target in InvocationTargetException; inspect getCause() to find the application failure.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-reflection-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "reflection",
+    "prompt": "Does discovering a private method guarantee that arbitrary code may invoke it?",
+    "options": [
+      "No; access and module checks still matter",
+      "Yes; discovery disables encapsulation",
+      "Only if its name starts with get"
+    ],
+    "answer": 0,
+    "explanation": "setAccessible is not guaranteed to bypass strong module encapsulation. A qualified opens can deliberately grant access to a chosen framework. Prefer a public interface when reflective access is unnecessary, and do not take arbitrary member names from untrusted input.",
+    "source": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/reflect/package-summary.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-modules-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "modules",
+    "prompt": "Does exporting a package make a package-private class publicly accessible?",
+    "options": [
+      "No",
+      "Yes, all members become public",
+      "Only with requires java.sql"
+    ],
+    "answer": 0,
+    "explanation": "A named module descriptor establishes readability and exported packages. Consumers still need ordinary Java member access. Classpath code normally belongs to the unnamed module; module boundaries are not a replacement for class access modifiers.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-modules-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "modules",
+    "prompt": "What does requires transitive propagate to readers of the declaring module?",
+    "options": [
+      "Readability of the required module",
+      "Public access to every private member",
+      "Automatic dependency downloads"
+    ],
+    "answer": 0,
+    "explanation": "requires transitive propagates readability for API dependencies. exports exposes public API, whereas opens permits deep runtime reflection. Use the directive that matches the access contract rather than opening everything.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-modules-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "modules",
+    "prompt": "What does jlink assemble?",
+    "options": [
+      "A custom runtime image from modules",
+      "A new implementation of every service interface",
+      "Only Java source files"
+    ],
+    "answer": 0,
+    "explanation": "ServiceLoader finds implementations of a shared service contract. Named modules declare consumers and providers explicitly. jlink builds a custom runtime image; it does not remove the need for security updates or tests.",
+    "source": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-7.html#jls-7.7",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-builds-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "builds",
+    "prompt": "Does pinning only the build tool guarantee every transitive dependency is safe?",
+    "options": [
+      "No; resolve, inspect, and maintain the dependency graph too",
+      "Yes; wrappers audit vulnerabilities automatically",
+      "Only if the build runs locally"
+    ],
+    "answer": 0,
+    "explanation": "The wrapper selects the intended build tool version. Dependency locking records resolved versions where supported and configured; a dependency graph includes transitives. Clean CI exposes accidental local files, credentials, and uncommitted generated inputs.",
+    "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-builds-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "builds",
+    "prompt": "What dependency is explicit in the Greeter constructor?",
+    "options": [
+      "The name lookup collaborator",
+      "The entire JVM process",
+      "The system class loader"
+    ],
+    "answer": 0,
+    "explanation": "Constructor injection exposes required collaborators and allows a deterministic replacement in tests. The domain rule is independent of the database lookup mechanism. An interface is useful here because replacing that boundary has value.",
+    "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-builds-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "builds",
+    "prompt": "Why test precompiled clients when changing a published API?",
+    "options": [
+      "Source and binary compatibility can differ",
+      "Recompilation proves every old binary will link",
+      "Only comments are stored in class files"
+    ],
+    "answer": 0,
+    "explanation": "A source-compatible-looking change can still break precompiled clients. Also preserve behavioral contracts such as ownership, nullability, and failure rules. Test against old clients when publishing libraries, rather than relying only on a successful new build.",
+    "source": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
+  },
+  {
+    "id": "java-aligned-security-section-1",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "security",
+    "prompt": "A resource ID passes format validation. What must still be checked?",
+    "options": [
+      "Whether the caller is authorized for that resource and action",
+      "Nothing; valid format proves ownership",
+      "Only whether it is a String"
+    ],
+    "answer": 0,
+    "explanation": "A well-formed identifier can still refer to someone else’s resource. Authorize the action on the object after validating input. SQL placeholders bind values, and shell metacharacters can turn text into commands; use contextual APIs instead of a universal sanitize function.",
+    "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-1"
+  },
+  {
+    "id": "java-aligned-security-section-2",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "security",
+    "prompt": "Which log value avoids exposing an authentication secret?",
+    "options": [
+      "A separate non-secret request ID",
+      "The full access token",
+      "The plaintext password"
+    ],
+    "answer": 0,
+    "explanation": "SecureRandom is designed for unpredictable values; ordinary Random is not a secret generator. Generating an unpredictable token does not define its lifetime, revocation, secure transport, or storage. Plain unsalted SHA-256 is unsuitable for password storage.",
+    "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-2"
+  },
+  {
+    "id": "java-aligned-security-section-3",
+    "revision": 1,
+    "track": "java",
+    "java_version": "21",
+    "topic": "security",
+    "prompt": "Why is a compressed upload size limit alone insufficient?",
+    "options": [
+      "A small archive can expand into a very large amount of data",
+      "Compression makes every input safe",
+      "Decompressed data is always smaller"
+    ],
+    "answer": 0,
+    "explanation": "Limit the resources the operation will consume, not just its incoming representation. Path.normalize alone does not prevent symlink traversal or races in attacker-controlled directories. Update libraries and disable unneeded risky input features.",
+    "source": "https://www.oracle.com/java/technologies/javase/seccodeguide.html",
+    "difficulty": "Foundation",
+    "lesson_section": "section-3"
   }
 ]

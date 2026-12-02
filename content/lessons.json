@@ -12,6 +12,17 @@
         "paragraphs": [
           "The eight primitive types store numeric, character, or boolean values. Reference variables hold references or null. Fields receive default values; local variables must be definitely assigned before use. A wrapper such as Integer is a reference type, so unboxing a null Integer throws NullPointerException. Use primitives when absence has no domain meaning.",
           "The var keyword infers a local variable’s static type from its initializer. It is not dynamic typing: var count = 1 produces an int that cannot later receive a String."
+        ],
+        "examples": [
+          {
+            "title": "Unboxing is an operation",
+            "code": "Integer missing = null;\n// int count = missing; // throws NullPointerException\nvar count = 3;           // inferred int\n// count = \"three\";     // compile error",
+            "explanation": "A wrapper may be absent, but an int cannot represent null. Unboxing tries to obtain its primitive value. var fixes a type at compilation; it does not permit later changes of type."
+          }
+        ],
+        "key_points": [
+          "Unboxing requires an actual wrapper object; null cannot provide its primitive value.",
+          "Local inference chooses int at compilation; later assignments must be compatible."
         ]
       },
       {
@@ -19,6 +30,19 @@
         "title": "Promotion and overflow",
         "paragraphs": [
           "Integer division happens before assignment: double ratio = 5 / 2 stores 2.0. Make an operand floating-point to obtain 2.5. Multiplying two ints produces an int even when assigned to long, so cast an operand before multiplication. Ordinary integer arithmetic wraps on overflow; Math.addExact and related methods detect it."
+        ],
+        "examples": [
+          {
+            "title": "Work out the operand types first",
+            "code": "int n = 50_000;\nlong wrong = n * n;       // -1794967296, then widened\nlong right = (long)n * n; // 2500000000\ndouble a = 7 / 2;         // 3.0\ndouble b = 7 / 2.0;       // 3.5\nint c = -7 / 2;           // -3\n// Math.addExact(Integer.MAX_VALUE, 1); // ArithmeticException",
+            "explanation": "The assignment target does not change how the right side is evaluated. Promote an operand before arithmetic. Integer division truncates toward zero; exact arithmetic methods detect overflow instead of wrapping."
+          }
+        ],
+        "key_points": [
+          "Both operands are int, so integer division yields 2 before widening to double.",
+          "Widen an operand before multiplication. Casting or assigning afterward cannot undo int overflow.",
+          "Ordinary int addition wraps on overflow. Math.addExact would detect overflow instead.",
+          "Integer division truncates toward zero, so -7 / 2 is -3."
         ]
       },
       {
@@ -26,6 +50,16 @@
         "title": "Choosing a numeric model",
         "paragraphs": [
           "Binary floating-point is useful for measurements but cannot exactly represent many decimal fractions. For financial decimal rules, construct BigDecimal from a decimal string and choose an explicit scale and rounding mode. Its equals method considers scale, whereas compareTo compares numerical value. Decide which definition your domain requires."
+        ],
+        "examples": [
+          {
+            "title": "Decimal value and representation",
+            "code": "var a = new java.math.BigDecimal(\"2.0\");\nvar b = new java.math.BigDecimal(\"2.00\");\nSystem.out.println(a.equals(b));    // false\nSystem.out.println(a.compareTo(b)); // 0\nSystem.out.println(new java.math.BigDecimal(\"1.00\")\n    .divide(new java.math.BigDecimal(\"3\"), 2,\n        java.math.RoundingMode.HALF_UP)); // 0.33",
+            "explanation": "String construction preserves the intended decimal. equals includes scale, compareTo tests numeric ordering, and a division such as one third needs a stated rounding policy."
+          }
+        ],
+        "key_points": [
+          "BigDecimal.equals includes scale, while compareTo compares numeric value."
         ]
       }
     ],
@@ -38,7 +72,7 @@
       "Choosing a numeric model"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 1,
     "question_count": 6,
     "summary": "Java’s type system makes many mistakes visible before execution, but numeric promotion, boxing, and overflow still deserve deliberate attention. Read an expression by identifying its operand types before considering its destination type.",
@@ -59,6 +93,17 @@
         "title": "Identity and content",
         "paragraphs": [
           "String is immutable. Operations such as replace and toUpperCase return a value rather than changing the receiver. Use equals for content equality and Objects.equals when either operand may be null. Interning may make some references identical, but it is not a correctness strategy for content comparison."
+        ],
+        "examples": [
+          {
+            "title": "Content survives new identities",
+            "code": "String name = \"java\";\nname.toUpperCase();\nSystem.out.println(name); // java\nString upper = name.toUpperCase(java.util.Locale.ROOT);\nSystem.out.println(upper); // JAVA\nSystem.out.println(new String(\"x\").equals(\"x\")); // true\nSystem.out.println(java.util.Objects.equals(null, \"x\")); // false",
+            "explanation": "String operations return values; ignoring the result leaves the original unchanged. equals compares content, while Objects.equals handles a possibly null reference."
+          }
+        ],
+        "key_points": [
+          "equals compares characters; == compares whether the references identify the same object.",
+          "Strings are immutable. concat returns another value, which was not assigned."
         ]
       },
       {
@@ -66,6 +111,18 @@
         "title": "Building and counting text",
         "paragraphs": [
           "StringBuilder supports mutable construction and is useful for repeated appends in a loop. It is not synchronized. String.length counts UTF-16 code units, not necessarily Unicode code points or visible grapheme clusters. For interchange, select an encoding such as UTF-8 explicitly rather than relying on environment assumptions."
+        ],
+        "examples": [
+          {
+            "title": "Count code points deliberately",
+            "code": "String face = \"\\uD83D\\uDE00\";\nSystem.out.println(face.length()); // 2 UTF-16 units\nSystem.out.println(face.codePointCount(0, face.length())); // 1\nvar out = new StringBuilder();\nfor (String word : java.util.List.of(\"a\", \"b\")) out.append(word);\nSystem.out.println(out); // ab\nSystem.out.println(\"ab\".repeat(0)); // empty string",
+            "explanation": "A supplementary Unicode character occupies two UTF-16 code units. A code point count still need not equal a user-perceived character count. StringBuilder accumulates text, and repeat(0) creates no copies."
+          }
+        ],
+        "key_points": [
+          "Supplementary code points use two UTF-16 units, and grapheme clusters can span several code points.",
+          "StringBuilder is mutable, so append changes its contents before length is evaluated.",
+          "Repeating a string zero times produces the empty string."
         ]
       },
       {
@@ -73,6 +130,17 @@
         "title": "Patterns and literal input",
         "paragraphs": [
           "Pattern represents a compiled regular expression; Matcher holds matching state. String.matches tests the entire input, while Matcher.find searches for a subsequence. Use Pattern.quote when user text must be treated literally. Complex patterns applied to untrusted input can be expensive; impose input limits and prefer simple patterns."
+        ],
+        "examples": [
+          {
+            "title": "Search versus whole-input matching",
+            "code": "var pattern = java.util.regex.Pattern.compile(\"cat\");\nSystem.out.println(pattern.matcher(\"a cat!\").find()); // true\nSystem.out.println(\"a cat!\".matches(\"cat\")); // false\nvar literal = java.util.regex.Pattern.compile(\n    java.util.regex.Pattern.quote(\"a+b\"));\nSystem.out.println(literal.matcher(\"a+b\").matches()); // true",
+            "explanation": "find searches for a matching part; matches requires the whole input. Quoting prevents the plus sign from becoming a regex repetition operator. Reuse the Pattern, not a shared mutable Matcher."
+          }
+        ],
+        "key_points": [
+          "Pattern.quote escapes regex interpretation. Compiling the raw input still interprets regex syntax.",
+          "find locates a subsequence. The matches operations require the whole region or input to match."
         ]
       }
     ],
@@ -85,7 +153,7 @@
       "Patterns and literal input"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 2,
     "question_count": 6,
     "summary": "Text handling combines value semantics with encoding decisions. Know whether you are comparing content, counting UTF-16 units, building text, or matching a pattern; these are separate operations.",
@@ -104,13 +172,26 @@
     "part": "01 · Language foundations",
     "level": "Foundation",
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "sections": [
       {
         "id": "section-1",
         "title": "Reference values are copied",
         "paragraphs": [
           "Every Java argument is passed by value. For objects, the value copied into the method parameter is a reference, not a deep copy. Mutating the object through that reference is visible to other aliases; reassigning the parameter only changes the local variable. This distinction explains why a method can append to a shared list but cannot swap the caller’s variables by reassignment."
+        ],
+        "examples": [
+          {
+            "title": "Mutation and reassignment are different",
+            "code": "static void edit(java.util.List<String> values) {\n    values.add(\"added\");\n    values = new java.util.ArrayList<>();\n}\n// In a caller:\nvar original = new java.util.ArrayList<String>();\nedit(original);\nSystem.out.println(original); // [added]",
+            "explanation": "The parameter receives a copy of the reference. add reaches the shared object; assigning a different list changes only the parameter. No caller variable is reassigned."
+          }
+        ],
+        "key_points": [
+          "Java copies the reference value into the parameter. Reassigning that local copy does not reassign the caller’s variable.",
+          "Both variables alias the same list unless code explicitly creates another collection.",
+          "Passing a reference by value still lets the method mutate the shared referenced object.",
+          "The mutation affects the shared array. Reassigning the local parameter does not replace the caller’s reference."
         ]
       },
       {
@@ -118,6 +199,16 @@
         "title": "Final and immutability",
         "paragraphs": [
           "A final variable can be assigned once under the language rules. It does not recursively freeze its object. Immutability requires control of reachable state, constructors, and accessors: copy mutable inputs, avoid exposing internal storage, and consider mutable elements inside collections. An unmodifiable view and an immutable value are different promises."
+        ],
+        "examples": [
+          {
+            "title": "A final reference is still an alias",
+            "code": "final var source = new java.util.ArrayList<>(java.util.List.of(\"a\"));\nvar view = java.util.Collections.unmodifiableList(source);\nvar copy = java.util.List.copyOf(source);\nsource.add(\"b\");\nSystem.out.println(view); // [a, b]\nSystem.out.println(copy); // [a]\n// source = new java.util.ArrayList<>(); // compile error",
+            "explanation": "final forbids another assignment to source, not source.add. The read-only view follows the backing list; the copy records its elements at the time of copying. Neither deep-copies mutable elements."
+          }
+        ],
+        "key_points": [
+          "Final restricts assignment to the variable. It does not make the referenced collection immutable."
         ]
       },
       {
@@ -125,6 +216,17 @@
         "title": "Reachability and lifetime",
         "paragraphs": [
           "The lifetime of a local variable is not a dependable resource-management API. Garbage collection considers reachability, and its timing is not deterministic. Long-lived static collections can keep unwanted objects reachable. Close external resources explicitly, and treat thread safety as a separate property from final references."
+        ],
+        "examples": [
+          {
+            "title": "Defaults before explicit initialization",
+            "code": "class Counter {\n    int value;\n    Counter() { System.out.println(value); } // 0\n}\n// A local differs:\n// int local; System.out.println(local); // compile error\n// A static list can retain objects long after a method returns.",
+            "explanation": "Instance fields first receive defaults such as 0 or null. Locals require definite assignment. Returning from a method does not release objects still reachable from a static collection or close external resources."
+          }
+        ],
+        "key_points": [
+          "Reachability determines collection eligibility, not business usefulness. Long-lived collections can cause memory retention.",
+          "Instance fields receive default values as part of object creation before explicit initialization."
         ]
       }
     ],
@@ -153,6 +255,16 @@
         "title": "Encapsulation and construction",
         "paragraphs": [
           "Private state protects invariants only when public methods preserve them. Validate inputs at the boundary and avoid leaking mutable internal collections. Constructors initialize objects; they are not inherited. Calling an overridable method from a constructor can dispatch to subclass behavior before subclass fields have initialized."
+        ],
+        "examples": [
+          {
+            "title": "Do not dispatch into half-built state",
+            "code": "class Base {\n    Base() { show(); }\n    void show() {}\n}\nclass Child extends Base {\n    String label = \"ready\";\n    @Override void show() { System.out.println(label); }\n}\nnew Child(); // prints null, before Child.label is initialized",
+            "explanation": "The superclass constructor runs before subclass field initializers. Runtime dispatch still reaches Child.show, exposing incomplete state. Prefer private or final initialization helpers."
+          }
+        ],
+        "key_points": [
+          "Runtime dispatch can reach subclass code before subclass initialization has completed."
         ]
       },
       {
@@ -160,6 +272,26 @@
         "title": "Overloading and overriding",
         "paragraphs": [
           "Overloading selects among different parameter lists using compile-time types. Overriding supplies a subtype implementation of an instance method and dispatches based on the runtime receiver. Static methods are hidden rather than dynamically overridden. An override cannot narrow access or broaden checked exceptions beyond the inherited contract."
+        ],
+        "examples": [
+          {
+            "title": "Receiver type versus argument type",
+            "code": "class Parent {\n    String name() { return \"parent\"; }\n    static String kind() { return \"P\"; }\n}\nclass Child extends Parent {\n    @Override String name() { return \"child\"; }\n    static String kind() { return \"C\"; }\n}\nParent p = new Child();\nSystem.out.println(p.name()); // child\nSystem.out.println(Parent.kind()); // P",
+            "explanation": "Overridden instance methods dispatch on the runtime receiver. Static calls resolve by class, and overload selection uses compile-time argument types. A private superclass method is not inherited, so a same-signature subclass method is separate."
+          },
+          {
+            "title": "Overloads use the declared argument type",
+            "code": "static String pick(Object x) { return \"object\"; }\nstatic String pick(String x) { return \"string\"; }\nObject value = \"hello\";\nSystem.out.println(pick(value)); // object",
+            "explanation": "The argument variable is declared Object. Overload selection happens at compilation even though its current value is a String. Overriding is a separate runtime dispatch rule."
+          }
+        ],
+        "key_points": [
+          "Overload resolution occurs at compile time. Instance overriding then dispatches on the runtime receiver.",
+          "Dynamic dispatch uses the actual receiver type for overridden instance methods.",
+          "Clients relying on the parent contract must not be forced to handle new broader checked failures.",
+          "Static method selection depends on the compile-time qualifying type, not receiver dispatch.",
+          "The argument’s compile-time type is Object, so overload resolution selects pick(Object).",
+          "Private methods are not inherited and cannot be overridden."
         ]
       },
       {
@@ -167,7 +299,15 @@
         "title": "Interfaces and composition",
         "paragraphs": [
           "An interface lets unrelated implementations share a contract; default methods provide inherited behavior. An abstract class can hold state and constructors but consumes the single class-inheritance relationship. Composition is a useful default when you need to vary behavior without promising that one object can substitute for another in every supported operation."
-        ]
+        ],
+        "examples": [
+          {
+            "title": "Swap behavior through composition",
+            "code": "interface Sender { void send(String text); }\nclass Alert {\n    private final Sender sender;\n    Alert(Sender sender) { this.sender = sender; }\n    void warn() { sender.send(\"low balance\"); }\n}\nnew Alert(System.out::println).warn(); // low balance",
+            "explanation": "Alert depends on a small capability rather than inheriting from a mail client. A test can supply a recording sender. A subtype should preserve the operations its parent promises, not merely reuse implementation."
+          }
+        ],
+        "key_points": []
       }
     ],
     "code": "interface Notifier { void send(String message); }\nfinal class AlertService {\n    private final Notifier notifier;\n    AlertService(Notifier notifier) { this.notifier = notifier; }\n    void alert(String message) { notifier.send(message); }\n}",
@@ -179,7 +319,7 @@
       "Interfaces and composition"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 4,
     "question_count": 6,
     "summary": "Object-oriented Java is most useful when it expresses a clear contract. Separate what clients may rely on from implementation details, and distinguish runtime dispatch from compile-time overload selection.",
@@ -198,13 +338,23 @@
     "part": "01 · Language foundations",
     "level": "Intermediate",
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "sections": [
       {
         "id": "section-1",
         "title": "Failure contracts",
         "paragraphs": [
           "Checked exceptions must be caught or declared; RuntimeException and Error subtypes are unchecked. Choose exceptions that preserve domain meaning and the original cause. Catch the narrowest useful type at a boundary where recovery, translation, or reporting is possible, rather than scattering catch-all blocks that continue with invalid state."
+        ],
+        "examples": [
+          {
+            "title": "Keep a useful failure contract",
+            "code": "static String first(java.nio.file.Path path) throws java.io.IOException {\n    try (var reader = java.nio.file.Files.newBufferedReader(path)) {\n        return reader.readLine();\n    }\n}\n// IOException is checked: callers catch it or declare it.\n// IllegalArgumentException is unchecked.",
+            "explanation": "A checked failure is visible in the method contract. Translate failures only at a meaningful boundary, preserving the original exception as a cause rather than replacing it with an empty message."
+          }
+        ],
+        "key_points": [
+          "Checked exceptions must be handled or declared. Wrapping is a design choice, not a requirement."
         ]
       },
       {
@@ -212,6 +362,23 @@
         "title": "Own and close resources",
         "paragraphs": [
           "Try-with-resources manages AutoCloseable resources and closes them in reverse declaration order, including when the body fails. If the body and close both throw, the body failure stays primary and close failures are suppressed. Inspect suppressed exceptions when diagnosing cleanup failures, and avoid accidentally transferring resource ownership without documenting it."
+        ],
+        "examples": [
+          {
+            "title": "See cleanup order and suppression",
+            "code": "class Resource implements AutoCloseable {\n    private final String name;\n    Resource(String name) { this.name = name; }\n    public void close() { System.out.println(name); }\n}\ntry (var a = new Resource(\"A\"); var b = new Resource(\"B\")) {\n    System.out.println(\"body\");\n} // output: body, B, A",
+            "explanation": "Resources close in reverse order. If the body throws and close also throws, the body exception remains primary and close failures are available through getSuppressed(). Cleanup does not silently replace the body failure."
+          },
+          {
+            "title": "Inspect the primary and suppressed failures",
+            "code": "class Broken implements AutoCloseable {\n    public void close() { throw new IllegalArgumentException(\"close\"); }\n}\ntry (var r = new Broken()) {\n    throw new IllegalStateException(\"body\");\n} catch (Exception e) {\n    System.out.println(e.getMessage()); // body\n    System.out.println(e.getSuppressed()[0].getMessage()); // close\n}",
+            "explanation": "The body failure stays primary. Cleanup evidence is retained as a suppressed exception rather than replacing the original failure."
+          }
+        ],
+        "key_points": [
+          "The body exception is propagated; the close exception is attached as suppressed so both failures can be inspected.",
+          "Resources close in reverse initialization order, so a dependent resource can close before its dependency.",
+          "A resource must implement AutoCloseable; its close method is called by the generated cleanup logic."
         ]
       },
       {
@@ -219,6 +386,18 @@
         "title": "Cleanup without hiding the outcome",
         "paragraphs": [
           "A return or throw in finally can replace a pending return or exception. Use finally for necessary cleanup that cannot use try-with-resources, and preserve the original failure when cleanup also fails. Do not treat interruption as a routine retry: propagate it or restore the interrupt flag when appropriate so cancellation remains visible."
+        ],
+        "examples": [
+          {
+            "title": "Finally can erase the original result",
+            "code": "static int bad() {\n    try { return 1; }\n    finally { return 2; }\n}\nSystem.out.println(bad()); // 2\n// Similarly, a throw in finally replaces a pending exception.\n// Prefer cleanup without return or throw in finally.",
+            "explanation": "A finally block that completes abruptly replaces the earlier return or failure. This differs from try-with-resources suppression. In interruption handlers, propagate InterruptedException or restore the flag rather than hiding cancellation."
+          }
+        ],
+        "key_points": [
+          "An abruptly completing finally replaces the pending completion, hiding the original failure.",
+          "The abruptly completing finally replaces the pending exception. This is why throwing from finally can hide the original failure.",
+          "An abruptly completing finally block replaces the prior completion reason. Unlike try-with-resources, it does not automatically preserve the original as suppressed."
         ]
       }
     ],
@@ -247,6 +426,25 @@
         "title": "Records and defensive copies",
         "paragraphs": [
           "A record declares components and receives accessors, a canonical constructor, and value-oriented equals, hashCode, and toString implementations. Components become private final fields, but a component can still refer to a mutable object. Use a compact constructor to validate or copy input. A copied list is only shallowly immutable: mutable elements still need attention."
+        ],
+        "examples": [
+          {
+            "title": "Copy collection components",
+            "code": "record Team(java.util.List<String> names) {\n    Team { names = java.util.List.copyOf(names); }\n}\nvar input = new java.util.ArrayList<>(java.util.List.of(\"Ada\"));\nvar team = new Team(input);\ninput.add(\"Lin\");\nSystem.out.println(team.names()); // [Ada]",
+            "explanation": "The compact constructor replaces the input with an unmodifiable snapshot. Generated accessors return that snapshot. Records may have static fields but cannot add instance fields beyond their components; arrays still use reference equality in generated record equality."
+          },
+          {
+            "title": "Validate before storing a component",
+            "code": "record Count(int value) {\n    Count {\n        if (value < 0) throw new IllegalArgumentException(\"negative\");\n    }\n}\n// new Count(-1); // IllegalArgumentException",
+            "explanation": "A compact constructor validates the incoming parameter before the implicit field assignment. Records extend java.lang.Record, cannot extend another user class, and may implement interfaces."
+          }
+        ],
+        "key_points": [
+          "Final component references do not freeze their objects. Copy mutable inputs and consider element mutability.",
+          "Records have a fixed superclass, but can implement interfaces.",
+          "The compact constructor runs before implicit field assignment and can validate or replace parameter values.",
+          "A compact constructor can validate arguments before implicit component assignment.",
+          "Record instance state is defined by its components. Additional static fields are allowed."
         ]
       },
       {
@@ -254,6 +452,16 @@
         "title": "Enums with behavior",
         "paragraphs": [
           "An enum is more than a bag of strings. It can contain fields, constructors, and methods and is suitable for small stable sets of domain choices. Comparing enum values with == is appropriate. Do not persist ordinal values as a durable external identifier because reordering constants changes their ordinal positions."
+        ],
+        "examples": [
+          {
+            "title": "Use stable enum identifiers",
+            "code": "enum Status { NEW, PAID }\nSystem.out.println(Status.NEW == Status.valueOf(\"NEW\")); // true\nSystem.out.println(Status.PAID.ordinal()); // 1\n// Persist an explicit stable code, not ordinal():\n// Adding a constant before PAID changes its position.",
+            "explanation": "Enum constants have stable identity within the loaded enum type, so == is suitable. Their declaration positions are not a durable database or wire format; explicit codes avoid accidental renumbering."
+          }
+        ],
+        "key_points": [
+          "An ordinal encodes declaration position, so source reordering can change stored meaning."
         ]
       },
       {
@@ -261,6 +469,16 @@
         "title": "Sealed domain boundaries",
         "paragraphs": [
           "A sealed class or interface names its permitted direct subtypes. A permitted class must continue the hierarchy explicitly as final, sealed, or non-sealed; records are implicitly final. This makes a closed set of cases visible to readers and exhaustive switches. Use it where you control the domain variants, rather than for open third-party extension."
+        ],
+        "examples": [
+          {
+            "title": "Declare controlled variants",
+            "code": "sealed interface Outcome permits Done, Failed {}\nrecord Done(String value) implements Outcome {}\nrecord Failed(String reason) implements Outcome {}\n// A class directly implementing Outcome must be permitted.\n// Records are implicitly final.",
+            "explanation": "A sealed parent controls its direct subtypes. A permitted ordinary class must be final, sealed, or non-sealed. An exhaustive switch can then cover Done and Failed without a catch-all for unrelated types."
+          }
+        ],
+        "key_points": [
+          "Sealing controls permitted direct subclasses or implementations, not memory management or exception behavior."
         ]
       }
     ],
@@ -273,7 +491,7 @@
       "Sealed domain boundaries"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 6,
     "question_count": 6,
     "summary": "Modern Java gives domain models more precise vocabulary. Records represent data aggregates, enums model named finite values, and sealed types constrain which implementations belong to a hierarchy.",
@@ -294,6 +512,17 @@
         "title": "Expressions produce values",
         "paragraphs": [
           "A switch expression must produce a value or throw for every possible input. Arrow rules avoid traditional colon-label fall-through. A block arm uses yield to provide its value. Exhaustiveness can come from a default arm or a complete enumeration of the supported cases."
+        ],
+        "examples": [
+          {
+            "title": "A block arm yields a value",
+            "code": "int n = 2;\nString label = switch (n) {\n    case 1 -> \"one\";\n    case 2 -> { String word = \"two\"; yield word; }\n    default -> \"other\";\n};\nSystem.out.println(label); // two",
+            "explanation": "Every path in a switch expression produces a result or throws. yield exits the current block arm with a value, and arrow rules do not fall through into another rule."
+          }
+        ],
+        "key_points": [
+          "yield supplies the switch expression result from within an arm block.",
+          "Arrow rules execute their matched arm without traditional switch fall-through."
         ]
       },
       {
@@ -301,6 +530,23 @@
         "title": "Type and record patterns",
         "paragraphs": [
           "An instanceof pattern checks a type and introduces a scoped variable without a separate cast. Record patterns deconstruct a record into its components. Java 21 pattern switches can use when guards to express an additional condition after a type match. Put narrower cases before broader ones; an unconditional supertype pattern can dominate and make a later subtype case unreachable."
+        ],
+        "examples": [
+          {
+            "title": "Match narrow rules before broad rules",
+            "code": "static String label(Object value) {\n    return switch (value) {\n        case String s when s.isBlank() -> \"blank\";\n        case String s -> \"text\";\n        default -> \"other\";\n    };\n}\nSystem.out.println(label(\" \")); // blank",
+            "explanation": "The guard is tested after the type matches. Put a guarded String case before the unconditional String case; a broad unconditional pattern can dominate later narrower ones and cause a compile error."
+          },
+          {
+            "title": "Deconstruct a record",
+            "code": "record Point(int x, int y) {}\nObject value = new Point(3, 4);\nif (value instanceof Point(int x, int y)) {\n    System.out.println(x + y); // 7\n}",
+            "explanation": "The record pattern checks the record type and binds its components in scope, avoiding a separate cast and component reads."
+          }
+        ],
+        "key_points": [
+          "The broader unconditional pattern already matches every String value, leaving the narrower case unreachable.",
+          "A when guard adds a boolean condition after a pattern match.",
+          "The guarded String case matches first because the string is blank."
         ]
       },
       {
@@ -308,6 +554,17 @@
         "title": "Null and domain evolution",
         "paragraphs": [
           "An ordinary switch over a reference does not treat null as default. Handle it explicitly using case null where supported, or reject it before switching. Exhaustive sealed-hierarchy switches help surface missing cases when source is recompiled after a new subtype is added. Mixed-version binaries still require deployment discipline."
+        ],
+        "examples": [
+          {
+            "title": "Null needs its own decision",
+            "code": "static String safe(Object value) {\n    return switch (value) {\n        case null -> \"missing\";\n        default -> \"present\";\n    };\n}\nSystem.out.println(safe(null)); // missing\n// Removing case null makes a null selector throw NPE.",
+            "explanation": "default handles unmatched non-null inputs; it is not a replacement for case null. A reader should decide explicitly whether absence is valid input or an error."
+          }
+        ],
+        "key_points": [
+          "Default is not a null handler. Add case null or reject null beforehand.",
+          "A default label alone does not handle a null selector. Java 21 allows an explicit case null."
         ]
       }
     ],
@@ -320,7 +577,7 @@
       "Null and domain evolution"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 7,
     "question_count": 6,
     "summary": "Java 21 supports switch expressions, type patterns, and record patterns without preview flags. These features make case analysis more explicit, but null handling and case ordering still need deliberate design.",
@@ -341,6 +598,18 @@
         "title": "Lists and deques",
         "paragraphs": [
           "ArrayList offers constant-time indexed access and amortized constant-time appends, but inserting near its front shifts elements. LinkedList has linear-time indexed access; constant-time insertion assumes you already have a suitable node position through an iterator. ArrayDeque is a good general-purpose stack or FIFO queue and rejects null elements."
+        ],
+        "examples": [
+          {
+            "title": "Queue ends and empty results",
+            "code": "var q = new java.util.ArrayDeque<String>();\nq.addLast(\"A\"); q.addLast(\"B\");\nSystem.out.println(q.removeFirst()); // A\nSystem.out.println(q.pollFirst());   // B\nSystem.out.println(q.pollFirst());   // null\n// q.removeFirst(); // NoSuchElementException",
+            "explanation": "Adding at the tail and removing at the head is FIFO. poll returns null on an empty deque, while remove throws. ArrayDeque rejects null elements, so a null poll result is unambiguous. ArrayList.get has constant-time indexed access; LinkedList.get traverses."
+          }
+        ],
+        "key_points": [
+          "ArrayList is backed by an array and supports direct indexed access.",
+          "Enqueue at one end and dequeue at the opposite end to preserve arrival order.",
+          "pollFirst returns null on an empty deque; removeFirst and getFirst throw NoSuchElementException."
         ]
       },
       {
@@ -348,6 +617,16 @@
         "title": "Set and map semantics",
         "paragraphs": [
           "Hash-based collections use equals and hashCode for membership. TreeSet and TreeMap use ordering comparisons, so a comparator that returns zero treats two values as equivalent for membership. Keep ordering consistent with equals when you need ordinary Set or Map equality semantics. Hash lookup is expected constant time under suitable hashing, not an unconditional guarantee."
+        ],
+        "examples": [
+          {
+            "title": "Ordering can define membership",
+            "code": "var byLength = new java.util.TreeSet<String>(\n    java.util.Comparator.comparingInt(String::length));\nbyLength.add(\"cat\");\nbyLength.add(\"dog\");\nSystem.out.println(byLength.size()); // 1",
+            "explanation": "The comparator returns zero for both three-character strings, so the TreeSet treats them as one position even though their equals result is false. Choose an ordering consistent with your intended membership."
+          }
+        ],
+        "key_points": [
+          "TreeSet uses its comparator or natural ordering for membership equivalence."
         ]
       },
       {
@@ -355,6 +634,18 @@
         "title": "Views and copies",
         "paragraphs": [
           "Collections.unmodifiableList creates a read-only view, so changes through the original list remain visible. List.copyOf produces an unmodifiable snapshot of the elements, rejects nulls, and does not deep-copy the elements. Arrays.asList is a fixed-size array-backed list: set is allowed but structural add and remove are not."
+        ],
+        "examples": [
+          {
+            "title": "A view is not a snapshot",
+            "code": "var source = new java.util.ArrayList<>(java.util.List.of(\"A\"));\nvar view = java.util.Collections.unmodifiableList(source);\nvar copy = java.util.List.copyOf(source);\nsource.add(\"B\");\nSystem.out.println(view); // [A, B]\nSystem.out.println(copy); // [A]\nvar fixed = java.util.Arrays.asList(\"x\", \"y\");\nfixed.set(0, \"z\"); // allowed\n// fixed.add(\"q\"); // UnsupportedOperationException",
+            "explanation": "Read-only access through one reference does not freeze the backing collection. List.copyOf snapshots references; Arrays.asList is backed by an array of fixed size and permits replacement, not structural growth."
+          }
+        ],
+        "key_points": [
+          "The wrapper restricts modifications through the view; it does not detach storage.",
+          "The array-backed list permits replacing elements but cannot change its size.",
+          "The wrapper is a view. Mutations through the modifiable original remain visible."
         ]
       }
     ],
@@ -367,7 +658,7 @@
       "Views and copies"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 8,
     "question_count": 6,
     "summary": "Choose a collection by the operations and guarantees you need, not by habit. Order, uniqueness, lookup cost, mutability, and concurrency are independent parts of its contract.",
@@ -386,13 +677,26 @@
     "part": "02 · Data & functional Java",
     "level": "Intermediate",
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "sections": [
       {
         "id": "section-1",
         "title": "The equality contract",
         "paragraphs": [
           "Object.equals defaults to reference identity. A value class should define equality that is reflexive, symmetric, transitive, consistent, and false for null. If you override equals, also override hashCode so equal instances produce equal hashes. Unequal instances may still collide; a hash is not an object’s unique identifier."
+        ],
+        "examples": [
+          {
+            "title": "Equality is stronger than equal hashes",
+            "code": "record Id(int value) {}\nvar a = new Id(4);\nvar b = new Id(4);\nSystem.out.println(a.equals(b)); // true\nSystem.out.println(a.hashCode() == b.hashCode()); // true\nSystem.out.println(new Object().equals(new Object())); // false",
+            "explanation": "A value type may make distinct instances equal. Equal instances must have equal hashes; different instances may collide. Object.equals itself tests identity, and equals(null) should be false."
+          }
+        ],
+        "key_points": [
+          "Equal objects must have equal hash codes. The reverse is not required; collisions are allowed.",
+          "Hash collisions are allowed; only equal objects are required to share a hash code.",
+          "Object.equals uses reference identity unless a class overrides it.",
+          "The record’s generated value equality and hash code make these keys equal."
         ]
       },
       {
@@ -400,6 +704,17 @@
         "title": "Hash lookup and stable keys",
         "paragraphs": [
           "HashMap uses hashes to locate candidate entries and equality to distinguish keys. Mutating state that participates in a key’s hash or equality after insertion can make lookup unreliable. Records with stable immutable components are often suitable keys. Default HashMap has no encounter-order guarantee and is not safe for unsynchronized concurrent mutation."
+        ],
+        "examples": [
+          {
+            "title": "Keep map keys stable",
+            "code": "record Key(int id) {}\nvar map = new java.util.HashMap<Key, String>();\nmap.put(new Key(8), \"old\");\nmap.put(new Key(8), \"new\");\nSystem.out.println(map.size()); // 1\nSystem.out.println(map.get(new Key(8))); // new",
+            "explanation": "An equal key replaces the value of the existing mapping. If equality-related key state changes after insertion, lookup may search a different bucket. A stable key avoids that mismatch."
+          }
+        ],
+        "key_points": [
+          "The entry can remain in a bucket selected by its old hash. Keep equality-related key state stable.",
+          "A map has at most one mapping for keys that are equal. put replaces the associated value."
         ]
       },
       {
@@ -407,6 +722,16 @@
         "title": "Designing value objects",
         "paragraphs": [
           "Use only the state that defines domain identity, and preserve symmetry when inheritance is involved. Composition or final value classes often simplify the contract. Arrays need an explicit element-equality policy because their equals implementation is identity-based. Test both equality and hash-based collection behavior, including different-but-equal instances."
+        ],
+        "examples": [
+          {
+            "title": "Order and array content are separate contracts",
+            "code": "var ordered = new java.util.LinkedHashMap<String, Integer>();\nordered.put(\"B\", 2); ordered.put(\"A\", 1);\nSystem.out.println(ordered.keySet()); // [B, A]\nint[] a = {1, 2}; int[] b = {1, 2};\nSystem.out.println(a.equals(b)); // false\nSystem.out.println(java.util.Arrays.equals(a, b)); // true",
+            "explanation": "LinkedHashMap in its default insertion-order mode provides predictable iteration; HashMap does not. Arrays require an element-wise comparison API when content, rather than identity, is the intended value."
+          }
+        ],
+        "key_points": [
+          "LinkedHashMap preserves insertion order by default. HashMap provides no iteration-order guarantee."
         ]
       }
     ],
@@ -433,13 +758,23 @@
     "part": "02 · Data & functional Java",
     "level": "Advanced",
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "sections": [
       {
         "id": "section-1",
         "title": "Invariance protects writes",
         "paragraphs": [
           "Generic subtyping does not follow element subtyping: List<Integer> is not a List<Number>. If it were, a caller could add a Double to an Integer list. Arrays differ: they are covariant and enforce some type safety at runtime through ArrayStoreException. Prefer generics when compile-time guarantees can express the contract."
+        ],
+        "examples": [
+          {
+            "title": "Why lists are invariant",
+            "code": "java.util.List<Integer> ints = new java.util.ArrayList<>();\n// java.util.List<Number> nums = ints; // compile error\n// If allowed, nums.add(2.5) would corrupt an Integer list.\nNumber[] array = new Integer[1];\n// array[0] = 2.5; // ArrayStoreException at runtime",
+            "explanation": "The rejected list assignment prevents an unsafe write at compilation. Array covariance allows the reference assignment but relies on a runtime store check."
+          }
+        ],
+        "key_points": [
+          "If this assignment were allowed, a Double could be inserted into a list intended to hold Integer values."
         ]
       },
       {
@@ -447,6 +782,19 @@
         "title": "Producer extends, consumer super",
         "paragraphs": [
           "A List<? extends Number> can safely supply Numbers but cannot accept arbitrary Number values because its precise element type is unknown. A List<? super Integer> can receive Integers, while reading only guarantees Object. Wildcards express the direction of data flow; a named type parameter expresses relationships between several method arguments or the return type."
+        ],
+        "examples": [
+          {
+            "title": "Follow the direction of values",
+            "code": "java.util.List<? extends Number> source = java.util.List.of(1, 2);\nNumber n = source.get(0);\n// source.add(3); // compile error\njava.util.List<? super Integer> sink = new java.util.ArrayList<Number>();\nsink.add(3);\nObject value = sink.get(0);",
+            "explanation": "extends promises a readable upper bound, not a writable exact type. super allows Integer writes but only guarantees Object on reads. A sink could really be a List<Object> containing other types."
+          }
+        ],
+        "key_points": [
+          "A super bound accepts Integer or its supertypes as the element type, so writing an Integer is safe.",
+          "The unknown element type is a subtype of Number. Reading as Number is safe; assuming Integer or Double is not.",
+          "The actual list could be List<Object>, so its existing contents are not guaranteed to be Integers.",
+          "The extends bound is a producer contract. The compiler cannot permit an Integer write for every possible Number subtype."
         ]
       },
       {
@@ -454,6 +802,17 @@
         "title": "Erasure and heap pollution",
         "paragraphs": [
           "Java implements most generic typing through erasure. List<String> and List<Integer> do not carry distinct element type arguments available for ordinary runtime instanceof checks. Raw types and unchecked casts can bypass compile-time protection and lead to ClassCastException elsewhere. Keep unavoidable unchecked operations small, justified, and tested rather than suppressing warnings across an entire class."
+        ],
+        "examples": [
+          {
+            "title": "Know what runtime cannot check",
+            "code": "Object value = java.util.List.of(\"x\");\nSystem.out.println(value instanceof java.util.List<?>); // true\n// value instanceof java.util.List<String> // compile error\nclass Box<T> {\n    // T[] items = new T[10]; // generic array creation error\n}",
+            "explanation": "Type erasure means the runtime does not generally retain List element type arguments for instanceof. An unbounded type variable is not a reifiable array component. Raw types and unchecked casts bypass protections instead of solving this."
+          }
+        ],
+        "key_points": [
+          "Erasure prevents checking String element arguments this way. Use a reifiable type such as List<?>.",
+          "A type variable is not reifiable, so Java prohibits directly creating an array with T as its component type."
         ]
       }
     ],
@@ -482,6 +841,16 @@
         "title": "A target type for behavior",
         "paragraphs": [
           "A functional interface has one abstract method after the applicable inheritance rules are considered; default and static methods do not count toward that abstract-method requirement. Predicate tests a value, Function transforms one, Consumer performs an action, and Supplier produces a value. Method references are compact forms of compatible behavior, not a different execution model."
+        ],
+        "examples": [
+          {
+            "title": "Choose the functional shape",
+            "code": "java.util.function.Predicate<String> nonEmpty = s -> !s.isEmpty();\njava.util.function.Function<String, Integer> length = String::length;\njava.util.function.Supplier<String> greeting = () -> \"hi\";\njava.util.function.Consumer<String> print = System.out::println;\nprint.accept(length.apply(greeting.get()).toString()); // 2",
+            "explanation": "Predicate returns boolean, Function maps an argument to a result, Supplier needs no argument, and Consumer returns no result. A compatible method reference is another way to provide the same behavior."
+          }
+        ],
+        "key_points": [
+          "Function returns a transformed value; Consumer returns no result and Predicate returns boolean."
         ]
       },
       {
@@ -489,6 +858,25 @@
         "title": "Capture and state",
         "paragraphs": [
           "Local variables captured by a lambda must be final or effectively final. This restricts reassignment of the variable, not mutation of a captured object. Capturing an ArrayList and appending to it still mutates shared state. Unlike an anonymous inner class, a lambda uses the enclosing meaning of this."
+        ],
+        "examples": [
+          {
+            "title": "Capture does not freeze an object",
+            "code": "var messages = new java.util.ArrayList<String>();\nRunnable add = () -> messages.add(\"hello\");\nadd.run();\nSystem.out.println(messages); // [hello]\n// messages = new java.util.ArrayList<>(); // would break capture\n// In an instance method, () -> this refers to the enclosing object.",
+            "explanation": "The variable must remain effectively final, but its referenced list may change. Sharing that list across threads would still need synchronization or a different data structure."
+          },
+          {
+            "title": "This stays with the enclosing object",
+            "code": "class Label {\n    String name = \"outer\";\n    java.util.function.Supplier<String> reader() {\n        return () -> this.name;\n    }\n}\nSystem.out.println(new Label().reader().get()); // outer",
+            "explanation": "A lambda does not introduce a new this. Here it reads the Label instance; an anonymous inner class has a different this rule."
+          }
+        ],
+        "key_points": [
+          "Java requires captured locals to be final or effectively final.",
+          "Final prevents reference reassignment, not concurrent mutations of the referenced list.",
+          "Lambda expressions retain the enclosing meaning of this rather than introducing an anonymous-class this.",
+          "A captured local variable cannot be reassigned, even after lambda construction.",
+          "Lambdas do not introduce a new meaning for this; it retains its enclosing lexical meaning."
         ]
       },
       {
@@ -496,6 +884,16 @@
         "title": "Composition and failure",
         "paragraphs": [
           "Function.andThen applies the receiver before the next function; compose applies the supplied function first. Predicate combinators can express short-circuit checks. Standard functional interfaces usually do not declare checked exceptions, so a checked operation needs a suitable boundary or a custom interface. Avoid hiding failures inside catch blocks just to satisfy a signature."
+        ],
+        "examples": [
+          {
+            "title": "Read composition left to right",
+            "code": "java.util.function.Function<Integer, Integer> plus = n -> n + 1;\njava.util.function.Function<Integer, Integer> twice = n -> n * 2;\nSystem.out.println(plus.andThen(twice).apply(3)); // 8\nSystem.out.println(plus.compose(twice).apply(3)); // 7",
+            "explanation": "andThen runs plus first, giving 4, then doubles to 8. compose doubles first, giving 6, then adds one. Standard functional interfaces usually cannot propagate checked exceptions without adapting the contract."
+          }
+        ],
+        "key_points": [
+          "andThen feeds the receiver result into the next function; compose reverses that ordering."
         ]
       }
     ],
@@ -508,7 +906,7 @@
       "Composition and failure"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 11,
     "question_count": 6,
     "summary": "Lambdas are typed behavior values. They simplify small operations when the target interface, capture rules, and side effects are easy to understand.",
@@ -527,13 +925,24 @@
     "part": "02 · Data & functional Java",
     "level": "Intermediate",
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "sections": [
       {
         "id": "section-1",
         "title": "Describe a pipeline",
         "paragraphs": [
           "A stream connects a source to intermediate transformations and a terminal result. filter retains matching values, map transforms each value, and flatMap expands values into streams and flattens them. The stream itself is not a collection and does not own a reusable stored copy of its result."
+        ],
+        "examples": [
+          {
+            "title": "Separate selection, transformation, expansion",
+            "code": "var result = java.util.List.of(\"a b\", \"c\").stream()\n    .flatMap(s -> java.util.Arrays.stream(s.split(\" \")))\n    .filter(s -> !s.equals(\"b\"))\n    .map(String::toUpperCase)\n    .toList();\nSystem.out.println(result); // [A, C]",
+            "explanation": "flatMap expands each phrase to a stream of words and flattens the words into one pipeline. filter keeps words and map transforms each retained word."
+          }
+        ],
+        "key_points": [
+          "flatMap combines mapped streams into one stream of their elements.",
+          "filter retains 2 and 4, then map squares each retained value."
         ]
       },
       {
@@ -541,6 +950,18 @@
         "title": "Laziness and reuse",
         "paragraphs": [
           "Intermediate operations are lazy and evaluation is driven by the terminal operation. Short-circuiting operations such as anyMatch or limit can avoid traversing the whole source. Implementations can omit work when the result can be determined without it, so incidental side effects in peek are not a reliable business action. Obtain a new stream for each traversal."
+        ],
+        "examples": [
+          {
+            "title": "Start a new traversal each time",
+            "code": "var values = java.util.List.of(1, 2, 3);\nvar filtered = values.stream().filter(n -> n > 1); // no traversal yet\nSystem.out.println(filtered.count()); // 2, terminal operation\nSystem.out.println(values.stream().count()); // 3, new stream\nSystem.out.println(java.util.stream.Stream.<Integer>empty()\n    .allMatch(n -> n > 0)); // true",
+            "explanation": "The terminal operation drives traversal, and a consumed stream must not be reused. allMatch of an empty stream is true because no element violates the condition; the predicate is never evaluated."
+          }
+        ],
+        "key_points": [
+          "Intermediate operations are lazy. A terminal operation drives traversal; some operations may be optimized away.",
+          "A stream supports one traversal. Reusing it is invalid and may throw IllegalStateException.",
+          "Universal matching is vacuously true for an empty stream; the predicate is not evaluated."
         ]
       },
       {
@@ -548,6 +969,17 @@
         "title": "Purity, order, and parallelism",
         "paragraphs": [
           "Avoid modifying the source during traversal or mutating shared state inside a parallel pipeline. Encounter order depends on the source and operations. Parallelism adds splitting, merging, and coordination overhead, so it needs a suitable workload. Stream.toList returns an unmodifiable list; it does not freeze mutable objects inside the result."
+        ],
+        "examples": [
+          {
+            "title": "Return data instead of racing on it",
+            "code": "var squares = java.util.List.of(1, 2, 3).parallelStream()\n    .map(n -> n * n).toList();\nSystem.out.println(squares); // [1, 4, 9]\n// squares.add(16); // UnsupportedOperationException\n// Avoid parallel forEach calls adding to a shared ArrayList.",
+            "explanation": "Let the stream machinery gather results. A shared mutable ArrayList is not a safe parallel accumulator. toList returns an unmodifiable list, but mutable elements inside it would still need their own protection."
+          }
+        ],
+        "key_points": [
+          "Stream.toList() returns an unmodifiable list. Use a mutable collection explicitly when you need to append.",
+          "Parallel actions can execute concurrently; shared mutable accumulation needs a correct collector or synchronization strategy."
         ]
       }
     ],
@@ -576,6 +1008,17 @@
         "title": "Reduction that can be combined",
         "paragraphs": [
           "reduce combines values using an identity and associative operation. An identity must not change a valid result: zero for addition, one for multiplication. Subtraction is not associative, so regrouping partial reductions can change its result. For mutable accumulation, use collect with independent result containers rather than a shared mutable reduce identity."
+        ],
+        "examples": [
+          {
+            "title": "Associativity makes regrouping safe",
+            "code": "int product = java.util.List.of(2, 3, 4).stream()\n    .reduce(1, (a, b) -> a * b);\nSystem.out.println(product); // 24\nSystem.out.println((8 - 3) - 1); // 4\nSystem.out.println(8 - (3 - 1)); // 6",
+            "explanation": "One is the multiplication identity. Associativity allows regrouping partial results without changing the answer; subtraction fails this requirement, so it is unsuitable for a general parallel reduction."
+          }
+        ],
+        "key_points": [
+          "An identity leaves any operand unchanged. Multiplying by one preserves the value.",
+          "Different grouping changes subtraction results, so parallel partial reductions cannot freely regroup it."
         ]
       },
       {
@@ -583,6 +1026,18 @@
         "title": "Grouping and duplicate keys",
         "paragraphs": [
           "groupingBy classifies values and supports downstream collectors such as counting and mapping. toMap without a merge function throws IllegalStateException if two mapped keys are equal. Supply a merge rule when collisions are expected, and make that rule meaningful for the domain rather than arbitrarily dropping data."
+        ],
+        "examples": [
+          {
+            "title": "Group with an explicit collision policy",
+            "code": "var words = java.util.List.of(\"a\", \"bb\", \"c\");\nvar counts = words.stream().collect(java.util.stream.Collectors\n    .groupingBy(String::length, java.util.stream.Collectors.counting()));\nSystem.out.println(counts.get(1)); // 2L\nvar joined = words.stream().collect(java.util.stream.Collectors\n    .toMap(String::length, s -> s, (left, right) -> left + right));\nSystem.out.println(joined.get(1)); // ac",
+            "explanation": "groupingBy builds groups, and counting returns Long counts. toMap needs a merge function when keys repeat; without one it throws IllegalStateException. Here concatenation is the stated merge rule."
+          }
+        ],
+        "key_points": [
+          "The two-argument toMap collector rejects duplicate mapped keys. Add a merge function to define a policy.",
+          "Two strings have length one; the downstream counting collector reports their count as a Long.",
+          "The downstream counting collector counts the elements of each group and returns Long values."
         ]
       },
       {
@@ -590,6 +1045,17 @@
         "title": "Order and collection contracts",
         "paragraphs": [
           "Encounter order comes from the source and pipeline operations. forEach on a parallel stream need not preserve it; forEachOrdered respects it when one exists. Collectors.toList makes no concrete-type or mutability guarantee, unlike Stream.toList’s documented unmodifiable result. Choose toCollection(ArrayList::new) when a mutable ArrayList is required."
+        ],
+        "examples": [
+          {
+            "title": "Request the result contract you need",
+            "code": "var mutable = java.util.List.of(1, 2).stream().collect(\n    java.util.stream.Collectors.toCollection(java.util.ArrayList::new));\nmutable.add(3); // allowed\njava.util.List.of(\"A\", \"B\").parallelStream()\n    .forEachOrdered(System.out::print); // AB",
+            "explanation": "toCollection explicitly asks for a mutable ArrayList. Collectors.toList gives no such type or mutability guarantee. forEachOrdered preserves encounter order for an ordered stream; ordinary parallel forEach need not."
+          }
+        ],
+        "key_points": [
+          "forEachOrdered respects the defined encounter order; forEach may execute actions in any order.",
+          "toCollection states the result-container factory. Do not infer implementation guarantees from toList."
         ]
       }
     ],
@@ -602,7 +1068,7 @@
       "Order and collection contracts"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 13,
     "question_count": 6,
     "summary": "A stream pipeline is a computation whose result depends on both the source and the reduction contract. Understand associativity, duplicate keys, and encounter order before reaching for parallel execution.",
@@ -623,6 +1089,18 @@
         "title": "Creating and consuming values",
         "paragraphs": [
           "Optional.of rejects null, whereas ofNullable represents null as empty. Prefer returning Optional from a lookup that may find nothing. Do not return null from a method whose declared result is Optional. Use map, flatMap, filter, or an explicit terminal decision so callers can see what happens when the value is absent."
+        ],
+        "examples": [
+          {
+            "title": "Absence is a value, not a null container",
+            "code": "java.util.Optional<String> missing = java.util.Optional.ofNullable(null);\nSystem.out.println(missing.isEmpty()); // true\nSystem.out.println(missing.stream().count()); // 0\n// java.util.Optional.of(null); // NullPointerException\n// Return Optional.empty(), not null, from Optional-returning methods.",
+            "explanation": "of requires a non-null value; ofNullable converts null to an empty container. Optional.stream produces zero or one element. The container itself should be non-null."
+          }
+        ],
+        "key_points": [
+          "Use ofNullable for nullable input. Optional cannot hold a present null.",
+          "Returning null breaks the explicit container contract and forces callers back to null checks.",
+          "An empty Optional produces an empty stream."
         ]
       },
       {
@@ -630,6 +1108,17 @@
         "title": "Transformations and flattening",
         "paragraphs": [
           "map turns a present value into another value and produces empty if the mapping returns null. flatMap is for a mapper that already returns Optional and avoids an Optional inside Optional. An empty Optional skips those mappers. This helps chain a customer lookup into an optional address lookup without nested presence checks."
+        ],
+        "examples": [
+          {
+            "title": "Use flatMap for an Optional-returning step",
+            "code": "var name = java.util.Optional.of(\" Ada \");\nSystem.out.println(name.map(String::trim).orElse(\"?\")); // Ada\njava.util.Optional<String> absent = name.map(s -> null);\nSystem.out.println(absent.isEmpty()); // true\nvar result = name.flatMap(s -> java.util.Optional.of(s.trim()));\n// result is Optional<String>, not Optional<Optional<String>>.",
+            "explanation": "map wraps a returned value, turning a null result into empty. flatMap expects an Optional and flattens that extra container level. It is appropriate for a lookup that may itself be absent."
+          }
+        ],
+        "key_points": [
+          "flatMap composes an Optional-returning mapper without adding a wrapper layer.",
+          "map treats a null mapping result as absence, unlike a present Optional value."
         ]
       },
       {
@@ -637,6 +1126,17 @@
         "title": "Fallback cost and failure",
         "paragraphs": [
           "Arguments to orElse are evaluated before the call, even when the Optional is present. Use orElseGet for a fallback supplier that should run only on absence. Use orElseThrow when absence violates the caller’s requirement. Optional does not model every error: an unavailable database and a missing row are different outcomes."
+        ],
+        "examples": [
+          {
+            "title": "Delay expensive fallbacks",
+            "code": "var calls = new java.util.concurrent.atomic.AtomicInteger();\nvar present = java.util.Optional.of(\"ready\");\npresent.orElseGet(() -> \"fallback-\" + calls.incrementAndGet());\nSystem.out.println(calls.get()); // 0\npresent.orElse(\"fallback-\" + calls.incrementAndGet());\nSystem.out.println(calls.get()); // 1",
+            "explanation": "orElse is an ordinary method call whose argument is evaluated before the call. orElseGet accepts a supplier that runs only for an empty Optional. Use the latter for expensive or side-effecting fallback work."
+          }
+        ],
+        "key_points": [
+          "orElse receives an already-evaluated argument; orElseGet invokes its supplier only when absent.",
+          "The Optional is present, so the orElseGet supplier is not invoked."
         ]
       }
     ],
@@ -649,7 +1149,7 @@
       "Fallback cost and failure"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 14,
     "question_count": 6,
     "summary": "Optional makes an absent return value explicit. It works best when it clarifies an API contract rather than replacing every field, parameter, or null check mechanically.",
@@ -670,6 +1170,18 @@
         "title": "Choose the temporal meaning",
         "paragraphs": [
           "LocalDate represents a date without a time zone. LocalDateTime represents wall-clock fields without a zone or offset, so it does not identify one global instant. Instant is a point on the timeline. ZonedDateTime combines local fields with region rules, making it suitable when daylight-saving transitions matter."
+        ],
+        "examples": [
+          {
+            "title": "Name the meaning before the type",
+            "code": "var date = java.time.LocalDate.of(2026, 11, 30);\nvar wall = date.atTime(9, 0); // LocalDateTime, no zone\nvar zoned = wall.atZone(java.time.ZoneId.of(\"Asia/Yerevan\"));\njava.time.Instant instant = zoned.toInstant();\nSystem.out.println(instant); // 2026-11-30T05:00:00Z",
+            "explanation": "LocalDate is a date, LocalDateTime is a local wall-clock reading, ZonedDateTime attaches zone rules, and Instant identifies a point on the global timeline. A wall time alone cannot identify a unique global instant."
+          }
+        ],
+        "key_points": [
+          "Instant represents a timeline position; local temporal types do not carry enough zone information.",
+          "LocalDateTime stores local fields without attaching an offset or zone.",
+          "LocalDate stores a date such as 2026-11-27 without a time of day or time zone."
         ]
       },
       {
@@ -677,6 +1189,23 @@
         "title": "Calendar arithmetic and elapsed time",
         "paragraphs": [
           "Duration models seconds and nanoseconds; Period models date-based years, months, and days. Adding one calendar day to a zoned time can differ from adding 24 elapsed hours during a daylight-saving transition. Some local times do not exist, and others occur twice. Decide how to resolve gaps and overlaps instead of assuming every day has 24 hours."
+        ],
+        "examples": [
+          {
+            "title": "A day is not always 24 hours",
+            "code": "var start = java.time.ZonedDateTime.of(2024, 3, 30, 12, 0, 0, 0,\n    java.time.ZoneId.of(\"Europe/Berlin\"));\nvar nextDay = start.plus(java.time.Period.ofDays(1));\nvar after24h = start.plus(java.time.Duration.ofHours(24));\nSystem.out.println(nextDay.getHour());  // 12\nSystem.out.println(after24h.getHour()); // 13",
+            "explanation": "Calendar arithmetic keeps local calendar intent across the daylight-saving jump. Duration measures elapsed seconds, so 24 elapsed hours land an hour later on the wall clock. Period.ofMonths(1) is a calendar month, not a fixed number of seconds."
+          },
+          {
+            "title": "Reassign immutable temporal results",
+            "code": "var date = java.time.LocalDate.of(2024, 2, 28);\ndate.plusDays(1);\nSystem.out.println(date); // 2024-02-28\ndate = date.plusDays(1);\nSystem.out.println(date); // 2024-02-29",
+            "explanation": "Temporal arithmetic returns a new value. Ignoring the return value leaves the original date unchanged, just as with String transformations."
+          }
+        ],
+        "key_points": [
+          "A local calendar day can span a different number of elapsed hours when the offset changes.",
+          "Period models calendar units; Duration models seconds and nanoseconds.",
+          "LocalDate is immutable. The new date returned by plusDays was not assigned."
         ]
       },
       {
@@ -684,6 +1213,16 @@
         "title": "Testable and stable boundaries",
         "paragraphs": [
           "The java.time types used here are immutable. Store event timestamps as instants when you need cross-system ordering, while retaining a zone when the business rule is tied to local time. Inject Clock into code that asks for the current time so tests can be deterministic. DateTimeFormatter is immutable and reusable across threads."
+        ],
+        "examples": [
+          {
+            "title": "Fix time at a boundary in tests",
+            "code": "var fixed = java.time.Clock.fixed(\n    java.time.Instant.parse(\"2026-01-01T00:00:00Z\"), java.time.ZoneOffset.UTC);\nvar expires = java.time.Instant.parse(\"2026-01-01T00:00:00Z\");\nboolean expired = !java.time.Instant.now(fixed).isBefore(expires);\nSystem.out.println(expired); // true, including equality",
+            "explanation": "The clock makes the current instant an explicit dependency. Decide whether expiry includes the exact boundary and test just before, at, and just after it without sleeping."
+          }
+        ],
+        "key_points": [
+          "A fixed Clock supplies controlled time and zone information without depending on the wall clock."
         ]
       }
     ],
@@ -696,7 +1235,7 @@
       "Testable and stable boundaries"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 15,
     "question_count": 6,
     "summary": "Time bugs often start by representing different concepts with the same type. Model a calendar date, an instant, a local appointment, and elapsed time separately.",
@@ -717,6 +1256,18 @@
         "title": "Paths are names, not open handles",
         "paragraphs": [
           "Path models a filesystem path; Files performs operations. resolve combines paths and normalize removes syntactic redundancies, but normalize does not resolve symbolic links. A lexical startsWith check alone cannot guarantee containment in an attacker-controlled filesystem. Specify an encoding explicitly when the file format defines one."
+        ],
+        "examples": [
+          {
+            "title": "Normalize a name, not a file system",
+            "code": "var path = java.nio.file.Path.of(\"reports\", \"..\", \"out.txt\");\nSystem.out.println(path.normalize()); // out.txt\n// No file has been opened and existence has not been checked.\n// path.toRealPath() accesses the file system and resolves real paths.\n// Between exists(path) and open(path), another process can change it.",
+            "explanation": "normalize simplifies path components lexically. It neither resolves symbolic links nor establishes that a file exists. Operate on the file and handle failures instead of assuming a preceding exists check guarantees success."
+          }
+        ],
+        "key_points": [
+          "normalize is syntactic. Resolving the actual filesystem path requires filesystem-aware operations.",
+          "The check and use are separate operations, allowing a race between them.",
+          "normalize is a lexical operation. Resolving real paths and symbolic links requires file-system access, such as toRealPath."
         ]
       },
       {
@@ -724,6 +1275,18 @@
         "title": "Streaming and closure",
         "paragraphs": [
           "readString and readAllLines load content into memory and fit small bounded files. Files.lines returns a lazily read stream backed by an open resource and must be closed with try-with-resources. Closing is necessary even if a terminal operation such as count has completed. The same ownership discipline applies to directory streams and channels."
+        ],
+        "examples": [
+          {
+            "title": "A terminal operation does not close Files.lines",
+            "code": "static long nonBlank(java.nio.file.Path path) throws java.io.IOException {\n    try (var lines = java.nio.file.Files.lines(path, java.nio.charset.StandardCharsets.UTF_8)) {\n        return lines.filter(s -> !s.isBlank()).count();\n    }\n}",
+            "explanation": "Streaming avoids loading the whole file into memory. The terminal count consumes data but does not replace ownership cleanup: try-with-resources closes the stream on success and failure."
+          }
+        ],
+        "key_points": [
+          "Files.lines owns an open file resource. Terminal consumption does not replace explicit closure.",
+          "Incremental processing bounds memory. Whole-file methods scale with input size.",
+          "Try-with-resources runs its cleanup when leaving the body, including via return or exception."
         ]
       },
       {
@@ -731,6 +1294,16 @@
         "title": "Failure and replacement",
         "paragraphs": [
           "IOException is part of the normal contract for external storage. exists followed by open is a check-then-act race; perform the operation and handle its result. Atomic replacement depends on filesystem and provider support. ATOMIC_MOVE can fail when unsupported, so decide whether to reject, retry, or use a documented weaker fallback."
+        ],
+        "examples": [
+          {
+            "title": "Plan replacement and unsupported atomicity",
+            "code": "// Snippet: temp and target are Paths on an appropriate file system.\ntry {\n    java.nio.file.Files.move(temp, target,\n        java.nio.file.StandardCopyOption.ATOMIC_MOVE);\n} catch (java.nio.file.AtomicMoveNotSupportedException e) {\n    // Report unsupported atomicity or use a documented weaker policy.\n    throw e;\n}",
+            "explanation": "Atomic moves are optional file-system capabilities. Do not silently claim a non-atomic fallback has the same guarantees. Replacement of an existing target is implementation-specific with ATOMIC_MOVE; choose and document the required platform behavior."
+          }
+        ],
+        "key_points": [
+          "Atomic support depends on the provider and filesystem. A fallback policy must be explicit."
         ]
       }
     ],
@@ -743,7 +1316,7 @@
       "Failure and replacement"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 16,
     "question_count": 6,
     "summary": "File operations combine naming, encoding, resource ownership, and failure handling. Design for large inputs and errors rather than assuming every file fits in memory or every close happens automatically.",
@@ -764,6 +1337,18 @@
         "title": "Reuse and configuration",
         "paragraphs": [
           "An HttpClient is immutable once built and can serve multiple requests. Reuse it to benefit from connection pooling. Configure a connection timeout on the client and a request timeout on requests where appropriate. These address different waits and do not by themselves implement an entire application-level deadline across retries."
+        ],
+        "examples": [
+          {
+            "title": "Reuse configuration at the right level",
+            "code": "var client = java.net.http.HttpClient.newBuilder()\n    .connectTimeout(java.time.Duration.ofSeconds(2)).build();\nvar request = java.net.http.HttpRequest.newBuilder(\n    java.net.URI.create(\"https://example.com/\"))\n    .timeout(java.time.Duration.ofSeconds(5)).GET().build();\n// Reuse client for subsequent requests.",
+            "explanation": "The connection timeout belongs to the client and applies when establishing a connection. The request timeout belongs to a request. Reuse allows connections and configuration to be shared rather than rebuilding a client for each operation."
+          }
+        ],
+        "key_points": [
+          "The immutable client is designed for multiple requests and manages reusable connection resources.",
+          "The client builder sets connection establishment timeout; request timeout is a distinct configuration.",
+          "Connection timeout is not an end-to-end application deadline."
         ]
       },
       {
@@ -771,6 +1356,18 @@
         "title": "Transport success is not business success",
         "paragraphs": [
           "A normally completed send can return a 404 or 500 response. Inspect statusCode and apply the endpoint’s response contract before parsing or treating the operation as successful. BodyHandlers.ofString buffers a body into memory; streaming handlers require careful resource consumption and closure. Bound response size for untrusted servers."
+        ],
+        "examples": [
+          {
+            "title": "Inspect the response before accepting it",
+            "code": "// Snippet: client and request are configured above.\nvar response = client.send(request, java.net.http.HttpResponse.BodyHandlers.ofString());\nint status = response.statusCode();\nif (status < 200 || status >= 300) {\n    throw new java.io.IOException(\"Unexpected HTTP status: \" + status);\n}",
+            "explanation": "send can return a response with 404 or 500 instead of throwing for that status. The application decides what status means success. ofString buffers the body, so untrusted or potentially huge bodies need an enforced size policy or another handler."
+          }
+        ],
+        "key_points": [
+          "HTTP error statuses are response data, not automatically Java transport exceptions.",
+          "Choose a bounded or streaming strategy when body size is not controlled.",
+          "An HTTP error status is still an HTTP response. Transport failures and status handling are distinct."
         ]
       },
       {
@@ -778,6 +1375,16 @@
         "title": "Retries and idempotency",
         "paragraphs": [
           "Retry only failures that are safe and useful to retry. A timed-out write may already have succeeded on the remote system, so blind retries can duplicate effects. Use idempotency keys where the remote protocol supports them, apply backoff and limits, and include time spent across all attempts in the caller’s budget. Preserve interruption when cancellation propagates through blocking code."
+        ],
+        "examples": [
+          {
+            "title": "A timeout can leave an uncertain write",
+            "code": "/* Payment scenario:\n1. Client sends charge with idempotency key order-42.\n2. Server commits the charge; response is lost.\n3. Client times out and cannot tell whether it committed.\n4. A retry must use the API’s documented deduplication contract.\n*/",
+            "explanation": "A timeout does not prove that the server did nothing. Retrying a write safely requires an idempotent operation or a supported idempotency-key contract, plus bounded retries and backoff. A new key on every retry defeats deduplication."
+          }
+        ],
+        "key_points": [
+          "A timeout leaves the remote outcome uncertain. Use domain-aware idempotency and reconciliation."
         ]
       }
     ],
@@ -790,7 +1397,7 @@
       "Retries and idempotency"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 17,
     "question_count": 6,
     "summary": "Java’s built-in HttpClient supports synchronous and asynchronous requests. Reliable use requires more than issuing a request: bound waiting, interpret status codes, and control retries and response size.",
@@ -811,6 +1418,17 @@
         "title": "Bind values and close resources",
         "paragraphs": [
           "PreparedStatement binds data values without concatenating them into SQL syntax. Placeholders cannot stand for arbitrary identifiers such as table names; validate those against an allowlist if they must vary. Close ResultSet, Statement, and Connection with try-with-resources. With a connection pool, closing a borrowed connection normally returns it to the pool."
+        ],
+        "examples": [
+          {
+            "title": "Bind values, allowlist identifiers",
+            "code": "// Snippet: connection is an open JDBC Connection.\ntry (var statement = connection.prepareStatement(\n    \"SELECT name FROM users WHERE id = ?\")) {\n    statement.setLong(1, userId);\n    try (var rows = statement.executeQuery()) {\n        if (rows.next()) System.out.println(rows.getString(1));\n    }\n}",
+            "explanation": "The placeholder binds userId as data. It cannot stand for a table name, column name, or SQL keyword; choose such identifiers from trusted allowlists. Close result sets and statements according to ownership."
+          }
+        ],
+        "key_points": [
+          "SQL identifiers are syntax, not bound data values. Use validated identifiers when dynamic structure is required.",
+          "A prepared statement binds a data value into the parameter position, rather than substituting SQL structure."
         ]
       },
       {
@@ -818,6 +1436,18 @@
         "title": "Define the unit of work",
         "paragraphs": [
           "A new JDBC Connection defaults to auto-commit. Disable it when several statements must commit together, then explicitly commit on success or roll back on failure. Do not rely on close to decide what happens to an active transaction. A database transaction does not automatically include a remote HTTP operation, so cross-system workflows need an additional consistency design."
+        ],
+        "examples": [
+          {
+            "title": "Define a transaction and a savepoint",
+            "code": "// Snippet: a newly owned connection; SQL methods omitted.\nconnection.setAutoCommit(false);\ntry {\n    updateAccount(connection);\n    var point = connection.setSavepoint();\n    try { addOptionalNote(connection); }\n    catch (java.sql.SQLException e) { connection.rollback(point); }\n    connection.commit();\n} catch (java.sql.SQLException e) {\n    connection.rollback();\n    throw e;\n}",
+            "explanation": "New JDBC connections default to auto-commit. Turn it off to group work, then commit or roll back explicitly. A savepoint permits partial rollback after that point; it is not a separate commit. Real pooled connections need state reset according to the pool contract, and rollback failures should preserve the original cause."
+          }
+        ],
+        "key_points": [
+          "JDBC connections default to auto-commit. Disable it explicitly to group statements into a transaction.",
+          "A shared transaction groups the statements; independent auto-commits can leave partial effects.",
+          "With auto-commit disabled, savepoints mark positions for partial rollback within the current transaction."
         ]
       },
       {
@@ -825,6 +1455,17 @@
         "title": "Isolation and capacity",
         "paragraphs": [
           "Isolation levels constrain anomalies but support and behavior vary by database. Ask what the application must protect, then verify with the actual engine. Keep transactions short to reduce lock duration and pool occupation. A pool caps simultaneous database sessions; more application threads do not create unlimited database throughput."
+        ],
+        "examples": [
+          {
+            "title": "Database capacity is still finite",
+            "code": "/* Capacity example:\nHTTP request concurrency: 200\nJDBC connection pool limit: 20\nOnly 20 database operations can hold a pooled connection at once.\nOther requests wait, fail acquisition, or are rejected by policy.\nA database rollback cannot undo a remote email already sent.\n*/",
+            "explanation": "A pool limits simultaneous database connections rather than making the database infinitely scalable. Isolation controls observable concurrent database effects. Remote HTTP side effects are outside a local JDBC transaction; coordinate them with an explicit application protocol."
+          }
+        ],
+        "key_points": [
+          "A JDBC transaction covers its database work, not arbitrary external side effects.",
+          "The pool provides bounded connection reuse; it does not make the database infinitely scalable."
         ]
       }
     ],
@@ -837,7 +1478,7 @@
       "Isolation and capacity"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 18,
     "question_count": 6,
     "summary": "JDBC is a resource and transaction API, not a guarantee that every database behaves identically. Make ownership, parameter binding, commit boundaries, and isolation choices explicit.",
@@ -858,6 +1499,16 @@
         "title": "DTOs and schemas",
         "paragraphs": [
           "A data transfer object defines the values sent or received at a boundary. Records can express small immutable-by-reference DTOs, but they still need validation and a serialization library or explicit encoder. Java SE does not include a general-purpose JSON object mapper. Configure the chosen mapper’s unknown-field, date, null, and polymorphism policies rather than relying on accidental defaults."
+        ],
+        "examples": [
+          {
+            "title": "Make the wire contract explicit",
+            "code": "record UserDto(long id, String displayName) {}\n/* Possible JSON shape, handled by a chosen library:\n{\"id\": 7, \"displayName\": \"Ada\"}\nA Java record defines the in-process value, not a universal JSON mapping.\n*/",
+            "explanation": "Java SE has no general-purpose built-in JSON object mapper. Select a library and define names, null handling, unknown-field behavior, and limits explicitly. DTOs keep internal entities and secrets out of an accidental public wire contract."
+          }
+        ],
+        "key_points": [
+          "Native object serialization and JSON mapping are different mechanisms."
         ]
       },
       {
@@ -865,6 +1516,17 @@
         "title": "Compatibility over time",
         "paragraphs": [
           "Adding an optional field can be compatible when old consumers tolerate unknown properties and new consumers define a default. Renaming a required field usually needs migration or versioning. Distinguish absent, explicit null, and an empty collection when they mean different things. Contract tests should exercise old and new representations, not just a round trip through one current implementation."
+        ],
+        "examples": [
+          {
+            "title": "Compatibility includes old readers",
+            "code": "/* Version 1 payload: {\"name\": \"Ada\"}\nVersion 2 adds optional \"nickname\": old readers must tolerate it by policy.\nChanging \"name\" from a string into an object is a different contract.\nTest old payloads against new readers and, when needed, the reverse.\n*/",
+            "explanation": "An additive optional field can be compatible under a stated reader policy; changing a required field’s type can break consumers. serialVersionUID identifies native serialization compatibility, but an unchanged value is not proof every change preserves meaning or invariants."
+          }
+        ],
+        "key_points": [
+          "External consumers depend on field names and requiredness, unlike internal implementation details.",
+          "The identifier participates in compatibility checks; it is not a general migration mechanism."
         ]
       },
       {
@@ -872,6 +1534,19 @@
         "title": "Native serialization risks",
         "paragraphs": [
           "Java ObjectInputStream reconstructs object graphs and can invoke class-specific behavior. Avoid native deserialization for untrusted data; use a constrained interchange format and validation instead. serialVersionUID participates in native class compatibility checks, but keeping it unchanged cannot make arbitrary schema or invariant changes safe. transient excludes a field from default native serialization, not automatically from JSON mappers."
+        ],
+        "examples": [
+          {
+            "title": "Native serialization has specific field rules",
+            "code": "class Session implements java.io.Serializable {\n    private static final long serialVersionUID = 1L;\n    static int allSessions; // class state: not serialized by default\n    transient String token; // omitted from default serialization\n    String username;       // eligible instance state\n}",
+            "explanation": "Default native serialization omits static and transient fields. A JSON library has its own annotation and visibility rules; transient is not a universal privacy boundary. Do not accept arbitrary untrusted ObjectInputStream data as a safe default."
+          }
+        ],
+        "key_points": [
+          "Native deserialization can execute object-reconstruction behavior. Avoid it for untrusted payloads.",
+          "transient concerns default native serialization; JSON libraries have their own mapping rules.",
+          "transient affects default Java object serialization; other mapping libraries define their own policies.",
+          "Default serialization captures eligible instance state, not class-level static state."
         ]
       }
     ],
@@ -884,7 +1559,7 @@
       "Native serialization risks"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 19,
     "question_count": 6,
     "summary": "Data crossing a boundary needs an explicit representation. Separate transport contracts from internal objects, and treat input validation and schema evolution as design work.",
@@ -903,13 +1578,26 @@
     "part": "04 · Concurrency in practice",
     "level": "Advanced",
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "sections": [
       {
         "id": "section-1",
         "title": "Visibility is not atomicity",
         "paragraphs": [
           "A data race occurs when conflicting accesses are not correctly ordered and at least one writes. Volatile establishes visibility and ordering for the field, but count++ still consists of multiple operations. Use an atomic read-modify-write operation or protect the entire invariant with a lock. Separate atomics also do not automatically make a multi-field invariant atomic."
+        ],
+        "examples": [
+          {
+            "title": "An increment has several steps",
+            "code": "var count = new java.util.concurrent.atomic.AtomicInteger();\ncount.incrementAndGet();\nSystem.out.println(count.get()); // 1\n/* A lost update with a volatile int initially 0:\nA reads 0; B reads 0; A writes 1; B writes 1.\nTwo increments have produced only 1.\n*/",
+            "explanation": "volatile provides visibility and ordering, not an indivisible read-modify-write. AtomicInteger.incrementAndGet performs the increment atomically. Individual atomic operations still do not make an arbitrary multi-variable invariant atomic."
+          }
+        ],
+        "key_points": [
+          "Volatile provides visibility, but increment comprises a read and a write. Use AtomicInteger.incrementAndGet or a lock.",
+          "incrementAndGet performs an atomic update. A separate get and set can overwrite another thread’s update.",
+          "Both increments are atomic, and joining both threads waits for their completion.",
+          "Volatile gives visibility and ordering but does not make a compound increment atomic. Use an atomic counter or synchronization."
         ]
       },
       {
@@ -917,6 +1605,16 @@
         "title": "Safe publication",
         "paragraphs": [
           "A happens-before edge lets a reader rely on writes performed before the corresponding publication. Locks, volatile publication, thread start and join, and concurrent utilities provide such relationships under their contracts. Do not let this escape a constructor before initialization completes. Immutable objects simplify sharing but still require a sound publication model."
+        ],
+        "examples": [
+          {
+            "title": "Publish through a real ordering edge",
+            "code": "var result = new int[1];\nvar worker = new Thread(() -> result[0] = 42);\nworker.start();\nworker.join();\nSystem.out.println(result[0]); // 42\n// Replacing join() with sleep(100) does not establish the same guarantee.",
+            "explanation": "A successful join orders the terminated worker’s actions before the caller continues. Sleeping merely delays a thread; it does not prove completion or publish shared state. Use synchronization, volatile publication, start/join, or documented concurrent APIs."
+          }
+        ],
+        "key_points": [
+          "Timing is not synchronization. Use documented happens-before relationships."
         ]
       },
       {
@@ -924,6 +1622,17 @@
         "title": "Concurrent collections",
         "paragraphs": [
           "ConcurrentHashMap provides per-key atomic operations such as compute and merge; a get followed by put is still a separate sequence. Its iterators are weakly consistent rather than a frozen snapshot. A thread-safe container does not make mutable values inside it thread-safe. Write down which state is protected by which operation before relying on a collection’s name."
+        ],
+        "examples": [
+          {
+            "title": "Atomic map operations do not freeze values",
+            "code": "var counts = new java.util.concurrent.ConcurrentHashMap<String, Integer>();\ncounts.merge(\"tea\", 1, Integer::sum);\ncounts.merge(\"tea\", 1, Integer::sum);\nSystem.out.println(counts.get(\"tea\")); // 2\n// A stored ArrayList would still require its own mutation policy.",
+            "explanation": "merge combines updates atomically for that key. A get followed by put can lose concurrent updates. The map protects its own operations, not every mutable object referenced as a value."
+          }
+        ],
+        "key_points": [
+          "ConcurrentHashMap.merge performs the per-key operation atomically. Separate method calls are not one atomic transaction.",
+          "The map coordinates its own operations. The value object needs its own synchronization or immutability contract."
         ]
       }
     ],
@@ -952,6 +1661,17 @@
         "title": "Mutual exclusion and visibility",
         "paragraphs": [
           "synchronized provides reentrant mutual exclusion on a monitor and a happens-before edge from unlock to a subsequent lock on that same monitor. It only coordinates code using that monitor. Guard every access required by the invariant; synchronizing writes but reading the fields without the corresponding visibility strategy can still be wrong."
+        ],
+        "examples": [
+          {
+            "title": "Guard both reads and writes",
+            "code": "class Counter {\n    private int n;\n    synchronized void increment() { n++; }\n    synchronized int value() { return n; }\n}\n// Both methods lock the same receiver monitor.\n// Thread.sleep inside a synchronized block does not release it.",
+            "explanation": "Mutual exclusion protects an invariant only when participants follow the same locking policy. Unlocking a monitor orders actions before a later lock of that same monitor. Synchronizing writers alone does not protect arbitrary unsynchronized readers."
+          }
+        ],
+        "key_points": [
+          "sleep pauses execution without releasing monitors held by the thread.",
+          "Readers must participate in the synchronization or use another correct publication and visibility mechanism."
         ]
       },
       {
@@ -959,6 +1679,19 @@
         "title": "Explicit locks and conditions",
         "paragraphs": [
           "ReentrantLock provides operations such as tryLock and interruptible acquisition. Release an acquired lock in finally, even when protected code fails. Condition.await and Object.wait release their associated lock while waiting and reacquire it before returning. Wait in a loop that rechecks the predicate because wakeups do not guarantee the condition now holds."
+        ],
+        "examples": [
+          {
+            "title": "Always recheck the predicate",
+            "code": "// Snippet: lock, ready, and condition belong to shared guarded state.\nlock.lock();\ntry {\n    while (!ready) {\n        condition.await();\n    }\n    consumeReadyState();\n} finally {\n    lock.unlock();\n}",
+            "explanation": "await releases the associated lock while waiting and reacquires it before returning. The while loop handles spurious wakeups and intervening state changes. finally releases the acquired lock even if waiting or processing throws."
+          }
+        ],
+        "key_points": [
+          "Without finally, an exception can leave the lock held and block other threads indefinitely.",
+          "Spurious wakeups and intervening state changes require rechecking the shared predicate.",
+          "The finally block preserves lock release on exceptional exit. The whole locking design still needs a valid invariant.",
+          "A waiter must recheck shared state after reacquiring the lock, including after spurious wakeups or state changes by other threads."
         ]
       },
       {
@@ -966,6 +1699,16 @@
         "title": "Avoiding cyclic waits",
         "paragraphs": [
           "A deadlock can occur when threads hold locks while waiting for each other’s locks. Establish a global acquisition order and avoid unknown callbacks or remote calls while holding locks. A fair lock can reduce barging but does not promise application-level fairness or higher throughput. Coordination utilities such as CountDownLatch can express one-shot phase completion more clearly than ad hoc waiting."
+        ],
+        "examples": [
+          {
+            "title": "Use one order for multiple locks",
+            "code": "/* Transfer protocol for accounts with unique stable IDs:\n1. Determine lower-ID and higher-ID accounts.\n2. Lock the lower-ID account first.\n3. Lock the higher-ID account second.\n4. Update both, then release in reverse order.\nEvery transfer follows this same ordering.\n*/",
+            "explanation": "A global order prevents the cycle where A holds the first lock and waits for the second while B does the reverse. Avoid slow external calls under locks. A fair lock is not a universal promise of fair application outcomes or faster work."
+          }
+        ],
+        "key_points": [
+          "A consistent order removes cycles caused by opposite acquisition order."
         ]
       }
     ],
@@ -978,7 +1721,7 @@
       "Avoiding cyclic waits"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 21,
     "question_count": 6,
     "summary": "Protect invariants rather than individual lines of code. A correct synchronization strategy identifies shared state, the lock guarding it, and the conditions under which a thread can proceed.",
@@ -999,6 +1742,16 @@
         "title": "Capacity and queues",
         "paragraphs": [
           "A fixed pool limits active worker threads, not necessarily queued tasks. Executors.newFixedThreadPool uses an unbounded queue, so overload can accumulate memory and latency. A configured ThreadPoolExecutor can bound the queue and define a rejection policy. Size and isolate pools according to work and downstream limits rather than a universal thread-count formula."
+        ],
+        "examples": [
+          {
+            "title": "Bound waiting work as well as workers",
+            "code": "var pool = new java.util.concurrent.ThreadPoolExecutor(\n    2, 2, 0L, java.util.concurrent.TimeUnit.SECONDS,\n    new java.util.concurrent.ArrayBlockingQueue<Runnable>(10),\n    new java.util.concurrent.ThreadPoolExecutor.AbortPolicy());\n// 2 workers, queue capacity 10, explicit rejection on saturation.\npool.shutdown();",
+            "explanation": "newFixedThreadPool limits workers but uses an unbounded waiting queue. This configured executor bounds both, so overload becomes an explicit rejection rather than unlimited queued memory. Set capacity according to downstream limits and desired latency."
+          }
+        ],
+        "key_points": [
+          "The worker count is bounded, but pending tasks can accumulate in the unbounded queue."
         ]
       },
       {
@@ -1006,6 +1759,19 @@
         "title": "Results and shutdown",
         "paragraphs": [
           "submit returns a Future whose get waits for the result and can report task failure through ExecutionException. A timed get bounds the caller’s wait, not the task’s lifetime. shutdown stops new submissions while allowing accepted work to finish; shutdownNow attempts interruption and returns waiting tasks, but does not guarantee that running tasks stop."
+        ],
+        "examples": [
+          {
+            "title": "A waiting deadline is not cancellation",
+            "code": "var pool = java.util.concurrent.Executors.newSingleThreadExecutor();\ntry {\n    var future = pool.submit(() -> 6 * 7);\n    System.out.println(future.get(1, java.util.concurrent.TimeUnit.SECONDS)); // 42 if completed in time\n} finally {\n    pool.shutdown();\n}",
+            "explanation": "A successful get returns the task result. TimeoutException only says that the caller’s waiting budget elapsed; it does not stop the task. shutdown rejects new submissions while allowing accepted tasks to finish."
+          }
+        ],
+        "key_points": [
+          "A timed get limits waiting. Cancellation is a separate action and remains cooperative.",
+          "Orderly shutdown stops accepting work without automatically abandoning already accepted tasks.",
+          "The Callable returns 42, and Future.get waits for and returns that result.",
+          "A timed get bounds the caller’s wait. Cancellation is a separate operation."
         ]
       },
       {
@@ -1013,6 +1779,17 @@
         "title": "Cooperative cancellation",
         "paragraphs": [
           "Interruption is a request that code must cooperate with. Blocking interruptible operations throw InterruptedException and generally clear the interrupted status. If a method cannot propagate the exception, restoring the flag with Thread.currentThread().interrupt() preserves the signal. Do not swallow interruption and continue expensive work as though no cancellation was requested."
+        ],
+        "examples": [
+          {
+            "title": "Restore an interruption you cannot propagate",
+            "code": "try {\n    Thread.sleep(1000);\n} catch (InterruptedException e) {\n    Thread.currentThread().interrupt();\n    return; // stop this unit of work\n}",
+            "explanation": "Blocking interruption typically clears the interrupted status when it throws. Restoring the flag preserves cancellation for callers or enclosing code when propagation is unavailable. cancel(true) requests interruption; it is not a force-stop API."
+          }
+        ],
+        "key_points": [
+          "Restoring the flag lets higher layers observe the interruption request.",
+          "The task must respond to interruption; cancellation does not forcibly terminate arbitrary Java code."
         ]
       }
     ],
@@ -1025,7 +1802,7 @@
       "Cooperative cancellation"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 22,
     "question_count": 6,
     "summary": "Concurrency needs an ownership model: who starts work, who bounds it, who waits, and who stops it? Executors separate task submission from execution, but they do not decide those policies for you.",
@@ -1046,6 +1823,17 @@
         "title": "Map, compose, and combine",
         "paragraphs": [
           "thenApply transforms a completed value synchronously with respect to the completion chain. thenCompose flattens a function that returns another completion stage. thenCombine joins two independent results after both complete. Choosing the right operation keeps dependencies visible and avoids nested futures or unnecessary blocking joins."
+        ],
+        "examples": [
+          {
+            "title": "Map one value; compose another stage",
+            "code": "var start = java.util.concurrent.CompletableFuture.completedFuture(5);\nvar mapped = start.thenApply(n -> n + 1);\nvar composed = mapped.thenCompose(n ->\n    java.util.concurrent.CompletableFuture.completedFuture(n * 2));\nSystem.out.println(composed.join()); // 12",
+            "explanation": "thenApply returns the transformed value in a stage. thenCompose expects a stage-returning function and flattens it. thenCombine is for two independent stages whose results must both be available."
+          }
+        ],
+        "key_points": [
+          "thenCompose chains an asynchronous result without producing a nested future.",
+          "The transformations are sequentially dependent: (3 + 1) * 2."
         ]
       },
       {
@@ -1053,6 +1841,17 @@
         "title": "Execution context",
         "paragraphs": [
           "A non-async continuation can run on the thread completing the prior stage or another thread completing it; do not assume a dedicated worker. Async overloads without an executor generally use the common ForkJoinPool. Supply an executor when workload isolation or blocking behavior requires one. A future is not itself proof that any work ran concurrently."
+        ],
+        "examples": [
+          {
+            "title": "Choose where continuations run",
+            "code": "var ready = java.util.concurrent.CompletableFuture.completedFuture(\"ok\");\nready.thenAccept(s -> System.out.println(Thread.currentThread().getName()));\n// A non-async continuation may run right here in the caller.\n// supplyAsync(task, executor) names the desired execution resource.",
+            "explanation": "A future is not evidence of a separate thread. Non-async callbacks may run on a completing or calling thread. Default async methods generally use the common pool, with the documented low-parallelism fallback; use an explicit executor for workload isolation."
+          }
+        ],
+        "key_points": [
+          "Non-async stages may execute on a completion thread. Do not assume independent scheduling.",
+          "The default async facility generally uses the common pool, with documented fallback behavior for low parallelism."
         ]
       },
       {
@@ -1060,6 +1859,18 @@
         "title": "Failures and time budgets",
         "paragraphs": [
           "exceptionally maps failure into a recovery value, while handle receives either outcome and can transform it. whenComplete is primarily an observation hook and does not turn a failure into success by returning normally. join wraps exceptional completion in CompletionException. orTimeout marks completion as exceptional after a deadline, but does not necessarily interrupt the underlying operation; propagate cancellation and deadlines explicitly."
+        ],
+        "examples": [
+          {
+            "title": "Recovery changes the result; timeout does not stop the work",
+            "code": "var failed = java.util.concurrent.CompletableFuture.<String>failedFuture(\n    new IllegalStateException(\"unavailable\"));\nSystem.out.println(failed.exceptionally(e -> \"cached\").join()); // cached\n// failed.whenComplete((value, error) -> log(error)) observes failure.\n// orTimeout(...) can fail the stage without interrupting its producer.",
+            "explanation": "exceptionally returns a recovery value; handle can transform either outcome. A normally returning whenComplete observes failure without recovering it. orTimeout changes completion state, so cancellation and remote time budgets still need explicit propagation."
+          }
+        ],
+        "key_points": [
+          "exceptionally is a recovery transformation. whenComplete observes the outcome without normalizing a failure.",
+          "It controls future completion, not arbitrary underlying work. Cancellation requires separate cooperation.",
+          "exceptionally runs for exceptional completion and can recover by returning a replacement value."
         ]
       }
     ],
@@ -1072,7 +1883,7 @@
       "Failures and time budgets"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 23,
     "question_count": 6,
     "summary": "CompletableFuture models a result that can complete later and supports a graph of dependent operations. Composition, execution context, error recovery, and deadlines are separate decisions.",
@@ -1093,6 +1904,16 @@
         "title": "Throughput rather than faster computation",
         "paragraphs": [
           "Virtual threads are JVM-managed threads scheduled onto carrier platform threads. Supported blocking operations can suspend a virtual thread so its carrier runs other work. This helps large numbers of waiting tasks; it does not make CPU instructions faster or increase the number of available processor cores. Keep CPU-intensive work appropriately bounded."
+        ],
+        "examples": [
+          {
+            "title": "Waiting and computing use different budgets",
+            "code": "/* Workload comparison:\n10,000 tasks mostly waiting for network I/O: virtual threads may help scale waiting.\n10,000 tasks doing pure matrix multiplication: CPU cores remain the bottleneck.\nBlocking supported I/O can unmount a virtual thread from its carrier.\n*/",
+            "explanation": "Virtual threads reduce the cost of managing many waiting tasks; they do not make arithmetic instructions faster. Measure throughput, latency, and downstream load rather than assuming every workload benefits."
+          }
+        ],
+        "key_points": [
+          "Virtual threads improve scalable waiting and concurrency, not the execution speed of CPU work."
         ]
       },
       {
@@ -1100,6 +1921,18 @@
         "title": "One task, one virtual thread",
         "paragraphs": [
           "Use a virtual-thread-per-task executor rather than pooling virtual threads to reuse them. A pool of cheap threads is not the right limiter for scarce resources: use a semaphore or another explicit limit for database connections or remote API capacity. ThreadLocal still works, but expensive per-thread objects can multiply unexpectedly when thread counts rise."
+        ],
+        "examples": [
+          {
+            "title": "Limit the scarce resource directly",
+            "code": "var permits = new java.util.concurrent.Semaphore(20);\ntry (var executor = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {\n    executor.submit(() -> {\n        permits.acquire();\n        try { return callDatabase(); } // application method\n        finally { permits.release(); }\n    });\n}",
+            "explanation": "Each task gets its own virtual thread. The semaphore bounds concurrent database calls to 20, independent of total task count. Expensive ThreadLocal caches can create one resource per virtual thread, so avoid using them as unbounded resource pools."
+          }
+        ],
+        "key_points": [
+          "Virtual threads are intended to be cheap per-task threads. Bound downstream resources separately.",
+          "Cheap threads do not create more database capacity. Limit the scarce operation directly.",
+          "Each virtual thread can have its own thread-local state. Resource-per-thread caching can become expensive at large thread counts."
         ]
       },
       {
@@ -1107,6 +1940,18 @@
         "title": "Java 21 pinning and lifecycle",
         "paragraphs": [
           "In Java 21, blocking while executing inside synchronized or certain native code can pin a virtual thread to its carrier. Measure relevant contention and consider alternative lock structure where needed. This is version-specific behavior; later JDK changes must be checked separately. Virtual threads are daemon threads, so they do not by themselves keep the JVM alive after all non-daemon threads finish."
+        ],
+        "examples": [
+          {
+            "title": "Join or close to wait for daemon work",
+            "code": "Thread task = Thread.ofVirtual().start(() ->\n    System.out.println(Thread.currentThread().isVirtual()));\ntask.join(); // true is printed before the caller proceeds\n// Virtual threads are daemon threads.\n// In Java 21, blocking inside synchronized may pin a carrier.",
+            "explanation": "Joining a task or closing a per-task executor keeps the caller waiting for the work it owns. Virtual threads alone do not keep the process alive. This lesson targets Java 21 pinning behavior rather than assuming rules from later JDKs."
+          }
+        ],
+        "key_points": [
+          "In Java 21 a blocked virtual thread can remain mounted while in a synchronized region. Later releases differ.",
+          "A JVM can exit when no non-daemon threads remain; manage task lifetimes explicitly.",
+          "Virtual threads and this executor are standard Java 21 features, not preview APIs."
         ]
       }
     ],
@@ -1119,7 +1964,7 @@
       "Java 21 pinning and lifecycle"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 24,
     "question_count": 6,
     "summary": "Virtual threads became a standard feature in Java 21. They make a thread-per-task style practical for many blocking workloads, but they do not remove CPU, memory, or downstream capacity limits.",
@@ -1140,6 +1985,18 @@
         "title": "From compilation to execution",
         "paragraphs": [
           "javac compiles source into class files containing bytecode and metadata. A JVM loads and verifies classes, then executes them using an implementation strategy that may combine interpretation and JIT compilation. Newer bytecode is not automatically runnable on an older JVM. Compile with an appropriate --release value when targeting an older Java platform."
+        ],
+        "examples": [
+          {
+            "title": "Compile for the platform you ship",
+            "code": "// Terminal commands, not Java statements:\n// javac --release 21 Demo.java\n// javap -c Demo\n// java Demo\n// javac emits class files; javap displays their bytecode.",
+            "explanation": "The compiler produces bytecode and metadata, not a guarantee that every older JVM can run the result. --release selects the supported target release and platform API surface. A class compiled for Java 21 cannot generally run on Java 17."
+          }
+        ],
+        "key_points": [
+          "The Java compiler produces class files for JVM loading and execution.",
+          "Runtime compatibility depends on class-file version and platform APIs; target the intended release explicitly.",
+          "javap inspects class files, and -c includes disassembled bytecode."
         ]
       },
       {
@@ -1147,6 +2004,16 @@
         "title": "Loading and class identity",
         "paragraphs": [
           "Classes are loaded by class loaders. Runtime type identity includes the defining loader as well as the binary class name, so two loaders can define distinct types with the same textual name. Delegation patterns help keep platform types coherent, but custom loaders and application containers make loader boundaries relevant when diagnosing ClassCastException or linkage issues."
+        ],
+        "examples": [
+          {
+            "title": "A name is only part of class identity",
+            "code": "/* Plugin scenario:\nLoader A defines plugin.Message.\nLoader B independently defines plugin.Message.\nSame binary name, different defining loaders: different runtime types.\nAn instance of A’s type cannot simply be cast to B’s type.\n*/",
+            "explanation": "The defining loader participates in runtime class identity. Share API types through a common parent loader when plugins must exchange values. Printing only class names can hide this boundary during diagnosis."
+          }
+        ],
+        "key_points": [
+          "Two defining loaders can create distinct runtime types with the same binary name."
         ]
       },
       {
@@ -1154,6 +2021,18 @@
         "title": "Initialization is separate",
         "paragraphs": [
           "Class loading does not always initialize a class. Initialization runs static field initializers and static blocks in source order after required superclass initialization. Reading a compile-time constant may not trigger initialization. Initialization failures can appear as ExceptionInInitializerError; later uses can report NoClassDefFoundError. Keep static initialization small and avoid blocking or circular initialization dependencies."
+        ],
+        "examples": [
+          {
+            "title": "Loading is not initialization",
+            "code": "class Settings {\n    static final int LIMIT = 10;\n    static int size = init();\n    static int init() { System.out.println(\"init\"); return 20; }\n}\nClass<?> type = Settings.class; // does not initialize Settings\nSystem.out.println(Settings.LIMIT); // 10, no init\nSystem.out.println(Settings.size);  // init, then 20",
+            "explanation": "A class literal and reading a compile-time constant do not by themselves initialize the class. Reading a non-constant static field does. A failed initializer may first cause ExceptionInInitializerError and later NoClassDefFoundError for that class."
+          }
+        ],
+        "key_points": [
+          "Compile-time constants can be inlined and their use does not necessarily trigger class initialization.",
+          "A failed class initialization can lead later active uses to report NoClassDefFoundError.",
+          "Obtaining a class literal does not by itself constitute an active use that triggers class initialization."
         ]
       }
     ],
@@ -1166,7 +2045,7 @@
       "Initialization is separate"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 25,
     "question_count": 6,
     "summary": "Java source, class files, and machine execution are distinct layers. Understanding their boundaries helps explain portability, initialization bugs, and runtime linkage failures.",
@@ -1187,6 +2066,19 @@
         "title": "Reachability and retention",
         "paragraphs": [
           "An object that can be reached from a live root is generally not collectible, even if the application will never use it again. Static maps, listeners, caches, and uncleared ThreadLocal values can retain growing graphs. Cycles alone are not a leak when the entire cycle becomes unreachable. Start a retention investigation with who holds the references, not with a guess about collector choice."
+        ],
+        "examples": [
+          {
+            "title": "Reachability, not usefulness, controls retention",
+            "code": "class Node { Node next; }\nNode a = new Node(); Node b = new Node();\na.next = b; b.next = a;\na = null; b = null; // cycle has no remaining root in this example\n// A static cache holding either node would retain the whole cycle.",
+            "explanation": "An unreachable cycle is collectible; garbage collection is not reference counting alone. Conversely, a static cache can retain objects that the application no longer needs because the references still exist."
+          }
+        ],
+        "key_points": [
+          "Tracing garbage collectors can reclaim unreachable cycles.",
+          "A reachable cache can retain data indefinitely unless the application evicts it.",
+          "The root-reachable list keeps references to the arrays; application eviction is needed to bound retention.",
+          "Garbage collection reclaims unreachable objects. Objects kept reachable by an ever-growing cache or collection cannot be reclaimed merely because they are no longer useful."
         ]
       },
       {
@@ -1194,6 +2086,16 @@
         "title": "Heap is not the whole process",
         "paragraphs": [
           "The Java heap stores managed object data, but process memory also includes metaspace, thread stacks, code cache, native allocations, and direct buffers. Increasing -Xmx does not address every OutOfMemoryError and can reduce headroom for native memory. StackOverflowError typically reflects exhausted thread stack space, often from excessive recursion."
+        ],
+        "examples": [
+          {
+            "title": "Budget more than the heap",
+            "code": "/* Illustrative process budget, not a sizing formula:\nHeap: up to -Xmx\nPlus: metaspace, thread stacks, JIT code cache, direct buffers, native code\nContainer memory limit must account for their combined usage.\nDeep recursion can exhaust a thread stack independently of heap capacity.\n*/",
+            "explanation": "-Xmx limits heap capacity rather than the whole process. A heap-only fix may leave native or stack exhaustion unchanged. Identify the reported memory area before changing JVM limits."
+          }
+        ],
+        "key_points": [
+          "The process also consumes memory for stacks, class metadata, code, and native resources."
         ]
       },
       {
@@ -1201,6 +2103,17 @@
         "title": "Collectors and resource lifetimes",
         "paragraphs": [
           "Collector selection trades throughput, latency, CPU, and memory under a particular workload; measure pauses and allocation rather than promising a universal winner. System.gc is a request, not a guarantee that a collection occurs or useful memory is immediately returned. Use AutoCloseable for deterministic resource cleanup; finalization is deprecated for removal and cannot be relied on for timely release."
+        ],
+        "examples": [
+          {
+            "title": "Close external resources predictably",
+            "code": "static String read(java.nio.file.Path path) throws java.io.IOException {\n    try (var reader = java.nio.file.Files.newBufferedReader(path)) {\n        return reader.readLine();\n    } // deterministic close, whether readLine succeeds or throws\n}\n// System.gc() is not a replacement for close().",
+            "explanation": "GC timing is not deterministic and does not express resource ownership. Use AutoCloseable for files and connections. Collector choice trades latency, throughput, memory, and CPU, and System.gc does not promise immediate reclamation."
+          }
+        ],
+        "key_points": [
+          "System.gc is a request with implementation and configuration caveats, not a deterministic reclamation API.",
+          "External resources need an explicit ownership and closure discipline independent of GC."
         ]
       }
     ],
@@ -1213,7 +2126,7 @@
       "Collectors and resource lifetimes"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 26,
     "question_count": 6,
     "summary": "Garbage collection automates reclamation of unreachable managed objects. It does not determine whether retained data is useful, close external resources, or eliminate the need to understand allocation and lifetime.",
@@ -1234,6 +2147,17 @@
         "title": "Measure the right outcome",
         "paragraphs": [
           "Throughput measures completed work per time; latency measures time per operation. Percentiles expose tail behavior hidden by averages. Test under realistic concurrency and input sizes, and watch error rates as well as speed. A system that drops work may appear faster while providing worse service."
+        ],
+        "examples": [
+          {
+            "title": "Read tail latency as well as throughput",
+            "code": "/* Before: 1000 requests/s, p99 = 100 ms, errors = 0.1%\nAfter:  1200 requests/s, p99 = 900 ms, errors = 5%\nHigher throughput alone does not establish an improvement.\np99 is a latency threshold around the 99th percentile of observations.\n*/",
+            "explanation": "A percentile describes the distribution rather than the average. Compare representative load, successful work, error rate, and latency together; rejecting more work can make throughput numbers misleading."
+          }
+        ],
+        "key_points": [
+          "Percentiles describe an observed distribution and reveal tail behavior hidden by an average.",
+          "An apparent throughput gain can hide tail latency, increased errors, or unsustainable resource use."
         ]
       },
       {
@@ -1241,6 +2165,17 @@
         "title": "Find evidence with JVM tools",
         "paragraphs": [
           "Thread dumps show what threads are doing at a point in time; repeated dumps can reveal persistent contention or waits. Java Flight Recorder collects runtime events and supports diagnosing allocation, locks, CPU, and other activity. Heap dumps explain retained object graphs. Each tool answers a different question; avoid collecting a large heap dump when the immediate issue is blocked threads."
+        ],
+        "examples": [
+          {
+            "title": "Choose evidence for the question",
+            "code": "// Terminal commands against a JVM PID:\n// jcmd <pid> Thread.print\n// jcmd <pid> JFR.start name=sample duration=30s filename=sample.jfr\n// jcmd <pid> GC.heap_info\n// Thread snapshots: waits and stacks. JFR: events over time.",
+            "explanation": "Use thread dumps for blocked stacks, JFR for a time series of runtime events, and heap analysis for retention. Commands require a compatible JDK and appropriate process permissions; avoid exposing sensitive dump data."
+          }
+        ],
+        "key_points": [
+          "JFR records runtime events useful for diagnosing CPU, allocation, contention, and other behavior.",
+          "Thread dumps expose thread states, stacks, and lock relationships at observation time."
         ]
       },
       {
@@ -1248,6 +2183,18 @@
         "title": "Benchmark the runtime, not the optimizer",
         "paragraphs": [
           "JIT compilation, warmup, garbage collection, constant folding, and dead-code elimination distort naive nanoTime loops. JMH helps structure JVM microbenchmarks with warmup, forks, and result consumption. Benchmark representative work and validate conclusions in the actual application; a microbenchmark cannot measure your database or network workload by implication."
+        ],
+        "examples": [
+          {
+            "title": "Make benchmark work observable",
+            "code": "// JMH example: requires the JMH dependency and harness.\n@org.openjdk.jmh.annotations.Benchmark\npublic int sum() {\n    return java.util.stream.IntStream.range(0, 100).sum();\n}\n// Return the result or consume it with a JMH Blackhole.\n// Use warmup and independent forks; avoid timing a discarded constant.",
+            "explanation": "JIT optimization can remove unused computations or fold constants. Returning results is one defense, not a whole benchmarking methodology. JMH also helps with warmup and process isolation; validate the finding in a representative application."
+          }
+        ],
+        "key_points": [
+          "Dead-code elimination, folding, and compilation state can dominate naive measurements.",
+          "Unused computation can disappear, so the measurement may not time the intended work.",
+          "An optimizer can remove computations with no observable effect. Benchmark harnesses provide ways to consume results."
         ]
       }
     ],
@@ -1260,7 +2207,7 @@
       "Benchmark the runtime, not the optimizer"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 27,
     "question_count": 6,
     "summary": "Performance engineering begins with an observable symptom and a representative workload. Distinguish CPU use, allocation, lock contention, I/O waits, and queueing before choosing a fix.",
@@ -1281,13 +2228,34 @@
         "title": "Choose the boundary",
         "paragraphs": [
           "Unit tests isolate a small behavior, while integration tests verify collaboration with real boundaries such as a database or HTTP service. Test doubles are useful for controlling expensive or nondeterministic dependencies, but too much interaction mocking can freeze an implementation. Keep at least some tests against the real contract at the boundary."
-        ]
+        ],
+        "examples": [
+          {
+            "title": "Test a boundary with a meaningful result",
+            "code": "/* Unit example: a fake repository returns \"Ada\"; assert greet(7) == \"Hello Ada\".\nIntegration example: insert a row in an isolated database, then fetch it through\nthe real repository and assert the resulting user fields.\nVerifying only that fetch(7) was called misses a wrong greeting.\n*/",
+            "explanation": "Choose the boundary based on the behavior at risk. A fake can make a unit test controlled, while a real database test checks SQL and mapping. Assert observable results rather than only mirroring internal calls."
+          }
+        ],
+        "key_points": []
       },
       {
         "id": "section-2",
         "title": "Design for determinism",
         "paragraphs": [
           "Inject time, randomness, and external clients rather than reading them from hidden global state. Use temporary directories and rollback or isolated databases to avoid order dependence. For asynchronous code, await a meaningful completion signal with a bounded timeout rather than sleeping for an assumed scheduling duration. Parameterized tests express multiple examples of the same rule."
+        ],
+        "examples": [
+          {
+            "title": "Wait for a signal, not a guess",
+            "code": "var clock = java.time.Clock.fixed(\n    java.time.Instant.parse(\"2026-01-01T00:00:00Z\"), java.time.ZoneOffset.UTC);\nSystem.out.println(java.time.Instant.now(clock)); // fixed instant\n// Async example: future.get(1, TimeUnit.SECONDS) waits for completion\n// with a deadline, unlike Thread.sleep(100), which guesses scheduling.",
+            "explanation": "Injecting time makes boundary tests repeatable. A bounded wait on a real completion signal removes an arbitrary scheduling guess while still preventing a hung test. Isolate temporary files and database state between runs."
+          }
+        ],
+        "key_points": [
+          "A supplied clock lets tests control time without scheduling assumptions.",
+          "A completion signal tests actual behavior and a timeout bounds a failed test.",
+          "Injecting Clock exposes the time dependency and permits deterministic inputs.",
+          "A supplied clock makes the time dependency explicit and allows deterministic boundary tests."
         ]
       },
       {
@@ -1295,6 +2263,18 @@
         "title": "Assertions that reveal behavior",
         "paragraphs": [
           "Assert the outcome and relevant side effects, including error paths. In JUnit Jupiter, assertThrows checks an expected exception and returns it for further inspection. Assertions should remain active in the test framework; Java’s language assert can be disabled in normal execution and is unsuitable for validating user input. Coverage is a gap-finding signal, not a proof of correctness."
+        ],
+        "examples": [
+          {
+            "title": "Check error behavior explicitly",
+            "code": "// JUnit Jupiter example; a JUnit dependency is required.\nvar error = org.junit.jupiter.api.Assertions.assertThrows(\n    IllegalArgumentException.class, () -> {\n        throw new IllegalArgumentException(\"blank name\");\n    });\norg.junit.jupiter.api.Assertions.assertEquals(\"blank name\", error.getMessage());\n// Java language assert can be disabled: do not use it for input validation.",
+            "explanation": "assertThrows checks the failure type and returns the failure for further checks. Also test success and boundary cases. Executing every line does not prove that assertions detect incorrect behavior."
+          }
+        ],
+        "key_points": [
+          "Coverage records executed code, not every input, branch interaction, invariant, or meaningful assertion.",
+          "assertThrows fails when the expected type is not thrown and returns the exception for inspection.",
+          "Use explicit validation and exceptions for required checks, regardless of runtime assertion flags."
         ]
       }
     ],
@@ -1307,7 +2287,7 @@
       "Assertions that reveal behavior"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 28,
     "question_count": 6,
     "summary": "Good tests make a behavior contract concrete. Focus on meaningful outputs, boundaries, failures, and invariants rather than mirroring the private implementation.",
@@ -1328,6 +2308,18 @@
         "title": "Metadata lifetime",
         "paragraphs": [
           "Annotations declare metadata and can be limited to particular targets. RetentionPolicy.SOURCE is discarded by compilation, CLASS is recorded in class files without general runtime-reflection availability, and RUNTIME makes an annotation available to reflection. An annotation does not execute behavior by itself; a processor, framework, or tool must interpret it."
+        ],
+        "examples": [
+          {
+            "title": "Metadata requires an interpreter",
+            "code": "@java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)\n@interface Marker {}\n@Marker class Job {}\nSystem.out.println(Job.class.isAnnotationPresent(Marker.class)); // true\n// The annotation does not run the job or register it by itself.",
+            "explanation": "RUNTIME makes metadata discoverable by ordinary reflection. SOURCE is discarded and CLASS is not generally exposed to runtime reflection. A framework, processor, or explicit application code must interpret annotations."
+          }
+        ],
+        "key_points": [
+          "RUNTIME retains the metadata for reflective access; SOURCE and CLASS have different lifetimes.",
+          "Annotations are metadata rather than self-executing code.",
+          "SOURCE annotations are not retained in compiled class files for runtime reflection."
         ]
       },
       {
@@ -1335,6 +2327,18 @@
         "title": "Reflective lookup and invocation",
         "paragraphs": [
           "Class and Method APIs let code inspect members and invoke them dynamically. getDeclaredMethods includes methods declared directly on the class regardless of access but excludes inherited methods; getMethods includes public methods including inherited ones. Reflective target failures can be wrapped in InvocationTargetException, so inspect the cause instead of reporting only the wrapper."
+        ],
+        "examples": [
+          {
+            "title": "Know which members you are looking up",
+            "code": "class Parent { public void inherited() {} }\nclass Child extends Parent { private void own() {} }\nvar own = Child.class.getDeclaredMethod(\"own\");\nvar inherited = Child.class.getMethod(\"inherited\");\n// getDeclaredMethods: direct declarations, including private ones.\n// getMethods: public methods, including inherited ones.",
+            "explanation": "Lookup and permission to invoke are different. Method.invoke can wrap an exception from the target in InvocationTargetException; inspect getCause() to find the application failure."
+          }
+        ],
+        "key_points": [
+          "getMethods includes public methods from the class and inherited public methods.",
+          "InvocationTargetException wraps an exception thrown by the invoked target; inspect its cause.",
+          "getDeclaredMethods inspects declarations on the class itself; inherited methods are excluded and access rules still apply to invocation."
         ]
       },
       {
@@ -1342,6 +2346,16 @@
         "title": "Encapsulation still matters",
         "paragraphs": [
           "setAccessible is not an unconditional bypass for module boundaries. Strong encapsulation can require a package to be opened for deep reflection, and access can still be denied. Prefer ordinary interfaces when possible; use reflection at controlled boundaries with validated names and clear failure handling. Annotation processing at compile time can sometimes replace expensive or fragile runtime discovery."
+        ],
+        "examples": [
+          {
+            "title": "Opening is an explicit boundary choice",
+            "code": "// module-info.java, illustrative module and package names:\n// module app { opens app.dto to mapper.module; }\n// Only the named mapper module receives this deep-reflection opening.\n// Reflection discovery alone does not grant access to private members.",
+            "explanation": "setAccessible is not guaranteed to bypass strong module encapsulation. A qualified opens can deliberately grant access to a chosen framework. Prefer a public interface when reflective access is unnecessary, and do not take arbitrary member names from untrusted input."
+          }
+        ],
+        "key_points": [
+          "Strong encapsulation can prevent deep reflective access unless the package is appropriately opened."
         ]
       }
     ],
@@ -1354,7 +2368,7 @@
       "Encapsulation still matters"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 29,
     "question_count": 6,
     "summary": "Reflection exposes runtime type metadata and invocation APIs. It powers frameworks, but it also moves some checks from compilation to execution and interacts with module encapsulation.",
@@ -1375,6 +2389,17 @@
         "title": "Classpath and module path",
         "paragraphs": [
           "Classpath code commonly runs in the unnamed module. A named module has a module-info descriptor and runs on the module path with explicit readability relationships. A module requires another module to read it and consumes its exported public API. Package-private access still matters; exporting a package does not make every member public."
+        ],
+        "examples": [
+          {
+            "title": "Read another module’s public API",
+            "code": "// module-info.java for example.app:\nmodule example.app {\n    requires java.sql;\n    exports example.api;\n}\n// The package example.api must exist in this module.\n// Exporting it does not make package-private members public.",
+            "explanation": "A named module descriptor establishes readability and exported packages. Consumers still need ordinary Java member access. Classpath code normally belongs to the unnamed module; module boundaries are not a replacement for class access modifiers."
+          }
+        ],
+        "key_points": [
+          "The module descriptor declares its name, dependencies, exports, opens, and service relationships.",
+          "Java member access rules remain in force after the package is exported."
         ]
       },
       {
@@ -1382,6 +2407,18 @@
         "title": "Exports versus opens",
         "paragraphs": [
           "exports exposes a package’s public API to readable modules. opens permits deep reflection into a package at runtime and does not serve the same purpose as a source-level export. Qualified exports and opens restrict access to named targets. Keep boundaries narrow so internal implementation packages can evolve without creating accidental public contracts."
+        ],
+        "examples": [
+          {
+            "title": "Transitive reads and reflective opens differ",
+            "code": "// Separate module-info.java descriptors:\n// module library.api { requires transitive java.sql; exports library.api; }\n// module consumer { requires library.api; }\n// consumer also reads java.sql through the transitive requirement.\n// opens library.dto to mapper.module grants deep reflection instead.",
+            "explanation": "requires transitive propagates readability for API dependencies. exports exposes public API, whereas opens permits deep runtime reflection. Use the directive that matches the access contract rather than opening everything."
+          }
+        ],
+        "key_points": [
+          "opens addresses runtime reflection; exports exposes a public API and is a different contract.",
+          "exports applies to the named package’s public API; opens is the separate reflection mechanism.",
+          "A transitive requires directive propagates readability to modules that read the declaring module."
         ]
       },
       {
@@ -1389,6 +2426,17 @@
         "title": "Providers and runtime images",
         "paragraphs": [
           "ServiceLoader discovers implementations of a shared service interface. Named modules declare uses on the consumer and provides ... with ... on the provider. jdeps can inspect dependencies and jlink can assemble a runtime image from modules. A custom image improves packaging control but still needs regular JDK security updates and compatibility testing."
+        ],
+        "examples": [
+          {
+            "title": "Declare and discover a provider",
+            "code": "// Consumer descriptor: uses example.spi.Formatter;\n// Provider descriptor: provides example.spi.Formatter with example.impl.JsonFormatter;\n// Application code:\n// ServiceLoader.load(Formatter.class).forEach(formatter -> ...);\n// jlink --module-path ... --add-modules example.app --output runtime",
+            "explanation": "ServiceLoader finds implementations of a shared service contract. Named modules declare consumers and providers explicitly. jlink builds a custom runtime image; it does not remove the need for security updates or tests."
+          }
+        ],
+        "key_points": [
+          "ServiceLoader supports provider discovery separately from a concrete implementation dependency.",
+          "jlink assembles a runtime containing selected modules and their required dependencies."
         ]
       }
     ],
@@ -1401,7 +2449,7 @@
       "Providers and runtime images"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 30,
     "question_count": 6,
     "summary": "Packages organize types, while modules describe dependencies and encapsulation across packages. Service loading adds an extension mechanism that separates a service contract from its providers.",
@@ -1422,6 +2470,19 @@
         "title": "Reproducible build inputs",
         "paragraphs": [
           "Use a checked-in Maven or Gradle wrapper so contributors invoke the intended build-tool version. Declare dependencies explicitly and manage versions coherently; transitive dependencies are still part of the running application. Toolchains or compiler release settings make the intended Java target clear. CI should run from a clean checkout to reveal accidental local dependencies."
+        ],
+        "examples": [
+          {
+            "title": "Pin the tools and the resolved inputs",
+            "code": "// Terminal examples (project-dependent):\n// ./mvnw verify\n// ./gradlew test\n// ./gradlew dependencies --write-locks  (when locking is configured)\n// CI runs from a clean checkout, not a developer’s working directory.",
+            "explanation": "The wrapper selects the intended build tool version. Dependency locking records resolved versions where supported and configured; a dependency graph includes transitives. Clean CI exposes accidental local files, credentials, and uncommitted generated inputs."
+          }
+        ],
+        "key_points": [
+          "The wrapper standardizes tool invocation; dependencies and a suitable Java toolchain still matter.",
+          "Transitive libraries can run in the application and require version, compatibility, and security management.",
+          "A clean build exposes dependencies on workstation-only state, though it does not prove all runtime behavior.",
+          "Locking resolved versions limits changes caused by dependency resolution. Reproducibility also depends on tools, inputs, and the environment."
         ]
       },
       {
@@ -1429,6 +2490,17 @@
         "title": "Separate responsibilities",
         "paragraphs": [
           "Keep domain rules independent of transport and persistence details where that separation helps testing and evolution. Constructor injection makes required collaborators explicit and allows replacement in tests without hidden global state. Prefer a small number of clear abstractions over an interface for every class. Immutability and narrow public APIs reduce the number of states callers must understand."
+        ],
+        "examples": [
+          {
+            "title": "Replace a collaborator explicitly",
+            "code": "interface Names { String find(long id); }\nclass Greeter {\n    private final Names names;\n    Greeter(Names names) { this.names = names; }\n    String greet(long id) { return \"Hi \" + names.find(id); }\n}\nvar greeter = new Greeter(id -> \"Ada\");\nSystem.out.println(greeter.greet(7)); // Hi Ada",
+            "explanation": "Constructor injection exposes required collaborators and allows a deterministic replacement in tests. The domain rule is independent of the database lookup mechanism. An interface is useful here because replacing that boundary has value."
+          }
+        ],
+        "key_points": [
+          "Constructor parameters expose dependencies and let tests provide controlled implementations.",
+          "The caller supplies the required collaborator explicitly through the constructor."
         ]
       },
       {
@@ -1436,6 +2508,16 @@
         "title": "Compatibility and operational contracts",
         "paragraphs": [
           "Source compatibility, binary compatibility, and behavioral compatibility are related but distinct. Changing a public method’s descriptor can break existing compiled clients even if source edits are straightforward. Document error behavior, nullability, ownership, and thread safety as part of an API. Build and deploy one coherent artifact, and do not make callers guess which implementation detail is stable."
+        ],
+        "examples": [
+          {
+            "title": "Source, binary, and behavioral compatibility differ",
+            "code": "/* Published API v1: Number size()\nAPI v2 changes it to Integer size().\nRecompiled caller source may still assign the result to Number.\nAn old binary expects the old method descriptor and can fail to link\nif the old descriptor is removed without a compatibility bridge.\n*/",
+            "explanation": "A source-compatible-looking change can still break precompiled clients. Also preserve behavioral contracts such as ownership, nullability, and failure rules. Test against old clients when publishing libraries, rather than relying only on a successful new build."
+          }
+        ],
+        "key_points": [
+          "Existing compiled clients link against binary descriptors; recompiling source is a different compatibility question."
         ]
       }
     ],
@@ -1448,7 +2530,7 @@
       "Compatibility and operational contracts"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 31,
     "question_count": 6,
     "summary": "A maintainable Java application has a repeatable build and explicit boundaries. Dependency management, compatibility, and simple design choices matter as much as language syntax.",
@@ -1469,6 +2551,17 @@
         "title": "Validate and authorize separately",
         "paragraphs": [
           "Validation asks whether input has an acceptable shape and value; authorization asks whether this caller may perform this action on this resource. Passing a format check does not grant ownership. Bind SQL values, encode output for its destination, and avoid constructing commands from user-controlled text. Different contexts need different defenses; there is no universal sanitize method."
+        ],
+        "examples": [
+          {
+            "title": "Shape and permission are separate checks",
+            "code": "// Snippet: currentUser and account are application objects.\nif (accountId <= 0) throw new IllegalArgumentException(\"invalid id\");\nif (!account.ownerId().equals(currentUser.id())) {\n    throw new SecurityException(\"not authorized\");\n}\n// Never build a shell command by concatenating untrusted accountId text.",
+            "explanation": "A well-formed identifier can still refer to someone else’s resource. Authorize the action on the object after validating input. SQL placeholders bind values, and shell metacharacters can turn text into commands; use contextual APIs instead of a universal sanitize function."
+          }
+        ],
+        "key_points": [
+          "Authorization must check the caller’s permission independently of syntax validation.",
+          "Avoid invoking a shell with untrusted command text. Prefer APIs or a fixed executable with separately supplied, validated arguments."
         ]
       },
       {
@@ -1476,6 +2569,19 @@
         "title": "Secrets and randomness",
         "paragraphs": [
           "Use SecureRandom for security-sensitive random values. Ordinary Random is designed for simulation and sampling, not unpredictable secrets. Keep credentials outside source control and avoid logging tokens, passwords, or full sensitive payloads. Password storage requires a suitable salted, costed password-hashing scheme through a vetted implementation, not plain SHA-256."
+        ],
+        "examples": [
+          {
+            "title": "Generate secrets and avoid exposing them",
+            "code": "byte[] bytes = new byte[32];\nnew java.security.SecureRandom().nextBytes(bytes);\nString token = java.util.Base64.getUrlEncoder().withoutPadding()\n    .encodeToString(bytes);\n// Log a non-secret request ID, not token.\n// Store passwords using a vetted salted, costed password hash.",
+            "explanation": "SecureRandom is designed for unpredictable values; ordinary Random is not a secret generator. Generating an unpredictable token does not define its lifetime, revocation, secure transport, or storage. Plain unsalted SHA-256 is unsuitable for password storage."
+          }
+        ],
+        "key_points": [
+          "SecureRandom is intended for cryptographically strong random values; ordinary generators are not.",
+          "Password storage needs a suitable salted and costed password-hashing scheme, not a fast general hash alone.",
+          "Logs are another data store and can expose credentials long after the request completes.",
+          "SecureRandom is designed for security-sensitive randomness; storage, transport, and authorization remain separate concerns."
         ]
       },
       {
@@ -1483,6 +2589,16 @@
         "title": "Paths, input size, and dependencies",
         "paragraphs": [
           "Path normalization alone does not defeat symbolic-link traversal or races in attacker-controlled directories. Limit input size, nesting, decompression expansion, and execution time before unbounded resource use becomes possible. Keep JDKs and libraries patched, and reduce enabled features such as unrestricted deserialization and arbitrary reflective class loading."
+        ],
+        "examples": [
+          {
+            "title": "Set resource budgets before expansion",
+            "code": "/* Upload policy example:\nCompressed request limit: 5 MB\nDecompressed limit: 20 MB\nReject as soon as decompressed bytes exceed the budget.\nAlso limit nesting, processing time, and file count.\nA small compressed input can expand far beyond its compressed size.\n*/",
+            "explanation": "Limit the resources the operation will consume, not just its incoming representation. Path.normalize alone does not prevent symlink traversal or races in attacker-controlled directories. Update libraries and disable unneeded risky input features."
+          }
+        ],
+        "key_points": [
+          "Expansion and parsing limits defend resource boundaries; compressed size alone does not bound work."
         ]
       }
     ],
@@ -1495,7 +2611,7 @@
       "Paths, input size, and dependencies"
     ],
     "java_version": "21",
-    "reviewed": "2026-11-19",
+    "reviewed": "2026-11-30",
     "chapter": 32,
     "question_count": 6,
     "summary": "Security starts with explicit trust boundaries and consistent validation. A safe Java implementation still needs authorization, resource limits, careful logging, and a deployment policy for updates.",

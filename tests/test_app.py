@@ -89,9 +89,10 @@ def test_handbook_search_navigation_and_chapter_practice(client):
         path = start(client, topic=topic)
         questions = json.loads(stored(path)['questions'])
         expected = [q for q in QUESTIONS if q['topic'] == topic]
-        assert len(questions) == min(10, len(expected))
-        assert {q['id'] for q in questions} == {q['id'] for q in expected}
-        assert any(q.get('code') for q in questions)
+        assert len(questions) == 7
+        assert len(expected) > 7
+        assert {q['id'] for q in questions} < {q['id'] for q in expected}
+        assert any(q.get('code') for q in expected)
         assert '42' in detail.text or 'Worked example' in detail.text
     search = client.get('/lessons', params={'q': 'deadlock'})
     assert '/lessons/locks' in search.text
@@ -108,7 +109,7 @@ def test_handbook_search_navigation_and_chapter_practice(client):
 def test_freshness_and_shuffled_answer_integrity(client):
     canonical = {q['id']: q for q in QUESTIONS}
     seen = set()
-    # Every question remains unseen during these first nineteen full sessions.
+    # Prefer unseen questions until the entire bank has been covered.
     for _ in range(len(QUESTIONS) // 10):
         path = start(client)
         questions = json.loads(stored(path)['questions'])
@@ -231,3 +232,105 @@ def test_small_topic_pool_and_invalid_practice_options(client):
     assert 'name="count"' in page
     assert 'value="30"' in page
     assert page.count('name="topics"') == len(TOPICS)
+
+
+
+def test_random_chapter_subset_and_exact_retake(client, monkeypatch):
+    import app.main as main
+    original_sample = main.random.sample
+    pool = [q for q in QUESTIONS if q['topic'] == 'types']
+    def ordered_sample(population, size):
+        if population and isinstance(population[0], dict):
+            return list(population)
+        return original_sample(population, size)
+    monkeypatch.setattr(main.random, 'sample', ordered_sample)
+    first = start(client, topic='types', count='7')
+    first_questions = json.loads(stored(first)['questions'])
+    assert {q['id'] for q in first_questions} == {q['id'] for q in pool[:7]}
+    def reversed_sample(population, size):
+        if population and isinstance(population[0], dict):
+            return list(reversed(population))
+        return original_sample(population, size)
+    monkeypatch.setattr(main.random, 'sample', reversed_sample)
+    second = start(client, topic='types', count='7')
+    assert {q['id'] for q in json.loads(stored(second)['questions'])} == {q['id'] for q in pool[-7:]}
+    assert stored(first)['questions'] != stored(second)['questions']
+    retake = start(client, retry=stored(first)['id'])
+    assert stored(retake)['questions'] == stored(first)['questions']
+    assert client.post('/practice', data={'topic': 'types', 'count': 30}).status_code == 400
+    assert client.post('/practice', data={'topic': 'types', 'mode': 'random'}).status_code == 400
+    assert client.post('/practice', data={'topic': 'types', 'topics': ['strings']}).status_code == 400
+    assert client.post('/practice', data={'count': 7}).status_code == 400
+
+
+def test_focus_mode_uses_knowledge_map_threshold(client):
+    assert client.post('/practice', data={'mode': 'focus'}).status_code == 400
+    assert 'No focus areas yet' in client.get('/').text
+    # Wrong answers in one chapter and correct answers in another.
+    for topic, correct in [('types', False), ('strings', True)]:
+        path = start(client, topic=topic)
+        questions = json.loads(stored(path)['questions'])
+        client.post(path, data={q['id']: q['answer'] if correct else (q['answer'] + 1) % len(q['options'])
+                                for q in questions})
+    page = client.get('/').text
+    assert 'value="focus"' in page
+    assert 'data-focus="yes" data-title="Types' in page
+    for count in (10, 20, 30):
+        path = start(client, mode='focus', count=str(count), topics=['strings'])
+        questions = json.loads(stored(path)['questions'])
+        assert len(questions) == 10  # One focus chapter has ten authored questions.
+        assert {q['topic'] for q in questions} == {'types'}
+    from app.main import focus_topic_ids
+    assert focus_topic_ids([('types', {'correct': 2, 'total': 5}),
+                            ('strings', {'correct': 3, 'total': 5}),
+                            ('jdbc', {'correct': 0, 'total': 4})]) == ['types']
+
+
+def test_all_question_concepts_have_reading_and_examples(client):
+    from html import unescape
+    from collections import Counter
+    counts = Counter(q['topic'] for q in QUESTIONS)
+    assert all(count > 7 for count in counts.values())
+    for topic, lesson in TOPICS.items():
+        sections = {s['id']: s for s in lesson['sections']}
+        page = client.get('/lessons/' + topic).text
+        assert 'Practice 7 questions' in page
+        for section in sections.values():
+            assert section['examples']
+            for example in section['examples']:
+                assert example['code'] in unescape(page)
+                assert example['explanation']
+        for q in [q for q in QUESTIONS if q['topic'] == topic]:
+            section = sections[q['lesson_section']]
+            taught = section['key_points'] + [e['explanation'] for e in section['examples']]
+            assert q['explanation'] in taught
+    path = start(client, topic='types')
+    questions = json.loads(stored(path)['questions'])
+    for q in questions:
+        assert f'/lessons/{q["topic"]}#{q["lesson_section"]}' in client.get(path).text
+    review = client.post(path, data={q['id']: q['answer'] for q in questions}).text
+    assert '/lessons/types#section-' in review
+    assert '/lessons/types' in client.get('/lessons', params={'q': 'ArithmeticException'}).text
+
+
+@pytest.mark.parametrize('fault, message', [('section', 'Unknown lesson section'),
+                                          ('example', 'Missing section example'),
+                                          ('pool', 'more than 7')])
+def test_alignment_validation(tmp_path, fault, message):
+    from app.content import load_content
+    from app.main import ROOT
+    lessons = json.loads((ROOT / 'content/lessons.json').read_text())
+    questions = json.loads((ROOT / 'content/questions.json').read_text())
+    if fault == 'section':
+        questions[0]['lesson_section'] = 'missing'
+    elif fault == 'example':
+        lessons[0]['sections'][0]['examples'] = []
+    else:
+        topic = lessons[0]['id']
+        keep = {q['id'] for q in questions if q['topic'] == topic}
+        keep = set(sorted(keep)[:7])
+        questions = [q for q in questions if q['topic'] != topic or q['id'] in keep]
+    (tmp_path / 'lessons.json').write_text(json.dumps(lessons))
+    (tmp_path / 'questions.json').write_text(json.dumps(questions))
+    with pytest.raises(ValueError, match=message):
+        load_content(tmp_path)

@@ -1,5 +1,6 @@
 """Load and validate the handbook and its linked practice bank."""
 import json
+from collections import Counter
 from pathlib import Path
 
 
@@ -22,6 +23,12 @@ def load_content(directory: Path):
         for section in lesson['sections']:
             if not section.get('title') or not section.get('paragraphs'):
                 raise ValueError(f'Empty section: {lesson["id"]}')
+            if not section.get('examples') or not all(
+                    all(example.get(field) for field in ('title', 'code', 'explanation'))
+                    for example in section['examples']):
+                raise ValueError(f'Missing section example: {lesson["id"]}/{section["id"]}')
+    sections_by_topic = {lesson['id']: {section['id']: section for section in lesson['sections']}
+                         for lesson in lessons}
     for question in questions:
         qid = question['id']
         signature = (question['prompt'], question.get('code', ''))
@@ -31,6 +38,8 @@ def load_content(directory: Path):
         prompts.add(signature)
         if question['topic'] not in topic_ids:
             raise ValueError(f'Unknown lesson: {qid}')
+        if question.get('lesson_section') not in sections_by_topic[question['topic']]:
+            raise ValueError(f'Unknown lesson section: {qid}')
         covered.add(question['topic'])
         options = question['options']
         if (len(options) < 3 or len(set(options)) != len(options)
@@ -44,4 +53,7 @@ def load_content(directory: Path):
             raise ValueError(f'Invalid revision: {qid}')
     if set(topic_ids) != covered:
         raise ValueError('Every lesson must have practice questions')
+    counts = Counter(q['topic'] for q in questions)
+    if any(counts[topic] <= 7 for topic in topic_ids):
+        raise ValueError('Every lesson needs more than 7 questions for random chapter practice')
     return lessons, questions

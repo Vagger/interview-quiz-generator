@@ -1,19 +1,27 @@
 const practiceForm = document.getElementById('practice-options');
 const topicInputs = [...practiceForm.querySelectorAll('[name="topics"]')];
 const selectedMode = practiceForm.querySelector('[value="selected"]');
-const topicPicker = practiceForm.querySelector('.topic-picker');
+const topicPicker = practiceForm.querySelector('[aria-label="Choose practice topics"]');
+const focusMode = practiceForm.querySelector('[value="focus"]');
+const focusPicker = document.getElementById('focus-picker');
+const focusInputs = topicInputs.filter(input => input.dataset.focus === 'yes');
 const searchTopics = document.getElementById('topic-search');
 const selectedTopics = document.getElementById('selected-topics');
 const startPractice = document.getElementById('start-practice');
 function updatePractice() {
-  const selected = topicInputs.filter(input => input.checked);
+  const selected = focusMode.checked ? focusInputs : topicInputs.filter(input => input.checked);
   const available = selected.reduce((sum, input) => sum + Number(input.dataset.available), 0);
   const requested = Number(practiceForm.elements.count.value);
   topicPicker.hidden = !selectedMode.checked;
+  focusPicker.hidden = !focusMode.checked;
   document.getElementById('selected-topic-count').textContent = `${selected.length} selected`;
-  startPractice.disabled = selectedMode.checked && !selected.length;
-  selectedMode.setCustomValidity(startPractice.disabled ? 'Choose at least one topic below.' : '');
-  document.getElementById('practice-availability').textContent = selectedMode.checked
+  startPractice.disabled = (selectedMode.checked || focusMode.checked) && !selected.length;
+  selectedMode.setCustomValidity(selectedMode.checked && !selected.length ? 'Choose at least one topic below.' : '');
+  document.getElementById('practice-availability').textContent = focusMode.checked
+    ? selected.length
+      ? `${Math.min(requested, available)} questions · ${selected.length} focus ${selected.length === 1 ? 'area' : 'areas'}${available < requested ? ` · ${available} unique questions available` : ''}`
+      : 'No focus areas yet. Choose all topics or select your own chapters.'
+    : selectedMode.checked
     ? selected.length
       ? `${Math.min(requested, available)} questions · ${selected.length} ${selected.length === 1 ? 'topic' : 'topics'}${available < requested ? ` · ${available} unique questions available` : ''}`
       : 'Select a topic above to build your quiz.'

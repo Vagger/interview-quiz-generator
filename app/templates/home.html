@@ -4,13 +4,17 @@
 <form action="/practice" method="post" class="practice-options" id="practice-options">
 <div class="practice-controls">
 <fieldset class="practice-count"><legend>Quiz length</legend><div class="segmented count-segments">{% for count in [10, 20, 30] %}<label><input type="radio" name="count" value="{{ count }}" {% if count == 10 %}checked{% endif %}><span><strong>{{ count }}</strong> questions</span></label>{% endfor %}</div></fieldset>
-<fieldset class="practice-mode"><legend>Topics</legend><div class="segmented"><label><input type="radio" name="mode" value="random" checked><span>All topics</span></label><label><input type="radio" name="mode" value="selected"><span>Choose topics</span></label></div></fieldset>
+<fieldset class="practice-mode"><legend>Topics</legend><div class="segmented"><label><input type="radio" name="mode" value="random" checked><span>All topics</span></label><label><input type="radio" name="mode" value="selected"><span>Choose topics</span></label><label><input type="radio" name="mode" value="focus"><span>Focus Areas</span></label></div></fieldset>
 </div>
+<section id="focus-picker" class="topic-picker" aria-label="Your focus areas" hidden>
+<div class="topic-picker-heading"><div><h3>Practice where it helps most</h3><p class="muted">Topics with at least 5 answers and less than 60% correct, based on your saved results.</p></div></div>
+{% if focus_topics %}<div class="focus-topic-list">{% for topic, stat in focus if topic in focus_topics %}<a href="/lessons/{{ topic }}"><span>{{ topics[topic].title }}</span><small>{{ stat.correct }}/{{ stat.total }} correct · {{ (100 * stat.correct / stat.total)|round|int }}%</small></a>{% endfor %}</div><p class="muted">The quiz will draw from these topics. Retakes count toward this history.</p>{% else %}<p class="focus-empty">No focus areas yet. Complete a few quizzes to find topics to revisit. For now, choose all topics or build your own mix.</p>{% endif %}
+</section>
 <section class="topic-picker" aria-label="Choose practice topics">
 <div class="topic-picker-heading"><div><h3>Build your own mix</h3><p class="muted">Choose the chapters you want to work on.</p></div><span class="selection-badge" id="selected-topic-count" aria-live="polite"></span></div>
 <div class="topic-tools"><label class="topic-search"><span class="sr-only">Search topics</span><input type="search" id="topic-search" placeholder="Search topics…" autocomplete="off"></label><button type="button" class="secondary compact" id="select-visible">Select all</button><button type="button" class="secondary compact" id="clear-topics">Clear</button></div>
 <div id="selected-topics" class="selected-topics" aria-label="Selected topics"></div>
-<div class="topic-choices">{% for part in parts %}<fieldset class="topic-group"><legend>{{ part }}</legend>{% for id, topic in topics.items() if topic.part == part %}<label class="topic-choice"><input type="checkbox" name="topics" value="{{ id }}" data-title="{{ topic.title }}" data-available="{{ topic_counts[id] }}"><span>{{ topic.title }}</span><small>{{ topic_counts[id] }}</small></label>{% endfor %}</fieldset>{% endfor %}</div>
+<div class="topic-choices">{% for part in parts %}<fieldset class="topic-group"><legend>{{ part }}</legend>{% for id, topic in topics.items() if topic.part == part %}<label class="topic-choice"><input type="checkbox" name="topics" value="{{ id }}" data-focus="{{ 'yes' if id in focus_topics else 'no' }}" data-title="{{ topic.title }}" data-available="{{ topic_counts[id] }}"><span>{{ topic.title }}</span><small>{{ topic_counts[id] }}</small></label>{% endfor %}</fieldset>{% endfor %}</div>
 <p id="no-topic-results" class="muted" hidden>No matching topics. Try another search.</p>
 </section>
 <div class="practice-start"><p class="muted" id="practice-availability" aria-live="polite">Choose 10, 20, or 30 questions. Smaller topic pools include every available question once.</p><button id="start-practice">Start practice →</button></div>

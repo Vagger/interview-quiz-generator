@@ -68,11 +68,18 @@ def summary():
     return attempts, focus
 
 
+def focus_topic_ids(focus):
+    """Use the same evidence threshold as the knowledge map."""
+    return [topic for topic, stat in focus
+            if stat['total'] >= 5 and stat['correct'] / stat['total'] < .6]
+
+
 @app.get('/')
 def home(request: Request):
     attempts, focus = summary()
     return render(request, 'home.html', attempts=attempts, focus=focus, chart=topic_chart(LESSONS, focus),
-                  topic_counts=Counter(q['topic'] for q in QUESTIONS), parts=PARTS)
+                  topic_counts=Counter(q['topic'] for q in QUESTIONS), parts=PARTS,
+                  focus_topics=focus_topic_ids(focus))
 
 
 @app.post('/practice')
@@ -92,21 +99,28 @@ async def start(request: Request):
                 raise HTTPException(400, 'No mistakes to retry')
     else:
         try:
-            count = int(form.get('count', '10'))
+            count = int(form.get('count', '7' if topic else '10'))
         except (ValueError, TypeError):
-            raise HTTPException(400, 'Choose 10, 20, or 30 questions')
-        if count not in (10, 20, 30):
-            raise HTTPException(400, 'Choose 10, 20, or 30 questions')
+            raise HTTPException(400, 'Chapter checks use 7 questions; other quizzes use 10, 20, or 30 questions')
+        if (topic and count != 7) or (not topic and count not in (10, 20, 30)):
+            raise HTTPException(400, 'Chapter checks use 7 questions; other quizzes use 10, 20, or 30 questions')
         mode = form.get('mode', 'selected' if topic or form.getlist('topics') else 'random')
-        if mode not in ('random', 'selected'):
+        if mode not in ('random', 'selected', 'focus'):
             raise HTTPException(400, 'Unknown practice mode')
         selected = set(form.getlist('topics'))
         if topic:
+            if mode != 'selected' or selected - {topic}:
+                raise HTTPException(400, 'Chapter practice uses only the current chapter')
             selected.add(topic)
         if selected - TOPICS.keys():
             raise HTTPException(400, 'Unknown topic')
         if mode == 'selected' and not selected:
             raise HTTPException(400, 'Choose at least one topic')
+        if mode == 'focus':
+            _, focus = summary()
+            selected = set(focus_topic_ids(focus))
+            if not selected:
+                raise HTTPException(400, 'No focus areas yet. Complete practice first; focus areas have at least 5 answers and less than 60% correct.')
         pool = [q for q in QUESTIONS if mode == 'random' or q['topic'] in selected]
         # Favor unseen/less-practiced questions; randomize ties and keep topic variety.
         # Use stable IDs so old snapshots and shuffled options do not affect exposure.
@@ -210,7 +224,8 @@ def lessons(request: Request, q: str = '', part: str = ''):
                 if (not part or lesson['part'] == part)
                 and (not query or query in ' '.join([
                     lesson['title'], lesson['body'], lesson['part'],
-                    *[section['title'] + ' ' + ' '.join(section['paragraphs'])
+                    *[section['title'] + ' ' + ' '.join(section['paragraphs'] + section.get('key_points', []))
+                      + ' ' + ' '.join(example['title'] + ' ' + example['code'] + ' ' + example['explanation'] for example in section['examples'])
                       for section in lesson['sections']]
                 ]).casefold())]
     groups = [(name, [lesson for lesson in filtered if lesson['part'] == name]) for name in PARTS]
